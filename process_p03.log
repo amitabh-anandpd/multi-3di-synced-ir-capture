@@ -1,0 +1,24 @@
+== 2026-11-30_213020  'P03 left open still'  (P03 left)
+   groups kept: 839 of 862 reference frames (97.3 %);  fps cam_A 86.1, cam_B 86.3
+   fused 280 frames (every 3), 41871 points/frame; rig check: gap 2.23 mm, overlap 61 % -> OK
+== 2026-11-30_213056  'P03 left fist still'  (P03 left)
+   groups kept: 842 of 870 reference frames (96.8 %);  fps cam_A 87.0, cam_B 87.1
+   fused 281 frames (every 3), 33287 points/frame; rig check: gap 2.18 mm, overlap 40 % -> OK
+== 2026-11-30_213128  'P03 left pinch still'  (P03 left)
+   groups kept: 841 of 869 reference frames (96.8 %);  fps cam_A 86.9, cam_B 87.0
+   fused 281 frames (every 3), 41361 points/frame; rig check: gap 1.64 mm, overlap 63 % -> OK
+== 2026-11-30_213232  'P03 left spread still'  (P03 left)
+   groups kept: 850 of 874 reference frames (97.3 %);  fps cam_A 87.3, cam_B 87.6
+   fused 284 frames (every 3), 49086 points/frame; rig check: gap 1.81 mm, overlap 62 % -> OK
+== 2026-11-30_213310  'P03 left point still'  (P03 left)
+   groups kept: 740 of 805 reference frames (91.9 %);  fps cam_A 80.5, cam_B 81.2   (below 85: Ultraleap Control Panel open?)
+   fused 247 frames (every 3), 37340 points/frame; rig check: gap 4.16 mm, overlap 53 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 4.16 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-11-30_213344  'P03 left open close slow'  (P03 left)
+   groups kept: 2609 of 2639 reference frames (98.9 %);  fps cam_A 88.0, cam_B 88.0
+   fused 870 frames (every 3), 44995 points/frame; rig check: gap 2.41 mm, overlap 61 % -> OK
+== 2026-11-30_213438  'P03 left finger counting'  (P03 left)
+   groups kept: 2460 of 2558 reference frames (96.2 %);  fps cam_A 85.2, cam_B 85.4
+   fused 820 frames (every 3), 35389 points/frame; rig check: gap 2.68 mm, overlap 57 % -> OK
+== 2026-11-30_213541  'P03 left pinches each finger'  (P03 left)
+   groups kept: 2456 of 2567 reference frames (95.7 %);  fps cam_A 85.5, cam_B 85.8

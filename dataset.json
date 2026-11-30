@@ -1216,6 +1216,111 @@
    "evaluation": "fit_inputs\\evaluation_20261120_0354.json",
    "drive_zip": "drive_upload\\2026-11-20_002722.zip",
    "drive_zip_mb": 77
+  },
+  "2026-11-30_213020": {
+   "person": "P03",
+   "hand": "left",
+   "notes": "P03 left open still",
+   "fps": {
+    "cam_A": 86.1,
+    "cam_B": 86.3
+   },
+   "rig_board": "sessions/2026-11-30_212048",
+   "rig_gap_mm": 2.23,
+   "rig_overlap_pct": 61,
+   "fused_frames": 280,
+   "fused_every": 3,
+   "rig_refined": false
+  },
+  "2026-11-30_213056": {
+   "person": "P03",
+   "hand": "left",
+   "notes": "P03 left fist still",
+   "fps": {
+    "cam_A": 87.0,
+    "cam_B": 87.1
+   },
+   "rig_board": "sessions/2026-11-30_212048",
+   "rig_gap_mm": 2.18,
+   "rig_overlap_pct": 40,
+   "fused_frames": 281,
+   "fused_every": 3,
+   "rig_refined": false
+  },
+  "2026-11-30_213128": {
+   "person": "P03",
+   "hand": "left",
+   "notes": "P03 left pinch still",
+   "fps": {
+    "cam_A": 86.9,
+    "cam_B": 87.0
+   },
+   "rig_board": "sessions/2026-11-30_212048",
+   "rig_gap_mm": 1.64,
+   "rig_overlap_pct": 63,
+   "fused_frames": 281,
+   "fused_every": 3,
+   "rig_refined": false
+  },
+  "2026-11-30_213232": {
+   "person": "P03",
+   "hand": "left",
+   "notes": "P03 left spread still",
+   "fps": {
+    "cam_A": 87.3,
+    "cam_B": 87.6
+   },
+   "rig_board": "sessions/2026-11-30_212048",
+   "rig_gap_mm": 1.81,
+   "rig_overlap_pct": 62,
+   "fused_frames": 284,
+   "fused_every": 3,
+   "rig_refined": false
+  },
+  "2026-11-30_213310": {
+   "person": "P03",
+   "hand": "left",
+   "notes": "P03 left point still",
+   "fps": {
+    "cam_A": 80.5,
+    "cam_B": 81.2
+   },
+   "rig_board": "sessions/2026-11-30_212048",
+   "rig_gap_mm": 4.16,
+   "rig_overlap_pct": 53,
+   "fused_frames": 247,
+   "fused_every": 3,
+   "rig_refined": false
+  },
+  "2026-11-30_213344": {
+   "person": "P03",
+   "hand": "left",
+   "notes": "P03 left open close slow",
+   "fps": {
+    "cam_A": 88.0,
+    "cam_B": 88.0
+   },
+   "rig_board": "sessions/2026-11-30_212048",
+   "rig_gap_mm": 2.41,
+   "rig_overlap_pct": 61,
+   "fused_frames": 870,
+   "fused_every": 3,
+   "rig_refined": false
+  },
+  "2026-11-30_213438": {
+   "person": "P03",
+   "hand": "left",
+   "notes": "P03 left finger counting",
+   "fps": {
+    "cam_A": 85.2,
+    "cam_B": 85.4
+   },
+   "rig_board": "sessions/2026-11-30_212048",
+   "rig_gap_mm": 2.68,
+   "rig_overlap_pct": 57,
+   "fused_frames": 820,
+   "fused_every": 3,
+   "rig_refined": false
   }
  }
 }
