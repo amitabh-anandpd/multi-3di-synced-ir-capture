@@ -265,8 +265,34 @@ every session.
 - A MANO shape per person and hand: `shapes/<person>_<side>.json` from that person's still poses (replaces the
   single `mano_shape.json`; every tool takes the session's person and hand from dataset.json; `process.py` fits a
   missing shape from the still sessions it is given). Right-hand fitting (MANO_RIGHT) tested.
-- Protocol per person and hand (~10 min): 5 still poses (10 s), then 8 motion sessions (30 s): open/close,
-  finger counting, pinches, wrist rotation, grasping an object, free slow, free fast, near the edge of the views.
+- **Protocol, frozen 2026-11-30 (P03 onwards; the same for every person so people compare fairly).** Notes are
+  `"<Pxx> <left|right> <pose>"`, exactly as below; tools read the person, hand and pose from them.
+
+  | # | pose | s | why / how |
+  |---|---|---|---|
+  | 1 | open still | 10 | shape measurement: every joint visible (6 of 6 measurements per clicked moment) |
+  | 2 | fist still | 10 | curled pose |
+  | 3 | pinch still | 10 | thumb-finger contact |
+  | 4 | spread still | 10 | shape measurement, fingers wide apart (5.8 of 6) |
+  | 5 | point still | 10 | one finger extended |
+  | 6 | open close slow | 30 | |
+  | 7 | finger counting | 30 | |
+  | 8 | pinches each finger | 30 | |
+  | 9 | wrist rotation | 30 | SLOW; never stop edge-on to both cameras (P01's both excluded, P02 left failed twice) |
+  | 10 | grasping object | 30 | start WITHOUT the object; the same matte object for everyone (shiny ones reflect the IR LEDs) |
+  | 11 | free slow | 30 | |
+  | 12 | free fast | 30 | fused every 2nd frame |
+  | 13 | edge of view | 30 | slow, near the edges of both views |
+
+  Per sitting: a board at the start and at the end (and after any bump); left hand facing cam_A, right hand facing
+  cam_B (the camera that names that hand correctly); each take starts with the hand open and still ~4 s so the
+  tracker locks on. Laptop plugged in, Control Panel closed, no copying or syncing; no rings, watch or bracelet
+  (they reflect IR), sleeves above the wrist, no direct sunlight (it contains IR). Check every take's side before
+  the person leaves (left: cam_A `type` = left in > 0 frames; right: cam_B = right); a failed take is redone at once
+  and the failed one is marked excluded. No ruler, no markers: the shape comes from clicking the open and spread
+  stills (`click_joints.py --poses open spread --per 8`).
+  Considered and NOT added now (would make people inconsistent): depth sweeps, two hands, gloves, other backgrounds.
+  If added later, add them for every person as a separate block.
 - Capture warns when FPS < 85 (Control Panel open) and stops if the hand is out of one camera for long.
 
 **Exit:** ≥ 5 people × 2 hands recorded and fitted; per-person shape fit ≤ 3 mm; ~30,000 labelled frame pairs.
