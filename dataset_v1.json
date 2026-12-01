@@ -1,0 +1,730 @@
+{
+ "name": "dataset v1",
+ "frozen": "2026-12-01",
+ "sessions": 68,
+ "frames": 38748,
+ "per_person": {
+  "P01": {
+   "sessions": 22,
+   "frames": 12428,
+   "left": 12,
+   "right": 10
+  },
+  "P02": {
+   "sessions": 24,
+   "frames": 13468,
+   "left": 11,
+   "right": 13
+  },
+  "P03": {
+   "sessions": 22,
+   "frames": 12852,
+   "left": 10,
+   "right": 12
+  }
+ },
+ "drive_folder": "3d fist reconstruction/sessions (zips directly in it)",
+ "excluded_sessions": [
+  "2026-11-11_232756",
+  "2026-11-12_103904",
+  "2026-11-18_230917",
+  "2026-11-18_231045",
+  "2026-11-18_232011",
+  "2026-11-30_213310",
+  "2026-11-30_213807",
+  "2026-11-30_213931",
+  "2026-11-30_215622"
+ ],
+ "held_back_not_uploaded": [
+  "2026-11-20_002354"
+ ],
+ "known_issues": [
+  "MANO left hand: smplx shapedirs x not mirrored (STATUS.md 2026-12-01); joint labels ~1 mm worse on left hands",
+  "flip_dist present in P02 and P03 zips only; P01 zips lack it (treat missing as unknown); drop frames with 0-1",
+  "P01's 12 left-hand zips lack the label_info 'side' key (prose correct); use dataset.json hand",
+  "P03 left index ~7.6 mm longer than clicked (index-knuckle click bias, STATUS.md)"
+ ],
+ "evaluation_rule": "split by person (leave one person out); never validate on frames of a person seen in training",
+ "list": [
+  {
+   "session": "2026-11-06_035647",
+   "person": "P01",
+   "hand": "left",
+   "pose": "N2 open still",
+   "frames": 269,
+   "surface_mm": 2.8,
+   "palm_back_switches": 0,
+   "zip_bytes": 72267180
+  },
+  {
+   "session": "2026-11-06_035726",
+   "person": "P01",
+   "hand": "left",
+   "pose": "N2 fist still",
+   "frames": 270,
+   "surface_mm": 2.38,
+   "palm_back_switches": 0,
+   "zip_bytes": 74813846
+  },
+  {
+   "session": "2026-11-06_035752",
+   "person": "P01",
+   "hand": "left",
+   "pose": "N2 pinch still",
+   "frames": 260,
+   "surface_mm": 2.49,
+   "palm_back_switches": 0,
+   "zip_bytes": 72200303
+  },
+  {
+   "session": "2026-11-06_035809",
+   "person": "P01",
+   "hand": "left",
+   "pose": "N2 spread still",
+   "frames": 268,
+   "surface_mm": 2.36,
+   "palm_back_switches": 0,
+   "zip_bytes": 75721291
+  },
+  {
+   "session": "2026-11-06_035830",
+   "person": "P01",
+   "hand": "left",
+   "pose": "N2 point still",
+   "frames": 242,
+   "surface_mm": 2.45,
+   "palm_back_switches": 0,
+   "zip_bytes": 65248690
+  },
+  {
+   "session": "2026-11-06_035901",
+   "person": "P01",
+   "hand": "left",
+   "pose": "N2 slow motion",
+   "frames": 561,
+   "surface_mm": 2.57,
+   "palm_back_switches": 0,
+   "zip_bytes": 152937353
+  },
+  {
+   "session": "2026-11-06_035942",
+   "person": "P01",
+   "hand": "left",
+   "pose": "N2 fast motion",
+   "frames": 1607,
+   "surface_mm": 2.76,
+   "palm_back_switches": 0,
+   "zip_bytes": 436985198
+  },
+  {
+   "session": "2026-11-11_232548",
+   "person": "P01",
+   "hand": "left",
+   "pose": "N9 open close slow",
+   "frames": 479,
+   "surface_mm": 2.33,
+   "palm_back_switches": 0,
+   "zip_bytes": 140884571
+  },
+  {
+   "session": "2026-11-11_232631",
+   "person": "P01",
+   "hand": "left",
+   "pose": "N9 finger counting",
+   "frames": 507,
+   "surface_mm": 2.46,
+   "palm_back_switches": 0,
+   "zip_bytes": 151010087
+  },
+  {
+   "session": "2026-11-11_232713",
+   "person": "P01",
+   "hand": "left",
+   "pose": "N9 pinches each finger",
+   "frames": 569,
+   "surface_mm": 2.43,
+   "palm_back_switches": 0,
+   "zip_bytes": 163824493
+  },
+  {
+   "session": "2026-11-11_232838",
+   "person": "P01",
+   "hand": "left",
+   "pose": "N9 free slow",
+   "frames": 677,
+   "surface_mm": 2.41,
+   "palm_back_switches": 0,
+   "zip_bytes": 201043185
+  },
+  {
+   "session": "2026-11-11_232944",
+   "person": "P01",
+   "hand": "left",
+   "pose": "N9 free fast",
+   "frames": 824,
+   "surface_mm": 2.49,
+   "palm_back_switches": 2,
+   "zip_bytes": 243753835
+  },
+  {
+   "session": "2026-11-12_103347",
+   "person": "P01",
+   "hand": "right",
+   "pose": "open still",
+   "frames": 293,
+   "surface_mm": 2.13,
+   "palm_back_switches": 0,
+   "zip_bytes": 89000383
+  },
+  {
+   "session": "2026-11-12_103432",
+   "person": "P01",
+   "hand": "right",
+   "pose": "fist still",
+   "frames": 297,
+   "surface_mm": 2.45,
+   "palm_back_switches": 0,
+   "zip_bytes": 87300376
+  },
+  {
+   "session": "2026-11-12_103509",
+   "person": "P01",
+   "hand": "right",
+   "pose": "pinch still",
+   "frames": 288,
+   "surface_mm": 2.49,
+   "palm_back_switches": 0,
+   "zip_bytes": 86438816
+  },
+  {
+   "session": "2026-11-12_103540",
+   "person": "P01",
+   "hand": "right",
+   "pose": "spread still",
+   "frames": 290,
+   "surface_mm": 2.21,
+   "palm_back_switches": 0,
+   "zip_bytes": 88843721
+  },
+  {
+   "session": "2026-11-12_103619",
+   "person": "P01",
+   "hand": "right",
+   "pose": "point still",
+   "frames": 294,
+   "surface_mm": 2.76,
+   "palm_back_switches": 0,
+   "zip_bytes": 86948042
+  },
+  {
+   "session": "2026-11-12_103645",
+   "person": "P01",
+   "hand": "right",
+   "pose": "open close slow",
+   "frames": 801,
+   "surface_mm": 2.28,
+   "palm_back_switches": 0,
+   "zip_bytes": 246604012
+  },
+  {
+   "session": "2026-11-12_103737",
+   "person": "P01",
+   "hand": "right",
+   "pose": "finger counting",
+   "frames": 865,
+   "surface_mm": 2.2,
+   "palm_back_switches": 0,
+   "zip_bytes": 265508738
+  },
+  {
+   "session": "2026-11-12_103822",
+   "person": "P01",
+   "hand": "right",
+   "pose": "pinches each finger",
+   "frames": 751,
+   "surface_mm": 2.47,
+   "palm_back_switches": 0,
+   "zip_bytes": 226196291
+  },
+  {
+   "session": "2026-11-12_103949",
+   "person": "P01",
+   "hand": "right",
+   "pose": "free slow",
+   "frames": 824,
+   "surface_mm": 2.65,
+   "palm_back_switches": 4,
+   "zip_bytes": 253263187
+  },
+  {
+   "session": "2026-11-12_104028",
+   "person": "P01",
+   "hand": "right",
+   "pose": "free fast",
+   "frames": 1192,
+   "surface_mm": 2.26,
+   "palm_back_switches": 0,
+   "zip_bytes": 361148055
+  },
+  {
+   "session": "2026-11-18_225543",
+   "person": "P02",
+   "hand": "left",
+   "pose": "open still",
+   "frames": 289,
+   "surface_mm": 1.97,
+   "palm_back_switches": 0,
+   "zip_bytes": 86613316
+  },
+  {
+   "session": "2026-11-18_225905",
+   "person": "P02",
+   "hand": "left",
+   "pose": "fist still",
+   "frames": 272,
+   "surface_mm": 1.97,
+   "palm_back_switches": 0,
+   "zip_bytes": 80602403
+  },
+  {
+   "session": "2026-11-18_225942",
+   "person": "P02",
+   "hand": "left",
+   "pose": "pinch still",
+   "frames": 282,
+   "surface_mm": 2.21,
+   "palm_back_switches": 0,
+   "zip_bytes": 83092143
+  },
+  {
+   "session": "2026-11-18_230057",
+   "person": "P02",
+   "hand": "left",
+   "pose": "spread still",
+   "frames": 282,
+   "surface_mm": 2.1,
+   "palm_back_switches": 0,
+   "zip_bytes": 83345581
+  },
+  {
+   "session": "2026-11-18_230240",
+   "person": "P02",
+   "hand": "left",
+   "pose": "open close slow",
+   "frames": 714,
+   "surface_mm": 2.11,
+   "palm_back_switches": 0,
+   "zip_bytes": 211812182
+  },
+  {
+   "session": "2026-11-18_230412",
+   "person": "P02",
+   "hand": "left",
+   "pose": "finger counting",
+   "frames": 815,
+   "surface_mm": 2.13,
+   "palm_back_switches": 0,
+   "zip_bytes": 241285239
+  },
+  {
+   "session": "2026-11-18_230522",
+   "person": "P02",
+   "hand": "left",
+   "pose": "pinches each finger",
+   "frames": 798,
+   "surface_mm": 2.05,
+   "palm_back_switches": 0,
+   "zip_bytes": 234072887
+  },
+  {
+   "session": "2026-11-18_231151",
+   "person": "P02",
+   "hand": "left",
+   "pose": "free slow",
+   "frames": 826,
+   "surface_mm": 2.2,
+   "palm_back_switches": 0,
+   "zip_bytes": 243425644
+  },
+  {
+   "session": "2026-11-18_231235",
+   "person": "P02",
+   "hand": "left",
+   "pose": "free fast",
+   "frames": 1080,
+   "surface_mm": 2.37,
+   "palm_back_switches": 1,
+   "zip_bytes": 316838331
+  },
+  {
+   "session": "2026-11-18_231331",
+   "person": "P02",
+   "hand": "left",
+   "pose": "edge of view",
+   "frames": 604,
+   "surface_mm": 2.87,
+   "palm_back_switches": 20,
+   "zip_bytes": 180119917
+  },
+  {
+   "session": "2026-11-18_231533",
+   "person": "P02",
+   "hand": "left",
+   "pose": "point still",
+   "frames": 403,
+   "surface_mm": 2.09,
+   "palm_back_switches": 0,
+   "zip_bytes": 116544405
+  },
+  {
+   "session": "2026-11-18_231629",
+   "person": "P02",
+   "hand": "right",
+   "pose": "open still",
+   "frames": 248,
+   "surface_mm": 2.08,
+   "palm_back_switches": 0,
+   "zip_bytes": 74611582
+  },
+  {
+   "session": "2026-11-18_231702",
+   "person": "P02",
+   "hand": "right",
+   "pose": "fist still",
+   "frames": 227,
+   "surface_mm": 2.28,
+   "palm_back_switches": 0,
+   "zip_bytes": 65086779
+  },
+  {
+   "session": "2026-11-18_232040",
+   "person": "P02",
+   "hand": "right",
+   "pose": "spread still",
+   "frames": 239,
+   "surface_mm": 2.21,
+   "palm_back_switches": 0,
+   "zip_bytes": 70908227
+  },
+  {
+   "session": "2026-11-18_232110",
+   "person": "P02",
+   "hand": "right",
+   "pose": "point still",
+   "frames": 375,
+   "surface_mm": 2.17,
+   "palm_back_switches": 0,
+   "zip_bytes": 107682868
+  },
+  {
+   "session": "2026-11-18_232235",
+   "person": "P02",
+   "hand": "right",
+   "pose": "open close slow",
+   "frames": 773,
+   "surface_mm": 2.37,
+   "palm_back_switches": 0,
+   "zip_bytes": 228139924
+  },
+  {
+   "session": "2026-11-18_232323",
+   "person": "P02",
+   "hand": "right",
+   "pose": "finger counting",
+   "frames": 763,
+   "surface_mm": 2.31,
+   "palm_back_switches": 0,
+   "zip_bytes": 222449974
+  },
+  {
+   "session": "2026-11-18_232413",
+   "person": "P02",
+   "hand": "right",
+   "pose": "pinches each finger",
+   "frames": 753,
+   "surface_mm": 2.21,
+   "palm_back_switches": 0,
+   "zip_bytes": 217831880
+  },
+  {
+   "session": "2026-11-18_232512",
+   "person": "P02",
+   "hand": "right",
+   "pose": "wrist rotation",
+   "frames": 761,
+   "surface_mm": 2.33,
+   "palm_back_switches": 10,
+   "zip_bytes": 216374396
+  },
+  {
+   "session": "2026-11-18_232605",
+   "person": "P02",
+   "hand": "right",
+   "pose": "grasping object",
+   "frames": 167,
+   "surface_mm": 2.88,
+   "palm_back_switches": 11,
+   "zip_bytes": 49530754
+  },
+  {
+   "session": "2026-11-18_232701",
+   "person": "P02",
+   "hand": "right",
+   "pose": "free slow",
+   "frames": 686,
+   "surface_mm": 2.28,
+   "palm_back_switches": 0,
+   "zip_bytes": 202387552
+  },
+  {
+   "session": "2026-11-18_232747",
+   "person": "P02",
+   "hand": "right",
+   "pose": "free fast",
+   "frames": 1246,
+   "surface_mm": 2.31,
+   "palm_back_switches": 0,
+   "zip_bytes": 360990061
+  },
+  {
+   "session": "2026-11-18_232832",
+   "person": "P02",
+   "hand": "right",
+   "pose": "edge of view",
+   "frames": 602,
+   "surface_mm": 2.99,
+   "palm_back_switches": 21,
+   "zip_bytes": 172377259
+  },
+  {
+   "session": "2026-11-20_002722",
+   "person": "P02",
+   "hand": "right",
+   "pose": "pinch still",
+   "frames": 263,
+   "surface_mm": 1.98,
+   "palm_back_switches": 1,
+   "zip_bytes": 77052716
+  },
+  {
+   "session": "2026-11-30_213020",
+   "person": "P03",
+   "hand": "left",
+   "pose": "open still",
+   "frames": 280,
+   "surface_mm": 2.47,
+   "palm_back_switches": 0,
+   "zip_bytes": 86840053
+  },
+  {
+   "session": "2026-11-30_213056",
+   "person": "P03",
+   "hand": "left",
+   "pose": "fist still",
+   "frames": 281,
+   "surface_mm": 2.35,
+   "palm_back_switches": 0,
+   "zip_bytes": 86640950
+  },
+  {
+   "session": "2026-11-30_213128",
+   "person": "P03",
+   "hand": "left",
+   "pose": "pinch still",
+   "frames": 281,
+   "surface_mm": 2.51,
+   "palm_back_switches": 0,
+   "zip_bytes": 87906197
+  },
+  {
+   "session": "2026-11-30_213232",
+   "person": "P03",
+   "hand": "left",
+   "pose": "spread still",
+   "frames": 284,
+   "surface_mm": 2.58,
+   "palm_back_switches": 0,
+   "zip_bytes": 90013338
+  },
+  {
+   "session": "2026-11-30_213344",
+   "person": "P03",
+   "hand": "left",
+   "pose": "open close slow",
+   "frames": 870,
+   "surface_mm": 2.18,
+   "palm_back_switches": 0,
+   "zip_bytes": 272478898
+  },
+  {
+   "session": "2026-11-30_213438",
+   "person": "P03",
+   "hand": "left",
+   "pose": "finger counting",
+   "frames": 819,
+   "surface_mm": 2.44,
+   "palm_back_switches": 0,
+   "zip_bytes": 254253436
+  },
+  {
+   "session": "2026-11-30_213541",
+   "person": "P03",
+   "hand": "left",
+   "pose": "pinches each finger",
+   "frames": 819,
+   "surface_mm": 2.53,
+   "palm_back_switches": 0,
+   "zip_bytes": 257869590
+  },
+  {
+   "session": "2026-11-30_214027",
+   "person": "P03",
+   "hand": "left",
+   "pose": "free slow",
+   "frames": 766,
+   "surface_mm": 2.71,
+   "palm_back_switches": 0,
+   "zip_bytes": 222545184
+  },
+  {
+   "session": "2026-11-30_214241",
+   "person": "P03",
+   "hand": "left",
+   "pose": "free fast",
+   "frames": 1300,
+   "surface_mm": 2.69,
+   "palm_back_switches": 0,
+   "zip_bytes": 400246186
+  },
+  {
+   "session": "2026-11-30_214330",
+   "person": "P03",
+   "hand": "left",
+   "pose": "edge of view",
+   "frames": 645,
+   "surface_mm": 3.76,
+   "palm_back_switches": 3,
+   "zip_bytes": 200474019
+  },
+  {
+   "session": "2026-11-30_214459",
+   "person": "P03",
+   "hand": "right",
+   "pose": "open still",
+   "frames": 286,
+   "surface_mm": 2.36,
+   "palm_back_switches": 0,
+   "zip_bytes": 86667553
+  },
+  {
+   "session": "2026-11-30_214535",
+   "person": "P03",
+   "hand": "right",
+   "pose": "fist still",
+   "frames": 276,
+   "surface_mm": 2.44,
+   "palm_back_switches": 0,
+   "zip_bytes": 86262659
+  },
+  {
+   "session": "2026-11-30_214556",
+   "person": "P03",
+   "hand": "right",
+   "pose": "pinch still",
+   "frames": 287,
+   "surface_mm": 2.05,
+   "palm_back_switches": 0,
+   "zip_bytes": 87886235
+  },
+  {
+   "session": "2026-11-30_214627",
+   "person": "P03",
+   "hand": "right",
+   "pose": "spread still",
+   "frames": 156,
+   "surface_mm": 2.46,
+   "palm_back_switches": 0,
+   "zip_bytes": 49018115
+  },
+  {
+   "session": "2026-11-30_214654",
+   "person": "P03",
+   "hand": "right",
+   "pose": "point still",
+   "frames": 277,
+   "surface_mm": 2.32,
+   "palm_back_switches": 0,
+   "zip_bytes": 85185473
+  },
+  {
+   "session": "2026-11-30_214736",
+   "person": "P03",
+   "hand": "right",
+   "pose": "open close slow",
+   "frames": 788,
+   "surface_mm": 2.31,
+   "palm_back_switches": 0,
+   "zip_bytes": 244831355
+  },
+  {
+   "session": "2026-11-30_214826",
+   "person": "P03",
+   "hand": "right",
+   "pose": "finger counting",
+   "frames": 689,
+   "surface_mm": 2.39,
+   "palm_back_switches": 0,
+   "zip_bytes": 212538272
+  },
+  {
+   "session": "2026-11-30_214933",
+   "person": "P03",
+   "hand": "right",
+   "pose": "pinches each finger",
+   "frames": 812,
+   "surface_mm": 2.53,
+   "palm_back_switches": 0,
+   "zip_bytes": 251574900
+  },
+  {
+   "session": "2026-11-30_215016",
+   "person": "P03",
+   "hand": "right",
+   "pose": "wrist rotation",
+   "frames": 591,
+   "surface_mm": 2.75,
+   "palm_back_switches": 10,
+   "zip_bytes": 182693889
+  },
+  {
+   "session": "2026-11-30_215106",
+   "person": "P03",
+   "hand": "right",
+   "pose": "grasping object",
+   "frames": 317,
+   "surface_mm": 2.8,
+   "palm_back_switches": 0,
+   "zip_bytes": 95451608
+  },
+  {
+   "session": "2026-11-30_215201",
+   "person": "P03",
+   "hand": "right",
+   "pose": "free slow",
+   "frames": 826,
+   "surface_mm": 2.49,
+   "palm_back_switches": 0,
+   "zip_bytes": 256544627
+  },
+  {
+   "session": "2026-11-30_215252",
+   "person": "P03",
+   "hand": "right",
+   "pose": "free fast",
+   "frames": 1202,
+   "surface_mm": 2.68,
+   "palm_back_switches": 0,
+   "zip_bytes": 369971573
+  }
+ ]
+}
