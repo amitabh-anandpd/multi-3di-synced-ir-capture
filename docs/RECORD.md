@@ -1,147 +1,260 @@
 # How to record a person, and how to train on the data
 
-A quick, complete guide for recording a new participant with the two Ultraleap 3Di cameras and getting their data into
-training. Everything here comes from what worked, and what failed, with P01, P02 and P03. Follow it in order.
+A complete guide for recording a new participant with the two Ultraleap 3Di cameras and getting their data into training.
+Everything here comes from what worked, and what failed, with P01, P02 and P03. Follow it in order.
 
 ---
 
-## 1. Before the person arrives (5 min)
+## 1. The setup, and the words used below
+
+The two cameras look at the same space from two sides, about 90° apart (top view, approximate):
+
+```
+                 cam_A
+                   |
+                   |  looks this way
+                   v
+   cam_B  ---->   [ HAND ]      the hand is about 20-25 cm from each camera,
+   looks this way               in the middle of the space both cameras see
+```
+
+**cam_A and cam_B are defined by serial number, not by position** (`config.json`):
+
+| Name | Serial (on the device label, and printed by `python list_devices.py`) |
+|---|---|
+| **cam_A** | `LE3100040000006195-...` (ends `...82875F`) |
+| **cam_B** | `LE3100040000006230-...` (ends `...8107D7`) |
+
+Every recording since the start used this mapping, so all data and calibrations are consistent. If the cameras are
+ever moved or swapped on the table, nothing breaks: the boards recalibrate them, and the left hand still faces whichever
+device is cam_A. To find cam_A physically, unplug one camera, run `python list_devices.py`, and see which name is
+missing.
+
+| Word | Meaning |
+|---|---|
+| **facing camera** | the camera the hand is turned towards: **cam_A for the left hand, cam_B for the right hand**. Each camera names the hand correctly only from its own side |
+| **other camera** | the camera that sees the hand from the side |
+| **start position** | hand in the middle of the space between the cameras, about **20–25 cm from the facing camera**; **palm flat and turned towards the facing camera**; **fingers together and pointing up** (away from the table); wrist straight; elbow resting if possible |
+| **edge-on** | the hand turned 90° from the start position, so the facing camera sees only its thin side. The tracker loses the hand or swaps left and right here. **Never stop edge-on** |
+| **thumb side / little-finger side** | turning the palm towards the thumb side or the little-finger side, about the axis of the forearm |
+
+---
+
+## 2. Before the person arrives (5 min)
 
 | Check | Why |
 |---|---|
 | Laptop **plugged in** | On battery the cameras drop frames |
-| Run `powercfg /setactive SCHEME_MIN` (High performance) | The Balanced power plan alone cost about 10 % of frames (77 instead of 86 FPS) |
+| `powercfg /setactive SCHEME_MIN` (High performance) | The Balanced power plan alone cost about 10 % of frames (77 instead of 86 FPS) |
 | **Ultraleap Control Panel closed**; OneDrive and any copying paused | Both steal frames |
 | No direct sunlight on the table | Sunlight contains infrared and washes out the image |
 | At least **50 GB free disk** | One person's full sitting is about 40 GB |
-| One **thin object** (marker pen, 1–2 cm) ready | Used for the grasp takes; see pose 10 |
+| A **thin object** ready: a marker pen, 1–2 cm thick, matte, not metal | Used for the grasp; a thick bottle hides the hand from the tracker |
 | `python list_devices.py` shows **cam_A and cam_B connected** | |
 
-**The person:** remove **rings, watch and bracelets** (metal reflects the cameras' infrared light), and roll their sleeves above the wrist.
+**The person:** remove **rings, watch and bracelets** (metal reflects the cameras' infrared light); sleeves above the wrist.
 
-**No ruler, no tape, no markers on the hand.** The hand's measurements come later, from clicking the images. Ruler numbers
+**No ruler, no tape, no markers on the hand.** The hand's measurements come from clicking the images later. Ruler numbers
 measure the skin, not the joint centres, and made P02's hand shape wrong by up to 13 mm.
 
 ---
 
-## 2. The rules for every take
+## 3. Rules for every take
 
-- **Left hand faces cam_A, right hand faces cam_B.** Each camera names the hand correctly only from its own side.
-- **Start every take with the hand open and still for about 4 seconds**, so the tracker locks on. Then start the pose.
-- **Keep the hand in the middle of the space between the cameras**, at about 20–25 cm. P01's early left-hand takes were
-  15 cm off to one side, and that hurt training.
-- **Move slowly.** Fast or edge-on movement makes the tracker lose the hand or confuse left and right.
-- **Paste each command once**, and wait for `Done:` before the next. Pasting a command twice on one line records nothing.
-- The **notes must be exactly as written below** (`"P04 left open still"` etc.). The tools read the person, hand and pose from them.
+1. **Start every take in the start position, still, for about 4 seconds**, so the tracker locks on. Then do the pose.
+2. **Move slowly.** Fast movement and edge-on views make the tracker lose the hand or confuse left and right.
+3. **Stay in the middle**, at 20–25 cm. P01's early left-hand takes were 15 cm off to one side, and that hurt training.
+4. **End the take still**, in the start position, if the pose allows.
+5. **Paste each command once** and wait for `Done:` before the next. Pasting it twice on one line records nothing.
+6. The notes must be **exactly** as written (`"P04 left open still"`): the tools read the person, hand and pose from them.
 
 ---
 
-## 3. The recording sequence (28 takes, about 40 minutes)
+## 4. Opening board (30 s)
 
-Replace `P04` with the person's id. Run each command **one at a time**.
-
-### Opening board (30 s)
 ```
 python capture_multi.py --duration 30 --notes "board"
 ```
-Sweep the 25 mm checkerboard through the **whole space where the hand will be**: near, far, high, low, left, right,
-tilted. **Hold each position still for about 1 second**, then move on. A board that is moved too fast gives few usable
-views; a board that stays in one small area extrapolates badly to the hand.
 
-### Left hand (13 takes), then right hand (the same 13 with `right`)
+Hold the 25 mm checkerboard **facing the space between the two cameras** (so both see it), and visit about 15 positions:
+near and far, high and low, left and right of the middle, each also **tilted about 30°** one way or the other.
+**Hold every position still for about 1 second.** A board moved too fast gives few usable views (one board kept only 30
+of 336); a board that stays in a small area fits the hand badly.
 
-| # | Notes | Seconds | How to do it | What it is for |
-|---|---|---|---|---|
-| 1 | `P04 left open still` | 10 | Hand flat, fingers together, palm towards the camera, **completely still** | **Measuring the hand** (every joint visible) |
-| 2 | `P04 left fist still` | 10 | Closed fist, still | Curled pose |
-| 3 | `P04 left pinch still` | 10 | Thumb tip touching index tip, still; gap facing the camera | Thumb–finger contact |
-| 4 | `P04 left spread still` | 10 | Fingers **spread wide apart**, still | **Measuring the hand** |
-| 5 | `P04 left point still` | 10 | Index finger extended, others curled, still | One finger extended |
-| 6 | `P04 left open close slow` | 30 | Slowly open and close the hand, about 3 s each way | Smooth finger motion |
-| 7 | `P04 left finger counting` | 30 | Count 1 to 5 with the fingers, hold each for about 2 s | Individual fingers |
-| 8 | `P04 left pinches each finger` | 30 | Thumb touches each fingertip in turn, slowly | Thumb opposition |
-| 9 | `P04 left wrist rotation` | 30 | **Slowly** rotate: palm to the camera, pause 1 s, back to the camera, pause 1 s. **Reverse before the hand turns edge-on** | Hand orientation (the hardest pose for the tracker) |
-| 10 | `P04 left grasping object` | 30 | Hold the **thin object in the air** in the middle of the view; open hand 4 s, then wrap the fingers around it, keeping the fingers visible. Never put the object between the hand and the camera | Grasping |
-| 11 | `P04 left free slow` | 30 | Any natural movement, slowly | General motion |
-| 12 | `P04 left free fast` | 30 | Any natural movement, faster | Fast motion |
-| 13 | `P04 left edge of view` | 30 | Move slowly near the edges of the cameras' view | Partial views |
+---
 
-Example commands (stills are 10 s, motions 30 s):
+## 5. The 13 poses per hand
+
+Do all 13 for the **left hand** (facing **cam_A**), check them (section 7), then all 13 for the **right hand** (facing
+**cam_B**), with `right` in the notes. Replace `P04` with the person's id. Stills are **10 s**, movements **30 s**.
+
+### Still poses (10 s each): hold completely still after the first 4 s
+
+**1. Open still**: `P04 left open still`
+- **Orientation:** start position exactly: palm flat towards the facing camera, fingers straight, **together**, pointing up.
+- **Motion:** none. **Used to measure the hand**, so it matters most: no bending, no drifting.
+
+**2. Fist still**: `P04 left fist still`
+- **Orientation:** from the start position, curl all fingers into a fist; **thumb lies across the outside of the middle
+  finger**; the fist stays where the open hand was, **palm side towards the facing camera**.
+- **Motion:** none after closing.
+
+**3. Pinch still**: `P04 left pinch still`
+- **Orientation:** thumb tip touches index tip, forming an **"O"**; the other three fingers straight and pointing up.
+  Turn the hand so the **"O" opens towards the facing camera** (you can look through it from the camera).
+- **Motion:** none.
+
+**4. Spread still**: `P04 left spread still`
+- **Orientation:** start position, then **spread all five fingers as wide as comfortable**, all in one flat plane, palm
+  towards the facing camera.
+- **Motion:** none. **Used to measure the hand**, as important as the open still. (On the right hand, cam_B sometimes
+  calls a spread hand "left": open the hand flat first for 4 s, only then spread.)
+
+**5. Point still**: `P04 left point still`
+- **Orientation:** index finger straight, **pointing up**; middle, ring and little fingers curled into the palm; thumb
+  resting on the curled middle finger. Palm side towards the facing camera.
+- **Motion:** none.
+
+### Movements (30 s each)
+
+**6. Open close slow**: `P04 left open close slow`
+- **Orientation:** start position throughout; the palm keeps facing the facing camera.
+- **Motion:** close slowly into a fist (**about 3 s**), open slowly back to flat (**about 3 s**). Repeat, about 4 times.
+
+**7. Finger counting**: `P04 left finger counting`
+- **Orientation:** palm towards the facing camera throughout; start from a **fist**.
+- **Motion:** count up, holding each count **2 s**: 1 = index up; 2 = + middle; 3 = + ring; 4 = + little; 5 = + thumb
+  (open hand). Then count back down to the fist the same way. Repeat until the end.
+
+**8. Pinches each finger**: `P04 left pinches each finger`
+- **Orientation:** start position, palm towards the facing camera; the fingers not pinching stay straight.
+- **Motion:** thumb tip touches the **index** tip, hold **2 s**, release; then **middle**, **ring**, **little**, then back
+  **little → index**. Move the finger tips towards the thumb, not the hand.
+
+**9. Wrist rotation**: `P04 left wrist rotation` (the hardest pose for the tracker)
+- **Orientation:** start position, fingers pointing up; the rotation is **about the forearm**, like turning a door knob.
+- **Motion:** turn the palm **towards the thumb side by about 60°**, hold **1 s**; back to the start position, hold
+  **1 s**; turn **towards the little-finger side by about 60°**, hold **1 s**; back. About **3 s per turn**. Repeat.
+- **Never turn as far as edge-on (90°)**, and never show the back of the hand to the facing camera: that is where the
+  tracker loses the hand. 60° each way still gives 120° of orientation range.
+
+**10. Grasping object**: `P04 left grasping object`
+- **Orientation:** hold the **thin pen upright**, in the air at the start position (not on the table), in a loose fist:
+  the **backs of the fingers (knuckles) towards the facing camera**, the pen sticking out above and below the fist.
+  The pen must **never be between the hand and the facing camera**.
+- **Motion:** 4 s open hand in the start position; take the pen from the other hand; hold **5 s**; slowly tilt the pen
+  **left and right by about 30°** (from the wrist) and lift it **up and down by about 10 cm**, slowly; release; repeat.
+- Known limit: the tracker often loses a hand holding an object (left hand: under 15 % of frames in 4 tries). Two tries,
+  then keep the better take.
+
+**11. Free slow**: `P04 left free slow`
+- **Orientation:** any natural poses, mostly palm towards the facing camera.
+- **Motion:** slow natural movement of the fingers and wrist, as in daily use (waving slowly, opening, bending fingers
+  one by one), **staying within about 10 cm of the start position**.
+
+**12. Free fast**: `P04 left free fast`
+- **Orientation:** as in free slow.
+- **Motion:** the same kind of movement **at normal everyday speed**, still within about 10 cm of the start position
+  and never edge-on.
+
+**13. Edge of view**: `P04 left edge of view`
+- **Orientation:** start position (palm towards the facing camera, fingers up) throughout; do not rotate the hand.
+- **Motion:** slide the whole hand slowly, **about 5 cm per second**, from the middle **outwards in four directions,
+  one after another: up, down, towards the other camera, away from the other camera**. Go out until the hand is
+  **near the edge of the facing camera's view, but still fully inside it**, hold **2 s**, come back to the middle.
+
+### Commands
 ```
 python capture_multi.py --duration 10 --notes "P04 left open still"
-```
-```
+python capture_multi.py --duration 10 --notes "P04 left fist still"
+python capture_multi.py --duration 10 --notes "P04 left pinch still"
+python capture_multi.py --duration 10 --notes "P04 left spread still"
+python capture_multi.py --duration 10 --notes "P04 left point still"
+python capture_multi.py --duration 30 --notes "P04 left open close slow"
+python capture_multi.py --duration 30 --notes "P04 left finger counting"
+python capture_multi.py --duration 30 --notes "P04 left pinches each finger"
 python capture_multi.py --duration 30 --notes "P04 left wrist rotation"
+python capture_multi.py --duration 30 --notes "P04 left grasping object"
+python capture_multi.py --duration 30 --notes "P04 left free slow"
+python capture_multi.py --duration 30 --notes "P04 left free fast"
+python capture_multi.py --duration 30 --notes "P04 left edge of view"
 ```
-
-**After the 13 left takes, stop and check them** (section 4) before starting the right hand. Do the same after the right hand.
-
-### Closing board (30 s)
-```
-python capture_multi.py --duration 30 --notes "board"
-```
-**Never skip it.** On 2026-11-20 the cameras had moved since the afternoon, and only the closing board fitted the night's takes.
+**Run them one at a time.** Then the same 13 with `right` (facing cam_B).
 
 ---
 
-## 4. Check each take before the person leaves
+## 6. Closing board (30 s)
 
-A take fails silently: the recording looks fine, but the tracker named the wrong hand or saw nothing. Check while the person
-is still there, so a failed take is redone on the spot (redo it with the same command; the better one is kept).
+```
+python capture_multi.py --duration 30 --notes "board"
+```
+Same as the opening board. **Never skip it:** on 2026-11-20 the cameras had moved since the afternoon, and only the
+closing board fitted that night's takes.
 
-The **capture output** already tells you a lot:
+---
+
+## 7. Check each take before the person leaves
+
+A take can fail silently: the recording looks fine, but the tracker named the wrong hand or saw nothing. Check after
+the left hand and after the right hand, while the person is still there, and redo a failed take on the spot (same
+command; the better take is kept).
+
+The capture output already tells you most of it:
 ```
 cam_A: 862 frames, max queue depth 0, 861 tracking frames with a hand
 cam_B: 864 frames, max queue depth 0, 863 tracking frames with a hand
 ```
-- **Left hand:** cam_A must show many tracking frames with a hand. **0 on cam_A means redo.**
+- **Left hand:** cam_A must show many tracking frames with a hand. **0 on cam_A: redo.**
 - **Right hand:** the same for cam_B.
-- About **85 frames per second** is normal (around 860 frames in 10 s, 2,600 in 30 s). Much lower: check the power plan,
+- About **85 frames per second** is normal (about 860 in 10 s, 2,600 in 30 s). Much lower: check the power plan,
   the Control Panel and copying.
 
-For an exact check (it counts frames where the hand was named the correct side), ask for the side check. Known hard poses:
+Ask for the exact side check (it counts frames where the hand was named the correct side). What to expect:
 
-| Pose | Typical result | What to do |
+| Pose | Typical | If it fails |
 |---|---|---|
-| Wrist rotation | 25–60 % usable | Redo once, slower, with pauses; keep the better take |
-| Grasping (left hand) | often under 15 % | The tracker loses a hand holding an object. Use the thin object; accept the result after 2 tries |
-| Spread still (right hand) | cam_B sometimes calls it "left" | Redo once; open hand first, then spread |
+| Stills, open/close, counting, pinches, free | 90–100 % | Redo once; check the start position and distance |
+| Wrist rotation | 25–60 % | Redo slower, stopping at 60°, with the 1 s holds |
+| Grasping | right ~70 % with the pen; left often under 15 % | Two tries, keep the better one |
+| Right spread still | cam_B sometimes calls it "left" | Redo: flat for 4 s first, then spread |
+| Edge of view | 50–90 % | Redo going less far out |
 
 ---
 
-## 5. After recording: process, click, fit (one command each)
+## 8. After recording: process, click, fit
 
-1. **Calibrate the boards** (each one):
+1. **Calibrate both boards:**
    ```
    python pair_frames.py sessions/<board session>
    python calib_rig.py sessions/<board session>
    ```
-   Then test both rigs on the person's open still with `tools/rig_check.py` and keep the one with the smaller hand gap
+   Test both rigs on the person's open still with `tools/rig_check.py`, keep the one with the smaller hand gap
    (`tools/set_rig.py`). Under 3 mm is required.
-2. **Fuse everything:** `python process.py --latest 28`. It stops on purpose, because the person has no hand shape yet.
-3. **Click the hand** (about 30 min per hand). Click the **centre of each joint**, where the bone bends, not the knuckle bump:
+2. **Fuse everything:** `python process.py --latest 26`. It stops on purpose: the person has no hand shape yet.
+3. **Click the hand** (about 30 min per hand). Click the **centre of each joint**, where the bone bends, not the
+   knuckle bump (P03's left index knuckle was clicked 12 mm too far along the finger):
    ```
    python tools/click_joints.py --person P04 --hand left --poses open spread --per 8
    python tools/click_joints.py --person P04 --hand right --poses open spread --per 8
    ```
-4. **Shape from the clicks and pack:** `python process.py --no-fuse --latest 28`.
+4. **Shape from the clicks, and pack:** `python process.py --no-fuse --latest 26`.
 5. **One Kaggle run** (`fit_kaggle.ipynb`) with only that person's `fit_inputs/*.npz`; cell 2 must print the right count.
-6. **Finish:** `python finish.py <params zip>`. It smooths, evaluates and packs the Drive zips, and refuses mislabelled ones.
-7. **Upload:** `rclone copy <drive_upload> "gdrive:3d fist reconstruction/sessions"`, **directly into `sessions/`**, never a
-   subfolder (the training notebook only reads zips directly in `sessions/`). Never `rclone sync`: it deletes.
+6. **Finish:** `python finish.py <params zip>`: smooths, evaluates, packs the Drive zips, refuses mislabelled ones.
+7. **Upload:** `rclone copy <drive_upload> "gdrive:3d fist reconstruction/sessions"`, **directly into `sessions/`**,
+   never a subfolder (the training notebook only reads zips there). **Never `rclone sync`**: it deletes.
 
 ---
 
-## 6. Training: what to use, given the short time
+## 9. Training, given the short time
 
 The data is ready: dataset v1 is 3 people, 68 sessions, 38,748 labelled frames (`dataset_v1.json`). Use
-**`train_kaggle_v1.ipynb`**. It trains only on the frozen sessions, tests on a person the model has never seen, drops
+**`train_kaggle_v1.ipynb`**: it trains only on the frozen sessions, tests on a person the model has never seen, drops
 labels next to palm/back flips, and compares the result with Ultraleap's own tracking.
 
 ### The honest test: leave one person out
 Run three times with `TEST_PERSON = "P01"`, `"P02"`, `"P03"` and `REQUIRE_ALL = True`. The best epoch is chosen on the
-training people's held-out frames; the test person is used only once, at the end. **This is the result to report.** A
-split by time inside each session (the old notebook) mostly measures memorisation of the same people.
+training people's held-out frames; the test person is used once, at the end. **This is the result to report.** A split
+by time inside each session (the old notebook) mostly measures memorisation of the same people.
 
 ### What the first run showed (train on P01 only, test on P02)
 | | error |
@@ -151,38 +264,39 @@ split by time inside each session (the old notebook) mostly measures memorisatio
 | Ultraleap on the same sessions | 16.9 mm |
 
 The model learned something real but memorised the one person it saw (3.3 mm on P01). It was worst on poses P01 had never
-recorded (edge of view 123–134 mm, grasping 93 mm), and it stopped improving after about 5 epochs.
+recorded (edge of view 123–134 mm, grasping 93 mm), and stopped improving after about 5 epochs.
 
 ### Improvements, in order of value for the time they take
 
-| # | Change | Time | Why it should help |
+| # | Change | Time | Why |
 |---|---|---|---|
-| 1 | **Train on all three people** (leave-one-out) | none, just run it | More hands, positions and poses; the biggest single gain |
-| 2 | **Predict joints relative to the wrist**, and the wrist position separately | ~1 h | The test error was mostly hand position and orientation, not finger pose |
-| 3 | **Augmentation**: random shifts, small rotations, brightness and contrast | ~1 h | The model memorised exact positions; this forces it to generalise |
-| 4 | **Crop each image around the hand** (box from the tracker's `tracking.csv`, which is available at test time) | ~2–3 h | Makes where the hand sits in the view irrelevant (P01's hands were 15 cm off to one side) |
+| 1 | **Train on all three people** (leave-one-out) | none | More hands, positions and poses; the biggest single gain |
+| 2 | **Predict joints relative to the wrist**, the wrist position separately | ~1 h | The error was mostly hand position and orientation; root-relative targets are the standard (Iqbal et al. 2018, FreiHAND) |
+| 3 | **Augmentation**: random shifts, small rotations, brightness and contrast | ~1 h | Stops the model memorising exact positions |
+| 4 | **Crop each image around the hand** (box from the tracker's `tracking.csv`, available at test time) | ~2–3 h | Makes where the hand sits in the view irrelevant |
 | 5 | **Stop at about 10 epochs**, or keep the best checkpoint on the validation frames | none | After that it only memorises |
-| 6 | Larger backbone (ResNet-34/50) | ~0.5 h | Only after 2–4; on its own it overfits more |
+| 6 | Larger backbone (ResNet-34/50) | ~0.5 h | Only after 2–4; alone it overfits more |
 
-If there is time for only one change beyond running the three folds, do **#2 (wrist-relative)**. If there is time for two,
-add **#3 (augmentation)**.
+Time for one change only: **#2**. For two: add **#3**.
 
-### Settings
-`IMG = 256` uses about 10 GB of GPU memory with all three people; if it runs out, use `IMG = 192` for **all** runs so the
-results stay comparable. Accelerator: GPU T4 or P100, Internet on.
+`IMG = 256` uses about 10 GB of GPU memory with all three people; if it runs out, use `IMG = 192` for **all** runs so
+results stay comparable. GPU T4 or P100, Internet on.
 
 ### What to report
-For each test person: the model's median error, Ultraleap's error on the same sessions, and "BEATEN / not yet" (printed
-at the end of the notebook). The project goal (PLAN.md P5) is to beat Ultraleap on a person the model has never seen.
+For each test person: the model's error (absolute and wrist-relative), Ultraleap's error on the same sessions, and
+"BEATEN / not yet" (printed at the end). The goal (PLAN.md P5) is to beat Ultraleap on a person the model has never seen.
 
 ---
 
-## 7. Known limitations to mention in the report
+## 10. Known limitations to mention in the report
 
-- **Grasping (left hand):** the tracker rarely sees a hand holding an object, so those labels are thin or missing.
+- **Grasping (left hand):** the tracker rarely sees a hand holding an object, so those labels are thin or missing
+  (the hand-object occlusion problem, HO-3D; see RELATED_WORK.md).
+- **Wrist rotation:** the two cameras overlap little when the hand turns (38–47 %), so these takes have larger
+  camera disagreement; kept only when the fit is clean.
 - **Palm/back flips:** frames next to a flip have worse labels (about 31 mm vs 8 mm elsewhere); they are flagged
   (`flip_dist`) and dropped in training.
-- **Left-hand MANO model:** the smplx library's left-hand shape model is not mirrored correctly (documented in STATUS.md);
-  the effect on the joint labels is about 1 mm.
-- **Label accuracy:** checked against hand-clicked joints, the labels are about 8–11 mm from the clicks overall, and about
-  twice as accurate as Ultraleap at the fingertips (9 vs 18.6 mm).
+- **Left-hand MANO model:** the smplx library's left-hand shape model is not mirrored correctly (STATUS.md); about 1 mm
+  effect on the joint labels.
+- **Label accuracy:** checked against hand-clicked joints, about 8–11 mm overall, and about twice as accurate as
+  Ultraleap at the fingertips (9 vs 18.6 mm).
