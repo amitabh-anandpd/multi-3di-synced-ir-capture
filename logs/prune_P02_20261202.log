@@ -1,0 +1,4 @@
+  SKIP 2026-11-20_002354: no verified Drive zip (use --force to prune anyway)
+DELETING: 609 files, 33.39 GB across 27 of 28 P02 sessions
+keeping: fused/hands.npz, tracking.csv, groups.json, session.json, rig.json, mano/
+freed 33.39 GB; P02's sessions keep fused/hands.npz, tracking.csv, groups.json, session.json, rig.json, mano/
