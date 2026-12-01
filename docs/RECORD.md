@@ -254,7 +254,7 @@ The data is ready: dataset v1 is 3 people, 68 sessions, 38,748 labelled frames (
 labels next to palm/back flips, and compares the result with Ultraleap's own tracking.
 
 ### The honest test: leave one person out
-Run three times with `TEST_PERSON = "P01"`, `"P02"`, `"P03"` and `REQUIRE_ALL = True`. The best epoch is chosen on the
+One run does all three: `TEST_PERSONS = ["P01", "P02", "P03"]` (the default) trains a fresh model per test person and prints a summary table at the end (also saved as `results.json`), with `REQUIRE_ALL = True`. The best epoch is chosen on the
 training people's held-out frames; the test person is used once, at the end. **This is the result to report.** A split
 by time inside each session (the old notebook) mostly measures memorisation of the same people.
 
@@ -273,13 +273,13 @@ recorded (edge of view 123–134 mm, grasping 93 mm), and stopped improving afte
 | # | Change | Time | Why |
 |---|---|---|---|
 | 1 | **Train on all three people** (leave-one-out) | none | More hands, positions and poses; the biggest single gain |
-| 2 | **Predict joints relative to the wrist**, the wrist position separately | ~1 h | The error was mostly hand position and orientation; root-relative targets are the standard (Iqbal et al. 2018, FreiHAND) |
-| 3 | **Augmentation**: random shifts, small rotations, brightness and contrast | ~1 h | Stops the model memorising exact positions |
+| 2 | **Predict joints relative to the wrist**, the wrist position separately: set `WRIST_RELATIVE = True` | done | The error was mostly hand position and orientation; root-relative targets are the standard (Iqbal et al. 2018, FreiHAND) |
+| 3 | **Augmentation**: set `AUGMENT = True` (per-view brightness, contrast, gamma, noise, and cutout) | done | Harder to memorise; cutout helps with occlusion. **No shifts or rotations:** the labels are 3D in cam_A's frame and no image warp is consistent for both cameras, so they would corrupt the labels |
 | 4 | **Crop each image around the hand** (box from the tracker's `tracking.csv`, available at test time) | ~2–3 h | Makes where the hand sits in the view irrelevant |
 | 5 | **Stop at about 10 epochs**, or keep the best checkpoint on the validation frames | none | After that it only memorises |
 | 6 | Larger backbone (ResNet-34/50) | ~0.5 h | Only after 2–4; alone it overfits more |
 
-Time for one change only: **#2**. For two: add **#3**.
+**#2 and #3 are switches in `train_kaggle_v1.ipynb`, both off by default.** Run the three folds first with both off (the baseline), then again with both on, and report both: the before/after comparison is the result.
 
 `IMG = 256` uses about 10 GB of GPU memory with all three people; if it runs out, use `IMG = 192` for **all** runs so
 results stay comparable. GPU T4 or P100, Internet on.
