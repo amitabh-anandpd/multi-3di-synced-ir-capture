@@ -1239,3 +1239,27 @@ hand, checked on P02 (exactly its two open and two spread stills).
   together; the current shape (2.52 mm, thumb/middle/ring/palm within 5 mm) is kept. Open: check the index clicks
   themselves (where the index knuckle was clicked) on the next visit.
 - P03 left: 10 sessions packed; excluded: point still (rig gap 4.16); held out: wrist rotation, grasping object. P03 right: 12 packed (215622 now excluded). P03 total: 22 active.
+
+## Left-hand MANO shape bug, and the P03 left-index gap explained (2026-12-01)
+
+**smplx loads MANO_LEFT with shape directions identical to MANO_RIGHT's** (checked: |left - right| = 0 on x, y and z).
+For a mirrored hand the x column must be negated (smplx issue #48; InterHand2.6M and others apply
+`shapedirs[:, 0, :] *= -1` to the left layer). `fit_mano.Hand` does not, so on every left hand the shape (beta)
+deformations act mirrored across the hand. Visible symptom: all three left shapes have the index longer than the
+middle finger (P01 90.0/88.9, P02 90.3/88.0, P03 90.4/87.8); all three right shapes the other way round, as do the
+clicks on every hand.
+
+Test, P03 left refit from the same clicks: with the fix, thumb 117.9 -> 119.6, middle 87.8 -> 90.5, palm 76.3 -> 79.3
+(clicked 122.2 / 93.0 / 79.0) and surface 2.56 -> 2.52 mm; ring 87.0 -> 93.2 and little 65.6 -> 72.0 overshoot the
+clicks (90.4 / 66.6); index unchanged at 90.4. Net: ~3 mm less total disagreement over the 6 measurements.
+Impact on labels is small: the joints are fitted to the point cloud with that same model, and left hands are only
+~1 mm worse than right vs the clicks (P03 8.8 vs 7.9, P01 11.5 vs 9.8 mm).
+**Not applied yet**: every left shape and every packed left session uses the model as loaded, so the fix must be a
+single batch over ALL left hands (P01 left needs its sessions extracted from archive 1.zip), with a flag in the shape
+files so old and new betas cannot be mixed, and the same fix in whatever builds meshes from the betas downstream.
+
+**The P03 left-index gap is a click effect, not the shape.** Along-the-finger offset of each clicked joint from the
+fitted one: P03 left index MCP +12.5 mm (towards the tip), PIP +4.0, DIP +5.0, tip +2.9, so the clicked index is
+~9.6 mm shorter; other fingers' MCPs +5.2/+7.4, other hands' index MCPs +3.5/+4.5/-2.3. In that view the knuckle was
+most likely clicked on the knuckle bump/crease instead of the joint centre. Re-click a few P03 left index knuckles
+deliberately at the joint centre before trusting 82.6 mm.

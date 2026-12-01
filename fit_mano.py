@@ -47,6 +47,9 @@ class Hand:
         path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mano", f"MANO_{side.upper()}_np.pkl")
         self.m = smplx.MANO(path, is_rhand=side == "right", use_pca=False, flat_hand_mean=True)
         self.faces = self.m.faces.astype(np.int64)
+        # NOTE (2026-12-01, STATUS.md): smplx loads MANO_LEFT with shapedirs IDENTICAL to the right hand's; a mirrored
+        # hand needs the x column negated (smplx issue #48). Not fixed here yet: every left shape and every packed left
+        # session was fitted with the model as loaded, so a fix must refit all left hands together in one batch.
 
     def __call__(self, betas, orient, pose, transl):
         o = self.m(betas=betas, global_orient=orient, hand_pose=pose, transl=torch.zeros_like(transl))
