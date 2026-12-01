@@ -10,3 +10,4 @@ drive_upload/
 drive_hold/
 raw_archive/
 training_results/**/*.pt
+kaggle_upload_v1_1/

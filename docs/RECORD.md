@@ -279,6 +279,8 @@ recorded (edge of view 123–134 mm, grasping 93 mm), and stopped improving afte
 | 5 | **Stop at about 10 epochs**, or keep the best checkpoint on the validation frames | none | After that it only memorises |
 | 6 | Larger backbone (ResNet-34/50) | ~0.5 h | Only after 2–4; alone it overfits more |
 
+**Data source:** Google Drive limits repeated public downloads (it refused after 3 zips on 2026-12-02). Upload the zips once as a private Kaggle dataset (`kaggle_upload_v1_1/`, 61 zips, 10.6 GB) and attach it to the notebook: sessions found in `/kaggle/input` are used directly, and only missing ones come from Drive.
+
 **#2 and #3 run automatically:** `VARIANTS = [(False, False), (True, True)]` trains the baseline and the improved model (wrist-relative + augmentation) for every test person in one run, from one download, and prints a comparison table. The notebook downloads only the manifest's sessions; if Google Drive refuses a download (it limits repeated public downloads), wait about an hour and run again: finished downloads are kept.
 
 `IMG = 256` uses about 10 GB of GPU memory with all three people; if it runs out, use `IMG = 192` for **all** runs so
