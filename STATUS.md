@@ -1207,3 +1207,35 @@ images against the same clicks before building any pre-fill; markers only in a s
 Done (2026-11-21): `click_joints.py --poses open spread` (matches the notes "open still" / "spread still", so not
 "open close slow"); process.py, click_shape.py and PLAN.md now suggest `--poses open spread --per 8`: 32 frames per
 hand, checked on P02 (exactly its two open and two spread stills).
+
+## P03 sitting 2026-11-30: findings (before fitting)
+
+- **`segment.drawn_mask` aborted the whole fuse on the two "edge of view" takes** (`cv2.line` thickness assertion).
+  A hand at the edge of one camera's view is seen only by the other; that camera's LeapC joints are moved across via
+  rig.json, and some land BEHIND the lens (z -54 and -47 mm measured), where the bone thickness f*w/z is huge or
+  negative and the pixel position infinite. Fix: joints with non-finite or z <= 10 mm are left out of the mask
+  (their bones skipped, the hull built from the rest), pixel coordinates clipped, thickness capped at 32000.
+  Checked: identical masks to the old version on 204 normal frames of 5 sessions; on the cross-camera path the old
+  version errored on 1 and 4 frames, the new one on none. P01/P02 never hit this (no edge-of-view takes before P02,
+  and P02's were seen from the right side).
+- **Power plan**: the default Balanced plan gave 77 FPS; `powercfg /setactive SCHEME_MIN` gave 86 FPS.
+- **Boards**: 211326 (residual 3.65 mm) and 212048 (2.62 mm); P03 open-still hand gap 2.30/2.93 vs 2.09/2.88 mm.
+  The last board is pinned to all 26 takes; the cameras were stable, so no closing board.
+- **Side check**: 23 of 26 usable; retake left grasping object (failed: no left hand named), left wrist rotation
+  (37 %), right grasping object (29 %).
+- **Rig check**: 6 takes exceed 3.0 mm (left point still 4.16, left wrist rotation 3.20, left grasping 3.17,
+  right pinch still 3.08, right point still 6.33, right pinches each finger 3.63); re-fused with `--refine`.
+- **Clicks**: P03 left measured from 11 moments (little finger from 3 moments that agree to 1.6 mm).
+
+## P03 (2026-11-30/12-01): finish, exclusion, left-index test
+
+- `2026-11-30_215622` (right edge of view) excluded: surface 6.08 mm, 61 palm/back flips, jitter 12.8. Its zip moved to
+  drive_hold/. P03 is now 22 active sessions.
+- Left hand: the index is 7.6 mm longer than the clicks (p25-p75 -9.4 to -6.7 mm). Tested `fit_mano.py --click-weight`
+  (new; default 0.02 keeps every earlier shape identical):
+  finger terms at 2.0: index 84.5 (good), but thumb 101 vs 122 and palm 67 vs 79 (bad), surface 2.33 mm.
+  All terms at 0.5 or 2.0: index 89.6 (no change), surface 2.71 mm (worse than 2.52).
+  Conclusion: MANO ties palm width to finger length, so the clicked index, thumb and palm cannot all be matched
+  together; the current shape (2.52 mm, thumb/middle/ring/palm within 5 mm) is kept. Open: check the index clicks
+  themselves (where the index knuckle was clicked) on the next visit.
+- P03 left: 10 sessions packed; excluded: point still (rig gap 4.16); held out: wrist rotation, grasping object. P03 right: 12 packed (215622 now excluded). P03 total: 22 active.

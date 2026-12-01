@@ -276,6 +276,9 @@ if __name__ == "__main__":
     ap.add_argument("--shape", nargs="+", help="still sessions to fit the person's shape on")
     ap.add_argument("--shape-frames", type=int, default=12, help="frames used for the shape, in total")
     ap.add_argument("--person", default="P01", help="--shape: person id; writes shapes/<person>_<side>.json")
+    ap.add_argument("--click-weight", type=float, default=0.02,
+                    help="--shape: weight of the click-length target (default 0.02). Raise it when the fit keeps a "
+                         "finger far from its triangulated click (2026-11-30: left index 90 vs 82.6 mm at 0.02)")
     ap.add_argument("--every", type=int, default=1, help="fit every Nth fused frame")
     ap.add_argument("--max-frames", type=int, default=0)
     ap.add_argument("--ply-every", type=int, default=30)
@@ -334,14 +337,14 @@ if __name__ == "__main__":
                 if click_dict:
                     fl_t = {k: sum((j_m[0][a] - j_m[0][b]).norm()
                                    for a, b in zip(FINGERS[k], FINGERS[k][1:])) for k in click_dict}
-                    loss_m = loss_m + 0.02 * sum((fl_t[k] - v_) ** 2 for k, v_ in click_dict.items()) / len(click_dict)
+                    loss_m = loss_m + args.click_weight * sum((fl_t[k] - v_) ** 2 for k, v_ in click_dict.items()) / len(click_dict)
                 if thumb_mm:
                     # full chain CMC(13)->MCP(14)->IP(15)->tip(16)
                     t_len = sum((j_m[0][a] - j_m[0][b]).norm()
                                 for a, b in zip(FINGERS["thumb"], FINGERS["thumb"][1:]))
-                    loss_m = loss_m + 0.02 * (t_len - thumb_mm) ** 2
+                    loss_m = loss_m + args.click_weight * (t_len - thumb_mm) ** 2
                 if palm_mm:
-                    loss_m = loss_m + 0.02 * ((j_m[0][1] - j_m[0][7]).norm() - palm_mm) ** 2
+                    loss_m = loss_m + args.click_weight * ((j_m[0][1] - j_m[0][7]).norm() - palm_mm) ** 2
                 loss_m.backward()
                 opt_m.step()
             o, p, t, betas = o_m.detach(), p_m.detach(), t_m.detach(), b_m.detach().unsqueeze(0) if b_m.dim() == 1 else b_m.detach()
