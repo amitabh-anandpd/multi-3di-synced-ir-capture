@@ -1263,3 +1263,29 @@ fitted one: P03 left index MCP +12.5 mm (towards the tip), PIP +4.0, DIP +5.0, t
 ~9.6 mm shorter; other fingers' MCPs +5.2/+7.4, other hands' index MCPs +3.5/+4.5/-2.3. In that view the knuckle was
 most likely clicked on the knuckle bump/crease instead of the joint centre. Re-click a few P03 left index knuckles
 deliberately at the joint centre before trusting 82.6 mm.
+
+## Training: dataset v1 baseline, and dataset v1.1 (2026-12-02)
+
+First full leave-one-person-out run (`train_kaggle_v1.ipynb`, dataset v1 = 68 sessions, WRIST_RELATIVE and AUGMENT
+off, IMG 256, 15 epochs; `training_results/v1_baseline/results.json`). Median per test session:
+
+| test person | model | Ultraleap | mean-hand floor |
+|---|---|---|---|
+| P01 | 48.4 mm | 16.2 | 84.4 |
+| P02 | 34.7 mm | 16.9 | 72.1 |
+| P03 | 39.3 mm | 18.2 | 69.6 |
+| mean | 40.8 mm | 17.1 | |
+
+The model learns pose (about half the mean-hand floor) but is ~2.4x Ultraleap on an unseen person. Train 4.8 mm,
+held-out frames of the training people ~12 mm, unseen person 35-48 mm: generalising to a new person is the problem.
+Worst sessions: edge of view (100-113 mm) and wrist rotation.
+
+**The 7 P01 sessions of 2026-11-06 were recorded in a different camera layout**: cam_B on the other side of cam_A
+((-151, 119, 190) mm in cam_A's frame, against (193..227, -36..-41, 155..166) on every later day), with the hand ~20 cm
+elsewhere in cam_A's view. Their labels are correct (per-session rig), but the images of a pose look completely
+different. As P01's test sessions they scored 106-215 mm (worse than the mean hand), against 21-77 mm for P01's other
+sessions (median 42.1 mm without them).
+
+**Dataset v1.1 = v1 minus those 7 sessions** (`dataset_v1_1.json`: 61 sessions, 35,271 frames; P01 15, P02 24, P03 22;
+one camera layout throughout). v1 stays frozen as it was. `train_kaggle_v1.ipynb` now reads v1.1 by default; the
+baseline and the improved model (WRIST_RELATIVE + AUGMENT) are to be compared on v1.1.

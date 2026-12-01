@@ -1,0 +1,44 @@
+{
+ "settings": {
+  "WRIST_RELATIVE": false,
+  "AUGMENT": false,
+  "MAX_FLIP": 1,
+  "IMG": 256,
+  "EPOCHS": 15
+ },
+ "results": {
+  "P01": {
+   "frames": 12428,
+   "mean_mm": 76.51461029052734,
+   "wrist_rel_mm": 55.123409271240234,
+   "floor_mm": 84.41162872314453,
+   "model_mm": 48.39714431762695,
+   "model_rel_mm": 45.75337028503418,
+   "leapc_mm": 16.215,
+   "leapc_centred_mm": 6.91,
+   "sessions": 22
+  },
+  "P02": {
+   "frames": 13257,
+   "mean_mm": 39.81652069091797,
+   "wrist_rel_mm": 41.56202697753906,
+   "floor_mm": 72.12068939208984,
+   "model_mm": 34.6622428894043,
+   "model_rel_mm": 37.064823150634766,
+   "leapc_mm": 16.89,
+   "leapc_centred_mm": 7.130000000000001,
+   "sessions": 24
+  },
+  "P03": {
+   "frames": 12800,
+   "mean_mm": 44.96079635620117,
+   "wrist_rel_mm": 41.08677673339844,
+   "floor_mm": 69.55291748046875,
+   "model_mm": 39.32575225830078,
+   "model_rel_mm": 41.8859748840332,
+   "leapc_mm": 18.21,
+   "leapc_centred_mm": 7.735,
+   "sessions": 22
+  }
+ }
+}
