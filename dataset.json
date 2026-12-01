@@ -1421,7 +1421,8 @@
    "rig_overlap_pct": 50,
    "fused_frames": 855,
    "fused_every": 3,
-   "rig_refined": false
+   "rig_refined": false,
+   "exclude": "rig gap 3.20 mm and only 37 % of frames with a correctly named hand; retake pending"
   },
   "2026-11-30_213931": {
    "person": "P03",
@@ -1436,7 +1437,8 @@
    "rig_overlap_pct": 54,
    "fused_frames": 745,
    "fused_every": 3,
-   "rig_refined": false
+   "rig_refined": false,
+   "exclude": "rig gap 3.17 mm and no camera named a left hand; retake pending"
   },
   "2026-11-30_214027": {
    "person": "P03",
