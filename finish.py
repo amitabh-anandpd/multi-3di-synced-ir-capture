@@ -29,7 +29,8 @@ args = ap.parse_args()
 
 zp = args.zip
 if not zp:
-    cands = glob.glob("fit_inputs/params*.zip") + glob.glob(os.path.expanduser("~/Downloads/params*.zip"))
+    cands = (glob.glob("fit_inputs/params*.zip") + glob.glob("fit_inputs/params/*.zip")
+             + glob.glob(os.path.expanduser("~/Downloads/params*.zip")))
     if not cands:
         sys.exit("no params.zip in fit_inputs/ or Downloads: download it from the Kaggle notebook's output first")
     zp = max(cands, key=os.path.getmtime)

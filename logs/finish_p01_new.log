@@ -1,0 +1,74 @@
+using fit_inputs/params mine.zip (2026-12-01 19:41)
+2026-12-01_170823: 239 frames, smoothed (sigma 2): point-to-mesh 2.24 mm, jitter 0.24
+2026-12-01_170910: 268 frames, smoothed (sigma 2): point-to-mesh 2.31 mm, jitter 0.27
+2026-12-01_171849: 663 frames, smoothed (sigma 1): point-to-mesh 2.91 mm, jitter 3.85, 10 palm/back switches
+2026-12-01_172033: 637 frames, smoothed (sigma 1): point-to-mesh 2.78 mm, jitter 2.98, 9 palm/back switches
+2026-12-01_172434: 232 frames, smoothed (sigma 2): point-to-mesh 2.04 mm, jitter 0.18
+2026-12-01_172618: 672 frames, smoothed (sigma 1): point-to-mesh 2.56 mm, jitter 1.90, 2 palm/back switches
+2026-12-01_172717: 724 frames, smoothed (sigma 1): point-to-mesh 3.26 mm, jitter 3.64, 3 palm/back switches
+2026-12-01_173205: 251 frames, smoothed (sigma 2): point-to-mesh 2.15 mm, jitter 0.22
+2026-12-01_173300: 226 frames, smoothed (sigma 1): point-to-mesh 2.75 mm, jitter 3.49
+2026-12-01_173451: 512 frames, smoothed (sigma 1): point-to-mesh 2.53 mm, jitter 2.57, 1 palm/back switches
+
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+
+session pose           frames surface mm   p90 speed mm/s  jitter vs LeapC mm  centred
+170823  P01 left open still    120       2.24 12.11         30    0.21        18.8      8.1
+170910  P01 left spread still    134       2.32  2.55         54    0.25        15.5      2.2
+171849  P01 left wrist rotation    332       2.90  4.69        314    3.48        19.1     17.4
+172033  P01 left edge of view    319       2.81  5.12        285    2.70        15.0      8.5
+172434  P01 right open still    116       2.03  2.11         26    0.16        16.8      1.5
+172618  P01 right grasping object    336       2.54  3.38        157    1.68        17.7     16.7
+172717  P01 right edge of view    362       3.33 16.27        406    3.57        14.9     12.7
+173205  P01 right spread still    126       2.16  2.21         36    0.19        14.6      1.1
+173300  P01 right wrist rotation    113       2.81  3.47        261    3.46        24.3     13.4
+173451  P01 left grasping object    256       2.56  3.42        224    2.24        15.8     12.3
+
+by hand speed (95th-percentile joint speed):
+      0-50 mm/s:   409 frames, surface 2.17 mm (p90 2.51), vs LeapC centred 2.6 mm
+    50-150 mm/s:   468 frames, surface 2.44 mm (p90 3.06), vs LeapC centred 13.6 mm
+   150-400 mm/s:   810 frames, surface 2.73 mm (p90 4.04), vs LeapC centred 12.7 mm
+      400+ mm/s:   527 frames, surface 3.46 mm (p90 11.30), vs LeapC centred 14.8 mm
+
+MANO vs LeapC by joint type, all sessions (raw / mean offset removed per session), mm:
+  wrist                            9.2 /   7.2
+  knuckle (MCP; thumb CMC)        14.3 /   8.5
+  middle joint (PIP; thumb MCP)   15.1 /  11.0
+  end joint (DIP; thumb IP)       16.9 /  12.7
+  tip                             26.8 /  16.8
+
+worst frames (surface distance):
+  172033 P01 left edge of view frame 12488: 47.11 mm at 847 mm/s
+  172717 P01 right edge of view frame 22677: 41.84 mm at 327 mm/s
+  172717 P01 right edge of view frame 22979: 41.32 mm at 410 mm/s
+  172717 P01 right edge of view frame 22613: 38.58 mm at 245 mm/s
+  171849 P01 left wrist rotation frame 8531: 35.83 mm at 3519 mm/s
+  172717 P01 right edge of view frame 22062: 35.10 mm at 822 mm/s
+  172717 P01 right edge of view frame 22955: 33.27 mm at 803 mm/s
+  172717 P01 right edge of view frame 23884: 32.20 mm at 1146 mm/s
+
+wrote fit_inputs\evaluation_20261201_1949.json
+2026-12-01_170823: 239 labelled pairs -> drive_upload\2026-12-01_170823.zip (79 MB)
+2026-12-01_170910: 268 labelled pairs -> drive_upload\2026-12-01_170910.zip (84 MB)
+2026-12-01_171849: 663 labelled pairs -> drive_upload\2026-12-01_171849.zip (205 MB)
+2026-12-01_172033: 637 labelled pairs -> drive_upload\2026-12-01_172033.zip (198 MB)
+2026-12-01_172434: 232 labelled pairs -> drive_upload\2026-12-01_172434.zip (72 MB)
+2026-12-01_172618: 672 labelled pairs -> drive_upload\2026-12-01_172618.zip (199 MB)
+2026-12-01_172717: 724 labelled pairs -> drive_upload\2026-12-01_172717.zip (225 MB)
+2026-12-01_173205: 251 labelled pairs -> drive_upload\2026-12-01_173205.zip (78 MB)
+2026-12-01_173300: 226 labelled pairs -> drive_upload\2026-12-01_173300.zip (70 MB)
+2026-12-01_173451: 512 labelled pairs -> drive_upload\2026-12-01_173451.zip (157 MB)
+
+
+12 zip(s) packed before the "side" key (prose is correct; re-pack when convenient): 2026-11-06_035647, 2026-11-06_035726, 2026-11-06_035752, 2026-11-06_035809, ...
+78 of 78 zips OK in drive_upload
+next: drag these drive_upload/*.zip into the shared Drive's sessions/ folder

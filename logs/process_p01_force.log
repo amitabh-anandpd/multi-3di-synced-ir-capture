@@ -1,0 +1,11 @@
+== 2026-12-01_171849  'P01 left wrist rotation'  (P01 left)
+   already fused (712 frames); rig check: gap 3.3 mm -> FAILED
+== 2026-12-01_173300  'P01 right wrist rotation'  (P01 right)
+   already fused (832 frames); rig check: gap 3.67 mm -> FAILED
+   sessions/2026-12-01_171849: 663 frames (406 with LeapC joints) -> fit_inputs\2026-12-01_171849.npz (10 MB)
+   done in 0.1 min
+   sessions/2026-12-01_173300: 226 frames (226 with LeapC joints) -> fit_inputs\2026-12-01_173300.npz (3 MB)
+   done in 0.2 min
+
+packed 2: ['2026-12-01_171849', '2026-12-01_173300']
+next: upload these fit_inputs/<session>.npz files as a Kaggle dataset, run fit_kaggle.ipynb, download params.zip into fit_inputs/, then: python finish.py

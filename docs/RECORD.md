@@ -238,8 +238,10 @@ Ask for the exact side check (it counts frames where the hand was named the corr
    python tools/click_joints.py --person P04 --hand right --poses open spread --per 8
    ```
 4. **Shape from the clicks, and pack:** `python process.py --no-fuse --latest 26`.
-5. **One Kaggle run** (`fit_kaggle.ipynb`) with only that person's `fit_inputs/*.npz`; cell 2 must print the right count.
-6. **Finish:** `python finish.py <params zip>`: smooths, evaluates, packs the Drive zips, refuses mislabelled ones.
+5. **One Kaggle run** (`fit_kaggle.ipynb`): copy that person's `fit_inputs/<session>.npz` into
+   `fit_inputs/kaggle_upload/P04/`, upload only that folder as a Kaggle dataset; cell 2 must print the right count.
+6. **Finish:** save Kaggle's `params.zip` as `fit_inputs/params/params_P04.zip`, then
+   `python finish.py fit_inputs/params/params_P04.zip`: smooths, evaluates, packs the Drive zips, refuses mislabelled ones.
 7. **Upload:** `rclone copy <drive_upload> "gdrive:3d fist reconstruction/sessions"`, **directly into `sessions/`**,
    never a subfolder (the training notebook only reads zips there). **Never `rclone sync`**: it deletes.
 
@@ -300,3 +302,18 @@ For each test person: the model's error (absolute and wrist-relative), Ultraleap
   effect on the joint labels.
 - **Label accuracy:** checked against hand-clicked joints, about 8–11 mm overall, and about twice as accurate as
   Ultraleap at the fingertips (9 vs 18.6 mm).
+
+---
+
+## 11. Where the files live
+
+**Google Drive (`3d fist reconstruction/`):** `sessions/` = every labelled zip, flat (training reads only these);
+`dataset_v1.json` = the frozen training set; `raw_archive/<person>/` = raw recordings; `labels/` = hand clicks;
+`fit_inputs/` = fit backups; `dataset/` and `checkpoints/` = the earlier single-camera work; `old_tests/` = early test
+leftovers; `README.txt` explains it. Real names never appear on the Drive: people are P01, P02, ...
+
+**This laptop (all git-ignored):** `sessions/<date_time>/` = raw recordings (flat: every tool uses this path);
+`drive_upload/` = zips ready for the Drive, `drive_hold/` = zips held back; `fit_inputs/<session>.npz` and
+`_params.npz` = fit inputs and results (flat: the tools use these paths), `fit_inputs/params/params_<person>.zip` =
+Kaggle results, `fit_inputs/kaggle_upload/<person>/` = what was uploaded to Kaggle; `labels/joints/` = clicks;
+`raw_archive/<person>/` = archived raw recordings; `logs/` (in git) = run logs.

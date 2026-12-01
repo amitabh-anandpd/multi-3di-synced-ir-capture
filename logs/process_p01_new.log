@@ -1,0 +1,52 @@
+== 2026-12-01_170823  'P01 left open still'  (P01 left)
+   groups kept: 715 of 800 reference frames (89.4 %);  fps cam_A 79.8, cam_B 78.9   (below 85: Ultraleap Control Panel open?)
+   fused 239 frames (every 3), 50494 points/frame; rig check: gap 1.23 mm, overlap 91 % -> OK
+== 2026-12-01_170910  'P01 left spread still'  (P01 left)
+   groups kept: 804 of 866 reference frames (92.8 %);  fps cam_A 81.3, cam_B 81.9   (below 85: Ultraleap Control Panel open?)
+   fused 268 frames (every 3), 51415 points/frame; rig check: gap 1.4 mm, overlap 84 % -> OK
+== 2026-12-01_171849  'P01 left wrist rotation'  (P01 left)
+   groups kept: 2136 of 2397 reference frames (89.1 %);  fps cam_A 79.9, cam_B 80.1   (below 85: Ultraleap Control Panel open?)
+   fused 712 frames (every 3), 33337 points/frame; rig check: gap 3.3 mm, overlap 47 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.3 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-12-01_173451  'P01 left grasping object'  (P01 left)
+   groups kept: 2516 of 2607 reference frames (96.5 %);  fps cam_A 86.9, cam_B 87.0
+   fused 839 frames (every 3), 17826 points/frame; rig check: gap 2.32 mm, overlap 49 % -> OK
+== 2026-12-01_172033  'P01 left edge of view'  (P01 left)
+   groups kept: 1936 of 2157 reference frames (89.8 %);  fps cam_A 71.9, cam_B 71.7   (below 85: Ultraleap Control Panel open?)
+   fused 646 frames (every 3), 32021 points/frame; rig check: gap 1.91 mm, overlap 65 % -> OK
+== 2026-12-01_172434  'P01 right open still'  (P01 right)
+   groups kept: 696 of 856 reference frames (81.3 %);  fps cam_A 85.4, cam_B 84.9   (below 85: Ultraleap Control Panel open?)
+   fused 232 frames (every 3), 54235 points/frame; rig check: gap 2.26 mm, overlap 94 % -> OK
+== 2026-12-01_173205  'P01 right spread still'  (P01 right)
+   groups kept: 788 of 849 reference frames (92.8 %);  fps cam_A 84.8, cam_B 84.3   (below 85: Ultraleap Control Panel open?)
+   fused 263 frames (every 3), 52269 points/frame; rig check: gap 2.09 mm, overlap 89 % -> OK
+== 2026-12-01_173300  'P01 right wrist rotation'  (P01 right)
+   groups kept: 2496 of 2612 reference frames (95.6 %);  fps cam_A 87.1, cam_B 86.9
+   fused 832 frames (every 3), 9510 points/frame; rig check: gap 3.67 mm, overlap 38 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.67 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-12-01_172618  'P01 right grasping object'  (P01 right)
+   groups kept: 2342 of 2556 reference frames (91.6 %);  fps cam_A 85.2, cam_B 84.9   (below 85: Ultraleap Control Panel open?)
+   fused 781 frames (every 3), 19216 points/frame; rig check: gap 2.1 mm, overlap 54 % -> OK
+== 2026-12-01_172717  'P01 right edge of view'  (P01 right)
+   groups kept: 2174 of 2375 reference frames (91.5 %);  fps cam_A 79.2, cam_B 78.9   (below 85: Ultraleap Control Panel open?)
+   fused 725 frames (every 3), 39253 points/frame; rig check: gap 2.03 mm, overlap 49 % -> OK
+   sessions/2026-12-01_170823: 239 frames (238 with LeapC joints) -> fit_inputs\2026-12-01_170823.npz (4 MB)
+   done in 41.1 min
+   sessions/2026-12-01_170910: 268 frames (268 with LeapC joints) -> fit_inputs\2026-12-01_170910.npz (4 MB)
+   done in 38.6 min
+   sessions/2026-12-01_173451: 512 frames (117 with LeapC joints) -> fit_inputs\2026-12-01_173451.npz (8 MB)
+   done in 29.7 min
+   sessions/2026-12-01_172033: 637 frames (439 with LeapC joints) -> fit_inputs\2026-12-01_172033.npz (9 MB)
+   done in 26.2 min
+   sessions/2026-12-01_172434: 232 frames (232 with LeapC joints) -> fit_inputs\2026-12-01_172434.npz (4 MB)
+   done in 19.8 min
+   sessions/2026-12-01_173205: 251 frames (120 with LeapC joints) -> fit_inputs\2026-12-01_173205.npz (4 MB)
+   done in 16.7 min
+   sessions/2026-12-01_172618: 672 frames (613 with LeapC joints) -> fit_inputs\2026-12-01_172618.npz (10 MB)
+   done in 11.9 min
+   sessions/2026-12-01_172717: 724 frames (724 with LeapC joints) -> fit_inputs\2026-12-01_172717.npz (11 MB)
+   done in 8.4 min
+
+packed 8: ['2026-12-01_170823', '2026-12-01_170910', '2026-12-01_173451', '2026-12-01_172033', '2026-12-01_172434', '2026-12-01_173205', '2026-12-01_172618', '2026-12-01_172717']
+NOT packed 2: ['2026-12-01_171849', '2026-12-01_173300']
+next: upload these fit_inputs/<session>.npz files as a Kaggle dataset, run fit_kaggle.ipynb, download params.zip into fit_inputs/, then: python finish.py

@@ -1,0 +1,13 @@
+== 2026-12-01_171849  'P01 left wrist rotation'  (P01 left)
+   groups kept: 2136 of 2397 reference frames (89.1 %);  fps cam_A 79.9, cam_B 80.1   (below 85: Ultraleap Control Panel open?)
+   refinement: 6.18 deg, 20.06 mm from 67 frames; on 66 other frames the gap goes 7.28 -> 6.48 mm -> NOT used
+   fused 712 frames (every 3), 33337 points/frame; rig check: gap 3.3 mm, overlap 47 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.3 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-12-01_173300  'P01 right wrist rotation'  (P01 right)
+   groups kept: 2496 of 2612 reference frames (95.6 %);  fps cam_A 87.1, cam_B 86.9
+   refinement: 21.08 deg, 64.33 mm from 23 frames; on 22 other frames the gap goes 7.37 -> 7.28 mm -> NOT used
+   fused 832 frames (every 3), 9510 points/frame; rig check: gap 3.67 mm, overlap 38 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.67 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+
+packed 0: []
+NOT packed 2: ['2026-12-01_171849', '2026-12-01_173300']
