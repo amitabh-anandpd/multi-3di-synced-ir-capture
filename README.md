@@ -23,12 +23,30 @@ trained on it) is in progress: the tooling and the accuracy work are done, more 
 
 ## Read next
 
-- **[HANDOFF.md](HANDOFF.md)** — start here to run anything. Setup, the files that are not in git, every
+- **[HANDOFF.md](docs/HANDOFF.md)** — start here to run anything. Setup, the files that are not in git, every
   command in order, and the known failure modes.
-- **[PLAN.md](PLAN.md)** — the milestones (M, N, P) with their exit criteria, and what each phase still owes.
-- **[STATUS.md](STATUS.md)** — every measured result, in the order it was measured.
+- **[PLAN.md](docs/PLAN.md)** — the milestones (M, N, P) with their exit criteria, and what each phase still owes.
+- **[STATUS.md](docs/STATUS.md)** — every measured result, in the order it was measured.
+- **[RECORD.md](docs/RECORD.md)** — how to record a new person (all 13 poses per hand, step by step) and how to
+  train on the data, with the model improvements ranked by value for the time.
+- **`dataset_v1.json`** — the frozen dataset used for training: 3 people, 68 sessions, 38,748 labelled frames.
 - **`dataset.json`** — one row per session: person, hand, poses, rig, FPS, frame count, surface error,
   packed zip. Read this for training splits rather than scanning folders.
+
+## Repository layout
+
+| Where | What |
+|---|---|
+| top level `*.py` | the pipeline, one script per step (capture, pair, fuse, fit, process, finish); they import each other, so they stay together |
+| `tools/` | checks and helpers: rig check, clicking, evaluation, packing for the Drive, pruning |
+| `*.ipynb` | Kaggle notebooks: `fit_kaggle` (MANO fit), `train_kaggle_v1` (leave-one-person-out training), `train_kaggle` (original), `inspect_drive` |
+| `dataset_v1.json`, `dataset.json` | the frozen training set, and the record of every session |
+| `shapes/` | one MANO hand shape per person and hand (`P02_left.json`, ...) |
+| `units/` | each camera's stereo calibration |
+| `rig.json`, `config.json` | the current camera rig, and the camera names |
+| `docs/` | HANDOFF, PLAN, STATUS, RECORD |
+| `logs/` | run logs (`process_*.log`, `finish_*.log`, ...): kept for the record, nothing reads them |
+| not in git | `sessions/` (recordings), `fit_inputs/`, `drive_upload/`, `drive_hold/`, `labels/` (clicks), `mano/` (licensed model) |
 
 ## The short path
 
@@ -58,4 +76,4 @@ The MANO model is not in this repository and must not be committed to it. Regist
 `fit_kaggle.ipynb` removes `mano/` before the output is saved.
 
 Recordings (`sessions/`, ~3 GB per minute) and the packed dataset zips are not in git either — see the table
-at the top of [HANDOFF.md](HANDOFF.md) for how to get each one or regenerate it.
+at the top of [HANDOFF.md](docs/HANDOFF.md) for how to get each one or regenerate it.
