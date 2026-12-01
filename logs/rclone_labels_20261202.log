@@ -1,0 +1,741 @@
+2026/12/02 04:19:34 INFO  : joints/2026-11-06_035647/cam_A/32045.json: Copied (new)
+2026/12/02 04:19:41 INFO  : joints/2026-11-06_035726/cam_A/33030.json: Copied (new)
+2026/12/02 04:19:41 INFO  : joints/2026-11-06_035726/cam_A/32532.json: Copied (new)
+2026/12/02 04:19:41 INFO  : joints/eval_3d.json: Copied (new)
+2026/12/02 04:19:41 INFO  : joints/2026-11-06_035726/cam_A/32535.json: Copied (new)
+2026/12/02 04:19:42 INFO  : joints/2026-11-06_035647/cam_A/31544.json: Copied (new)
+2026/12/02 04:19:44 INFO  : joints/2026-11-06_035647/cam_B/32239.json: Copied (new)
+2026/12/02 04:19:46 INFO  : joints/eval_p02.json: Copied (new)
+2026/12/02 04:19:47 INFO  : joints/eval.json: Copied (new)
+2026/12/02 04:19:49 INFO  : joints/2026-11-06_035752/cam_A/33475.json: Copied (new)
+2026/12/02 04:19:50 INFO  : joints/2026-11-06_035647/cam_B/32740.json: Copied (new)
+2026/12/02 04:19:52 INFO  : joints/2026-11-06_035752/cam_A/33985.json: Copied (new)
+2026/12/02 04:19:57 INFO  : joints/2026-11-06_035752/cam_A/33478.json: Copied (new)
+2026/12/02 04:19:57 INFO  : joints/2026-11-06_035809/cam_A/34922.json: Copied (new)
+2026/12/02 04:19:57 INFO  : joints/2026-11-06_035809/cam_A/34429.json: Copied (new)
+2026/12/02 04:20:00 INFO  : joints/2026-11-06_035726/cam_B/33228.json: Copied (new)
+2026/12/02 04:20:00 INFO  : joints/2026-11-06_035726/cam_B/33231.json: Copied (new)
+2026/12/02 04:20:09 INFO  : joints/2026-11-06_035830/cam_A/35373.json: Copied (new)
+2026/12/02 04:20:09 INFO  : joints/2026-11-06_035830/cam_A/35855.json: Copied (new)
+2026/12/02 04:20:09 INFO  : joints/2026-11-06_035726/cam_B/33725.json: Copied (new)
+2026/12/02 04:20:15 INFO  : joints/2026-11-06_035901/cam_A/36479.json: Copied (new)
+2026/12/02 04:20:15 INFO  : joints/2026-11-06_035901/cam_A/37512.json: Copied (new)
+2026/12/02 04:20:17 INFO  : joints/2026-11-06_035752/cam_B/34173.json: Copied (new)
+2026/12/02 04:20:17 INFO  : joints/2026-11-06_035752/cam_B/34682.json: Copied (new)
+2026/12/02 04:20:17 INFO  : joints/2026-11-06_035752/cam_B/34170.json: Copied (new)
+2026/12/02 04:20:22 INFO  : 
+Transferred:   	  529.951 KiB / 931.391 KiB, 57%, 2.955 KiB/s, ETA 2m15s
+Checks:                 0 / 0, -, Listed 574
+Transferred:           25 / 373, 7%
+Elapsed time:        59.9s
+Transferring:
+ *     joints/2026-11-06_035942/cam_A/38316.json:  0% / 1 KiB, 0 B/s, -
+ *     joints/2026-11-06_035942/cam_A/38317.json:  0% / 1022 B, 0 B/s, -
+ *     joints/2026-11-06_035942/cam_A/39340.json:  0% / 1 KiB, 0 B/s, -
+ *     joints/2026-11-11_232548/cam_A/65781.json:  0% / 1.002 KiB, 0 B/s, -
+ *     joints/2026-11-11_232548/cam_A/66683.json:  0% / 798 B, 0 B/s, -
+ *     joints/2026-11-06_035809/cam_B/35123.json:  0% / 1018 B, 0 B/s, -
+ *     joints/2026-11-06_035809/cam_B/35614.json:  0% / 1023 B, 0 B/s, -
+ *     joints/2026-11-11_232631/cam_A/67374.json:  0% / 890 B, 0 B/s, -
+
+2026/12/02 04:20:25 INFO  : joints/2026-11-06_035942/cam_A/38317.json: Copied (new)
+2026/12/02 04:20:25 INFO  : joints/2026-11-06_035942/cam_A/38316.json: Copied (new)
+2026/12/02 04:20:25 INFO  : joints/2026-11-06_035942/cam_A/39340.json: Copied (new)
+2026/12/02 04:20:32 INFO  : joints/2026-11-11_232548/cam_A/65781.json: Copied (new)
+2026/12/02 04:20:32 INFO  : joints/2026-11-11_232548/cam_A/66683.json: Copied (new)
+2026/12/02 04:20:34 INFO  : joints/2026-11-06_035809/cam_B/35123.json: Copied (new)
+2026/12/02 04:20:34 INFO  : joints/2026-11-06_035809/cam_B/35614.json: Copied (new)
+2026/12/02 04:20:38 INFO  : joints/2026-11-11_232631/cam_A/67374.json: Copied (new)
+2026/12/02 04:20:43 INFO  : joints/2026-11-11_232631/cam_A/68331.json: Copied (new)
+2026/12/02 04:20:48 INFO  : joints/2026-11-11_232713/cam_A/69079.json: Copied (new)
+2026/12/02 04:20:48 INFO  : joints/2026-11-11_232713/cam_A/70139.json: Copied (new)
+2026/12/02 04:20:50 INFO  : joints/2026-11-06_035830/cam_B/36061.json: Copied (new)
+2026/12/02 04:20:51 INFO  : joints/2026-11-06_035830/cam_B/36543.json: Copied (new)
+2026/12/02 04:20:54 INFO  : joints/2026-11-06_035901/cam_B/38202.json: Copied (new)
+2026/12/02 04:20:54 INFO  : joints/2026-11-06_035901/cam_B/37166.json: Copied (new)
+2026/12/02 04:21:02 INFO  : joints/2026-11-11_232756/cam_A/70917.json: Copied (new)
+2026/12/02 04:21:05 INFO  : joints/2026-11-11_232756/cam_A/72008.json: Copied (new)
+2026/12/02 04:21:06 INFO  : joints/2026-11-06_035942/cam_B/39005.json: Copied (new)
+2026/12/02 04:21:08 INFO  : joints/2026-11-06_035942/cam_B/39006.json: Copied (new)
+2026/12/02 04:21:09 INFO  : joints/2026-11-06_035942/cam_B/40029.json: Copied (new)
+2026/12/02 04:21:11 INFO  : joints/2026-11-11_232548/cam_B/56384.json: Copied (new)
+2026/12/02 04:21:13 INFO  : joints/2026-11-11_232548/cam_B/57295.json: Copied (new)
+2026/12/02 04:21:18 INFO  : joints/2026-11-11_232838/cam_A/72936.json: Copied (new)
+2026/12/02 04:21:20 INFO  : joints/2026-11-11_232838/cam_A/74282.json: Copied (new)
+2026/12/02 04:21:22 INFO  : 
+Transferred:   	  553.436 KiB / 931.391 KiB, 59%, 452 B/s, ETA 14m15s
+Checks:                 0 / 0, -, Listed 574
+Transferred:           49 / 373, 13%
+Elapsed time:      1m59.9s
+Transferring:
+ *     joints/2026-11-11_232631/cam_B/57990.json:100% / 876 B, 54 B/s, 0s
+ *     joints/2026-11-11_232631/cam_B/58954.json:  0% / 824 B, 0 B/s, -
+ *     joints/2026-11-11_232713/cam_B/59707.json:  0% / 1 KiB, 0 B/s, -
+ *     joints/2026-11-11_232713/cam_B/60778.json:  0% / 846 B, 0 B/s, -
+ *     joints/2026-11-11_232756/cam_B/61552.json:  0% / 650 B, 0 B/s, -
+ *     joints/2026-11-11_232756/cam_B/62640.json:  0% / 926 B, 0 B/s, -
+ *     joints/2026-11-11_232944/cam_A/75198.json:  0% / 1019 B, 0 B/s, -
+ *     joints/2026-11-11_232944/cam_A/76251.json:  0% / 876 B, 0 B/s, -
+
+2026/12/02 04:21:23 INFO  : joints/2026-11-11_232631/cam_B/57990.json: Copied (new)
+2026/12/02 04:21:24 INFO  : joints/2026-11-11_232631/cam_B/58954.json: Copied (new)
+2026/12/02 04:21:26 INFO  : joints/2026-11-11_232713/cam_B/59707.json: Copied (new)
+2026/12/02 04:21:27 INFO  : joints/2026-11-11_232713/cam_B/60778.json: Copied (new)
+2026/12/02 04:21:30 INFO  : joints/2026-11-11_232756/cam_B/61552.json: Copied (new)
+2026/12/02 04:21:30 INFO  : joints/2026-11-11_232756/cam_B/62640.json: Copied (new)
+2026/12/02 04:21:35 INFO  : joints/2026-11-11_232944/cam_A/75198.json: Copied (new)
+2026/12/02 04:21:35 INFO  : joints/2026-11-11_232944/cam_A/76251.json: Copied (new)
+2026/12/02 04:21:38 INFO  : joints/2026-11-11_232838/cam_B/64919.json: Copied (new)
+2026/12/02 04:21:38 INFO  : joints/2026-11-11_232838/cam_B/63572.json: Copied (new)
+2026/12/02 04:21:41 INFO  : joints/2026-11-11_232944/cam_B/65834.json: Copied (new)
+2026/12/02 04:21:41 INFO  : joints/2026-11-11_232944/cam_B/66890.json: Copied (new)
+2026/12/02 04:21:47 INFO  : joints/2026-11-12_103347/cam_A/3211.json: Copied (new)
+2026/12/02 04:21:47 INFO  : joints/2026-11-12_103347/cam_A/3740.json: Copied (new)
+2026/12/02 04:21:50 INFO  : joints/2026-11-12_103347/cam_B/3270.json: Copied (new)
+2026/12/02 04:21:51 INFO  : joints/2026-11-12_103347/cam_B/3800.json: Copied (new)
+2026/12/02 04:21:58 INFO  : joints/2026-11-12_103432/cam_A/4741.json: Copied (new)
+2026/12/02 04:21:58 INFO  : joints/2026-11-12_103432/cam_A/4210.json: Copied (new)
+2026/12/02 04:22:03 INFO  : joints/2026-11-12_103432/cam_B/4799.json: Copied (new)
+2026/12/02 04:22:03 INFO  : joints/2026-11-12_103432/cam_B/4268.json: Copied (new)
+2026/12/02 04:22:11 INFO  : joints/2026-11-12_103509/cam_A/5205.json: Copied (new)
+2026/12/02 04:22:11 INFO  : joints/2026-11-12_103509/cam_A/5736.json: Copied (new)
+2026/12/02 04:22:18 INFO  : joints/2026-11-12_103737/cam_A/11184.json: Copied (new)
+2026/12/02 04:22:19 INFO  : joints/2026-11-12_103737/cam_A/12786.json: Copied (new)
+2026/12/02 04:22:22 INFO  : 
+Transferred:   	  574.116 KiB / 931.391 KiB, 62%, 256 B/s, ETA 23m44s
+Checks:                 0 / 0, -, Listed 574
+Transferred:           73 / 373, 20%
+Elapsed time:      2m59.9s
+Transferring:
+ *     joints/2026-11-12_103904/cam_A/16590.json:  0% / 676 B, 0 B/s, -
+ *     joints/2026-11-12_103904/cam_A/18123.json:  0% / 723 B, 0 B/s, -
+ *     joints/2026-11-12_103822/cam_A/13884.json:  0% / 902 B, 0 B/s, -
+ *     joints/2026-11-12_103822/cam_A/15360.json:  0% / 873 B, 0 B/s, -
+ *      joints/2026-11-12_103509/cam_B/5263.json:  0% / 871 B, 0 B/s, -
+ *      joints/2026-11-12_103509/cam_B/5790.json:  0% / 873 B, 0 B/s, -
+ *      joints/2026-11-12_103540/cam_A/6183.json:  0% / 1022 B, 0 B/s, -
+ *      joints/2026-11-12_103540/cam_A/6713.json:  0% / 1019 B, 0 B/s, -
+
+2026/12/02 04:22:26 INFO  : joints/2026-11-12_103904/cam_A/18123.json: Copied (new)
+2026/12/02 04:22:26 INFO  : joints/2026-11-12_103904/cam_A/16590.json: Copied (new)
+2026/12/02 04:22:33 INFO  : joints/2026-11-12_103822/cam_A/15360.json: Copied (new)
+2026/12/02 04:22:33 INFO  : joints/2026-11-12_103822/cam_A/13884.json: Copied (new)
+2026/12/02 04:22:38 INFO  : joints/2026-11-12_103509/cam_B/5263.json: Copied (new)
+2026/12/02 04:22:38 INFO  : joints/2026-11-12_103509/cam_B/5790.json: Copied (new)
+2026/12/02 04:22:45 INFO  : joints/2026-11-12_103540/cam_A/6183.json: Copied (new)
+2026/12/02 04:22:45 INFO  : joints/2026-11-12_103540/cam_A/6713.json: Copied (new)
+2026/12/02 04:22:53 INFO  : joints/2026-11-12_103619/cam_A/7179.json: Copied (new)
+2026/12/02 04:22:53 INFO  : joints/2026-11-12_103619/cam_A/7711.json: Copied (new)
+2026/12/02 04:23:01 INFO  : joints/2026-11-12_103949/cam_A/20849.json: Copied (new)
+2026/12/02 04:23:02 INFO  : joints/2026-11-12_103949/cam_A/19232.json: Copied (new)
+2026/12/02 04:23:09 INFO  : joints/2026-11-12_103645/cam_A/8512.json: Copied (new)
+2026/12/02 04:23:09 INFO  : joints/2026-11-12_103645/cam_A/10028.json: Copied (new)
+2026/12/02 04:23:17 INFO  : joints/2026-11-12_104028/cam_A/23496.json: Copied (new)
+2026/12/02 04:23:17 INFO  : joints/2026-11-12_104028/cam_A/21971.json: Copied (new)
+2026/12/02 04:23:22 INFO  : 
+Transferred:   	  590.177 KiB / 931.391 KiB, 63%, 315 B/s, ETA 18m27s
+Checks:                 0 / 0, -, Listed 574
+Transferred:           89 / 373, 24%
+Elapsed time:      3m59.9s
+Transferring:
+ *     joints/2026-11-12_103737/cam_B/11234.json:100% / 873 B, 51 B/s, 0s
+ *     joints/2026-11-12_103737/cam_B/12833.json:100% / 876 B, 51 B/s, 0s
+ *     joints/2026-11-18_225543/cam_A/10714.json:  0% / 1.001 KiB, 0 B/s, -
+ *     joints/2026-11-18_225543/cam_A/11247.json:  0% / 986 B, 0 B/s, -
+ *     joints/2026-11-18_225905/cam_A/11703.json:  0% / 945 B, 0 B/s, -
+ *     joints/2026-11-18_225905/cam_A/12219.json:  0% / 926 B, 0 B/s, -
+ *     joints/2026-11-12_103822/cam_B/13931.json:  0% / 845 B, 0 B/s, -
+ *     joints/2026-11-12_103822/cam_B/15409.json:  0% / 853 B, 0 B/s, -
+
+2026/12/02 04:23:22 INFO  : joints/2026-11-12_103737/cam_B/11234.json: Copied (new)
+2026/12/02 04:23:22 INFO  : joints/2026-11-12_103737/cam_B/12833.json: Copied (new)
+2026/12/02 04:23:29 INFO  : joints/2026-11-18_225543/cam_A/11247.json: Copied (new)
+2026/12/02 04:23:29 INFO  : joints/2026-11-18_225543/cam_A/10714.json: Copied (new)
+2026/12/02 04:23:37 INFO  : joints/2026-11-18_225905/cam_A/11703.json: Copied (new)
+2026/12/02 04:23:37 INFO  : joints/2026-11-18_225905/cam_A/12219.json: Copied (new)
+2026/12/02 04:23:42 INFO  : joints/2026-11-12_103822/cam_B/15409.json: Copied (new)
+2026/12/02 04:23:42 INFO  : joints/2026-11-12_103822/cam_B/13931.json: Copied (new)
+2026/12/02 04:23:50 INFO  : joints/2026-11-18_225942/cam_A/13209.json: Copied (new)
+2026/12/02 04:23:50 INFO  : joints/2026-11-18_225942/cam_A/12680.json: Copied (new)
+2026/12/02 04:23:57 INFO  : joints/2026-11-18_230057/cam_A/14199.json: Copied (new)
+2026/12/02 04:23:57 INFO  : joints/2026-11-18_230057/cam_A/13672.json: Copied (new)
+2026/12/02 04:24:02 INFO  : joints/2026-11-12_103540/cam_B/6237.json: Copied (new)
+2026/12/02 04:24:02 INFO  : joints/2026-11-12_103540/cam_B/6769.json: Copied (new)
+2026/12/02 04:24:09 INFO  : joints/2026-11-18_230240/cam_A/15973.json: Copied (new)
+2026/12/02 04:24:09 INFO  : joints/2026-11-18_230240/cam_A/17531.json: Copied (new)
+2026/12/02 04:24:15 INFO  : joints/2026-11-12_103619/cam_B/7235.json: Copied (new)
+2026/12/02 04:24:15 INFO  : joints/2026-11-12_103619/cam_B/7767.json: Copied (new)
+2026/12/02 04:24:22 INFO  : 
+Transferred:   	  606.394 KiB / 931.391 KiB, 65%, 314 B/s, ETA 17m38s
+Checks:                 0 / 0, -, Listed 574
+Transferred:          107 / 373, 29%
+Elapsed time:      4m59.9s
+Transferring:
+ *     joints/2026-11-18_230412/cam_A/19333.json:100% / 951 B, 55 B/s, 0s
+ *     joints/2026-11-18_230412/cam_A/20905.json:100% / 849 B, 49 B/s, 0s
+ *     joints/2026-11-12_103949/cam_B/19281.json:  0% / 949 B, 0 B/s, -
+ *     joints/2026-11-12_103949/cam_B/20897.json:  0% / 850 B, 0 B/s, -
+ *     joints/2026-11-18_230522/cam_A/22042.json:  0% / 974 B, 0 B/s, -
+ *     joints/2026-11-18_230522/cam_A/23580.json:  0% / 924 B, 0 B/s, -
+ *     joints/2026-11-12_103645/cam_B/10074.json:  0% / 900 B, 0 B/s, -
+ *      joints/2026-11-12_103645/cam_B/8557.json:  0% / 971 B, 0 B/s, -
+
+2026/12/02 04:24:22 INFO  : joints/2026-11-18_230412/cam_A/19333.json: Copied (new)
+2026/12/02 04:24:23 INFO  : joints/2026-11-18_230412/cam_A/20905.json: Copied (new)
+2026/12/02 04:24:27 INFO  : joints/2026-11-12_103949/cam_B/20897.json: Copied (new)
+2026/12/02 04:24:27 INFO  : joints/2026-11-12_103949/cam_B/19281.json: Copied (new)
+2026/12/02 04:24:35 INFO  : joints/2026-11-18_230522/cam_A/22042.json: Copied (new)
+2026/12/02 04:24:35 INFO  : joints/2026-11-18_230522/cam_A/23580.json: Copied (new)
+2026/12/02 04:24:40 INFO  : joints/2026-11-12_103645/cam_B/10074.json: Copied (new)
+2026/12/02 04:24:40 INFO  : joints/2026-11-12_103645/cam_B/8557.json: Copied (new)
+2026/12/02 04:24:47 INFO  : joints/2026-11-18_231151/cam_A/32576.json: Copied (new)
+2026/12/02 04:24:47 INFO  : joints/2026-11-18_231151/cam_A/30991.json: Copied (new)
+2026/12/02 04:24:52 INFO  : joints/2026-11-12_104028/cam_B/23544.json: Copied (new)
+2026/12/02 04:24:52 INFO  : joints/2026-11-12_104028/cam_B/22020.json: Copied (new)
+2026/12/02 04:24:57 INFO  : joints/2026-11-18_225543/cam_B/11235.json: Copied (new)
+2026/12/02 04:24:57 INFO  : joints/2026-11-18_225543/cam_B/10703.json: Copied (new)
+2026/12/02 04:25:01 INFO  : joints/2026-11-18_225905/cam_B/11689.json: Copied (new)
+2026/12/02 04:25:02 INFO  : joints/2026-11-18_225905/cam_B/12203.json: Copied (new)
+2026/12/02 04:25:06 INFO  : joints/2026-11-18_225942/cam_B/13191.json: Copied (new)
+2026/12/02 04:25:06 INFO  : joints/2026-11-18_225942/cam_B/12664.json: Copied (new)
+2026/12/02 04:25:11 INFO  : joints/2026-11-18_230057/cam_B/13655.json: Copied (new)
+2026/12/02 04:25:11 INFO  : joints/2026-11-18_230057/cam_B/14182.json: Copied (new)
+2026/12/02 04:25:19 INFO  : joints/2026-11-18_231235/cam_A/35085.json: Copied (new)
+2026/12/02 04:25:20 INFO  : joints/2026-11-18_231235/cam_A/35498.json: Copied (new)
+2026/12/02 04:25:20 INFO  : joints/2026-11-18_231235/cam_A/33673.json: Copied (new)
+2026/12/02 04:25:20 INFO  : joints/2026-11-18_231235/cam_A/35559.json: Copied (new)
+2026/12/02 04:25:20 INFO  : joints/2026-11-18_231235/cam_A/35589.json: Copied (new)
+2026/12/02 04:25:20 INFO  : joints/2026-11-18_231235/cam_A/35565.json: Copied (new)
+2026/12/02 04:25:21 INFO  : joints/2026-11-18_231235/cam_A/35585.json: Copied (new)
+2026/12/02 04:25:22 INFO  : 
+Transferred:   	  630.888 KiB / 931.391 KiB, 68%, 598 B/s, ETA 8m34s
+Checks:                 0 / 0, -, Listed 574
+Transferred:          134 / 373, 36%
+Elapsed time:      5m59.9s
+Transferring:
+ *     joints/2026-11-18_231235/cam_A/35583.json:100% / 925 B, 61 B/s, 0s
+ *     joints/2026-11-18_231235/cam_A/35595.json:  0% / 923 B, 0 B/s, -
+ *     joints/2026-11-18_231235/cam_A/35613.json:  0% / 997 B, 0 B/s, -
+ *     joints/2026-11-18_230240/cam_B/15958.json:  0% / 851 B, 0 B/s, -
+ *     joints/2026-11-18_230240/cam_B/17516.json:  0% / 1.001 KiB, 0 B/s, -
+ *     joints/2026-11-18_230412/cam_B/19308.json:  0% / 998 B, 0 B/s, -
+ *     joints/2026-11-18_230412/cam_B/20882.json:  0% / 752 B, 0 B/s, -
+ *     joints/2026-11-18_230522/cam_B/22021.json:  0% / 1003 B, 0 B/s, -
+
+2026/12/02 04:25:22 INFO  : joints/2026-11-18_231235/cam_A/35583.json: Copied (new)
+2026/12/02 04:25:28 INFO  : joints/2026-11-18_231235/cam_A/35595.json: Copied (new)
+2026/12/02 04:25:28 INFO  : joints/2026-11-18_230240/cam_B/15958.json: Copied (new)
+2026/12/02 04:25:30 INFO  : joints/2026-11-18_231235/cam_A/35613.json: Copied (new)
+2026/12/02 04:25:31 INFO  : joints/2026-11-18_230240/cam_B/17516.json: Copied (new)
+2026/12/02 04:25:34 INFO  : joints/2026-11-18_230412/cam_B/19308.json: Copied (new)
+2026/12/02 04:25:34 INFO  : joints/2026-11-18_230412/cam_B/20882.json: Copied (new)
+2026/12/02 04:25:37 INFO  : joints/2026-11-18_230522/cam_B/22021.json: Copied (new)
+2026/12/02 04:25:40 INFO  : joints/2026-11-18_230522/cam_B/23564.json: Copied (new)
+2026/12/02 04:25:47 INFO  : joints/2026-11-18_231151/cam_B/30961.json: Copied (new)
+2026/12/02 04:25:48 INFO  : joints/2026-11-18_231151/cam_B/32551.json: Copied (new)
+2026/12/02 04:25:51 INFO  : joints/2026-11-18_231235/cam_B/35063.json: Copied (new)
+2026/12/02 04:25:51 INFO  : joints/2026-11-18_231235/cam_B/33648.json: Copied (new)
+2026/12/02 04:25:52 INFO  : joints/2026-11-18_231235/cam_B/35558.json: Copied (new)
+2026/12/02 04:25:52 INFO  : joints/2026-11-18_231235/cam_B/35560.json: Copied (new)
+2026/12/02 04:25:59 INFO  : joints/2026-11-18_231331/cam_A/36102.json: Copied (new)
+2026/12/02 04:26:01 INFO  : joints/2026-11-18_231331/cam_A/36487.json: Copied (new)
+2026/12/02 04:26:09 INFO  : joints/2026-11-18_231331/cam_B/36355.json: Copied (new)
+2026/12/02 04:26:09 INFO  : joints/2026-11-18_231331/cam_B/36082.json: Copied (new)
+2026/12/02 04:26:11 INFO  : joints/2026-11-18_231331/cam_B/36358.json: Copied (new)
+2026/12/02 04:26:11 INFO  : joints/2026-11-18_231331/cam_B/37650.json: Copied (new)
+2026/12/02 04:26:19 INFO  : joints/2026-11-18_231533/cam_A/39290.json: Copied (new)
+2026/12/02 04:26:19 INFO  : joints/2026-11-18_231533/cam_A/38541.json: Copied (new)
+2026/12/02 04:26:22 INFO  : 
+Transferred:   	  652.522 KiB / 931.391 KiB, 70%, 392 B/s, ETA 12m7s
+Checks:                 0 / 0, -, Listed 574
+Transferred:          157 / 373, 42%
+Elapsed time:      6m59.9s
+Transferring:
+ *     joints/2026-11-18_231533/cam_B/38526.json:100% / 874 B, 51 B/s, 0s
+ *     joints/2026-11-18_231533/cam_B/39277.json:100% / 876 B, 51 B/s, 0s
+ *     joints/2026-11-18_231629/cam_A/40615.json:  0% / 1 KiB, 0 B/s, -
+ *     joints/2026-11-18_231629/cam_A/41071.json:  0% / 1 KiB, 0 B/s, -
+ *     joints/2026-11-18_231702/cam_A/41514.json:  0% / 873 B, 0 B/s, -
+ *     joints/2026-11-18_231702/cam_A/41966.json:  0% / 872 B, 0 B/s, -
+ *     joints/2026-11-18_231629/cam_B/40694.json:  0% / 1.001 KiB, 0 B/s, -
+ *     joints/2026-11-18_231629/cam_B/41145.json:  0% / 1020 B, 0 B/s, -
+
+2026/12/02 04:26:22 INFO  : joints/2026-11-18_231533/cam_B/38526.json: Copied (new)
+2026/12/02 04:26:22 INFO  : joints/2026-11-18_231533/cam_B/39277.json: Copied (new)
+2026/12/02 04:26:35 INFO  : joints/2026-11-18_231629/cam_A/41071.json: Copied (new)
+2026/12/02 04:26:35 INFO  : joints/2026-11-18_231629/cam_A/40615.json: Copied (new)
+2026/12/02 04:26:43 INFO  : joints/2026-11-18_231702/cam_A/41514.json: Copied (new)
+2026/12/02 04:26:43 INFO  : joints/2026-11-18_231702/cam_A/41966.json: Copied (new)
+2026/12/02 04:26:46 INFO  : joints/2026-11-18_231629/cam_B/41145.json: Copied (new)
+2026/12/02 04:26:46 INFO  : joints/2026-11-18_231629/cam_B/40694.json: Copied (new)
+2026/12/02 04:26:51 INFO  : joints/2026-11-18_232040/cam_A/43317.json: Copied (new)
+2026/12/02 04:26:51 INFO  : joints/2026-11-18_232040/cam_A/43787.json: Copied (new)
+2026/12/02 04:27:03 INFO  : joints/2026-11-18_232110/cam_A/45023.json: Copied (new)
+2026/12/02 04:27:03 INFO  : joints/2026-11-18_232110/cam_A/44280.json: Copied (new)
+2026/12/02 04:27:08 INFO  : joints/2026-11-18_231702/cam_B/41591.json: Copied (new)
+2026/12/02 04:27:08 INFO  : joints/2026-11-18_231702/cam_B/42040.json: Copied (new)
+2026/12/02 04:27:12 INFO  : joints/2026-11-18_232235/cam_A/47449.json: Copied (new)
+2026/12/02 04:27:12 INFO  : joints/2026-11-18_232235/cam_A/45895.json: Copied (new)
+2026/12/02 04:27:17 INFO  : joints/2026-11-18_232323/cam_A/48502.json: Copied (new)
+2026/12/02 04:27:17 INFO  : joints/2026-11-18_232323/cam_A/49977.json: Copied (new)
+2026/12/02 04:27:22 INFO  : 
+Transferred:   	  667.041 KiB / 931.391 KiB, 72%, 264 B/s, ETA 17m5s
+Checks:                 0 / 0, -, Listed 574
+Transferred:          175 / 373, 47%
+Elapsed time:      7m59.9s
+Transferring:
+ *     joints/2026-11-18_232040/cam_B/43368.json:  0% / 1.002 KiB, 0 B/s, -
+ *     joints/2026-11-18_232040/cam_B/43836.json:  0% / 1.001 KiB, 0 B/s, -
+ *     joints/2026-11-18_232413/cam_A/51070.json:  0% / 998 B, 0 B/s, -
+ *     joints/2026-11-18_232413/cam_A/52541.json:  0% / 925 B, 0 B/s, -
+ *     joints/2026-11-18_232110/cam_B/44328.json:  0% / 827 B, 0 B/s, -
+ *     joints/2026-11-18_232110/cam_B/45062.json:  0% / 849 B, 0 B/s, -
+ *     joints/2026-11-18_232512/cam_A/53151.json:  0% / 701 B, 0 B/s, -
+ *     joints/2026-11-18_232512/cam_A/53197.json:  0% / 652 B, 0 B/s, -
+
+2026/12/02 04:27:25 INFO  : joints/2026-11-18_232040/cam_B/43368.json: Copied (new)
+2026/12/02 04:27:25 INFO  : joints/2026-11-18_232040/cam_B/43836.json: Copied (new)
+2026/12/02 04:27:32 INFO  : joints/2026-11-18_232413/cam_A/52541.json: Copied (new)
+2026/12/02 04:27:32 INFO  : joints/2026-11-18_232413/cam_A/51070.json: Copied (new)
+2026/12/02 04:27:34 INFO  : joints/2026-11-18_232110/cam_B/45062.json: Copied (new)
+2026/12/02 04:27:34 INFO  : joints/2026-11-18_232110/cam_B/44328.json: Copied (new)
+2026/12/02 04:27:38 INFO  : joints/2026-11-18_232512/cam_A/53197.json: Copied (new)
+2026/12/02 04:27:39 INFO  : joints/2026-11-18_232512/cam_A/53151.json: Copied (new)
+2026/12/02 04:27:40 INFO  : joints/2026-11-18_232512/cam_A/53212.json: Copied (new)
+2026/12/02 04:27:40 INFO  : joints/2026-11-18_232512/cam_A/54768.json: Copied (new)
+2026/12/02 04:27:40 INFO  : joints/2026-11-18_232512/cam_A/53215.json: Copied (new)
+2026/12/02 04:27:41 INFO  : joints/2026-11-18_232512/cam_A/53620.json: Copied (new)
+2026/12/02 04:27:41 INFO  : joints/2026-11-18_232512/cam_A/54730.json: Copied (new)
+2026/12/02 04:27:42 INFO  : joints/2026-11-18_232512/cam_A/54734.json: Copied (new)
+2026/12/02 04:27:44 INFO  : joints/2026-11-18_232512/cam_A/54919.json: Copied (new)
+2026/12/02 04:27:45 INFO  : joints/2026-11-18_232512/cam_A/55150.json: Copied (new)
+2026/12/02 04:27:49 INFO  : joints/2026-11-18_232512/cam_A/55610.json: Copied (new)
+2026/12/02 04:27:49 INFO  : joints/2026-11-18_232512/cam_A/55628.json: Copied (new)
+2026/12/02 04:27:49 INFO  : joints/2026-11-18_232235/cam_B/45934.json: Copied (new)
+2026/12/02 04:27:50 INFO  : joints/2026-11-18_232512/cam_A/55625.json: Copied (new)
+2026/12/02 04:27:50 INFO  : joints/2026-11-18_232512/cam_A/55607.json: Copied (new)
+2026/12/02 04:27:52 INFO  : joints/2026-11-18_232235/cam_B/47480.json: Copied (new)
+2026/12/02 04:27:55 INFO  : joints/2026-11-18_232323/cam_B/48523.json: Copied (new)
+2026/12/02 04:28:00 INFO  : joints/2026-11-18_232323/cam_B/49997.json: Copied (new)
+2026/12/02 04:28:06 INFO  : joints/2026-11-18_232605/cam_A/56682.json: Copied (new)
+2026/12/02 04:28:07 INFO  : joints/2026-11-18_232605/cam_A/56287.json: Copied (new)
+2026/12/02 04:28:07 INFO  : joints/2026-11-18_232605/cam_A/56367.json: Copied (new)
+2026/12/02 04:28:07 INFO  : joints/2026-11-18_232605/cam_A/56685.json: Copied (new)
+2026/12/02 04:28:07 INFO  : joints/2026-11-18_232605/cam_A/56275.json: Copied (new)
+2026/12/02 04:28:07 INFO  : joints/2026-11-18_232605/cam_A/56269.json: Copied (new)
+2026/12/02 04:28:08 INFO  : joints/2026-11-18_232605/cam_A/56871.json: Copied (new)
+2026/12/02 04:28:08 INFO  : joints/2026-11-18_232605/cam_A/56767.json: Copied (new)
+2026/12/02 04:28:13 INFO  : joints/2026-11-18_232413/cam_B/51082.json: Copied (new)
+2026/12/02 04:28:14 INFO  : joints/2026-11-18_232605/cam_A/58308.json: Copied (new)
+2026/12/02 04:28:14 INFO  : joints/2026-11-18_232605/cam_A/56967.json: Copied (new)
+2026/12/02 04:28:15 INFO  : joints/2026-11-18_232605/cam_A/58334.json: Copied (new)
+2026/12/02 04:28:16 INFO  : joints/2026-11-18_232413/cam_B/52565.json: Copied (new)
+2026/12/02 04:28:22 INFO  : 
+Transferred:   	  699.444 KiB / 931.391 KiB, 75%, 525 B/s, ETA 7m31s
+Checks:                 0 / 0, -, Listed 574
+Transferred:          212 / 373, 57%
+Elapsed time:      8m59.9s
+Transferring:
+ *     joints/2026-11-18_232701/cam_A/58872.json:100% / 897 B, 64 B/s, 0s
+ *     joints/2026-11-18_232701/cam_A/60412.json:100% / 824 B, 63 B/s, 0s
+ *     joints/2026-11-18_232512/cam_B/53233.json:  0% / 701 B, 0 B/s, -
+ *     joints/2026-11-18_232512/cam_B/53236.json:  0% / 699 B, 0 B/s, -
+ *     joints/2026-11-18_232512/cam_B/53640.json:  0% / 800 B, 0 B/s, -
+ *     joints/2026-11-18_232512/cam_B/54741.json:  0% / 700 B, 0 B/s, -
+ *     joints/2026-11-18_232512/cam_B/54745.json:  0% / 701 B, 0 B/s, -
+ *     joints/2026-11-18_232512/cam_B/55151.json:  0% / 799 B, 0 B/s, -
+
+2026/12/02 04:28:23 INFO  : joints/2026-11-18_232701/cam_A/60412.json: Copied (new)
+2026/12/02 04:28:23 INFO  : joints/2026-11-18_232701/cam_A/58872.json: Copied (new)
+2026/12/02 04:28:26 INFO  : joints/2026-11-18_232512/cam_B/53233.json: Copied (new)
+2026/12/02 04:28:26 INFO  : joints/2026-11-18_232512/cam_B/53236.json: Copied (new)
+2026/12/02 04:28:27 INFO  : joints/2026-11-18_232512/cam_B/54745.json: Copied (new)
+2026/12/02 04:28:27 INFO  : joints/2026-11-18_232512/cam_B/55151.json: Copied (new)
+2026/12/02 04:28:27 INFO  : joints/2026-11-18_232512/cam_B/55607.json: Copied (new)
+2026/12/02 04:28:27 INFO  : joints/2026-11-18_232512/cam_B/53640.json: Copied (new)
+2026/12/02 04:28:27 INFO  : joints/2026-11-18_232512/cam_B/54741.json: Copied (new)
+2026/12/02 04:28:27 INFO  : joints/2026-11-18_232512/cam_B/55610.json: Copied (new)
+2026/12/02 04:28:32 INFO  : joints/2026-11-18_232605/cam_B/56365.json: Copied (new)
+2026/12/02 04:28:40 INFO  : joints/2026-11-18_232605/cam_B/56681.json: Copied (new)
+2026/12/02 04:28:40 INFO  : joints/2026-11-18_232605/cam_B/56684.json: Copied (new)
+2026/12/02 04:28:40 INFO  : joints/2026-11-18_232747/cam_A/61486.json: Copied (new)
+2026/12/02 04:28:40 INFO  : joints/2026-11-18_232747/cam_A/63036.json: Copied (new)
+2026/12/02 04:28:40 INFO  : joints/2026-11-18_232605/cam_B/57458.json: Copied (new)
+2026/12/02 04:28:40 INFO  : joints/2026-11-18_232605/cam_B/56965.json: Copied (new)
+2026/12/02 04:28:42 INFO  : joints/2026-11-18_232701/cam_B/58867.json: Copied (new)
+2026/12/02 04:28:46 INFO  : joints/2026-11-18_232747/cam_B/61476.json: Copied (new)
+2026/12/02 04:28:50 INFO  : joints/2026-11-18_232701/cam_B/60400.json: Copied (new)
+2026/12/02 04:28:51 INFO  : joints/2026-11-18_232747/cam_B/63025.json: Copied (new)
+2026/12/02 04:28:56 INFO  : joints/2026-11-18_232832/cam_A/64188.json: Copied (new)
+2026/12/02 04:28:56 INFO  : joints/2026-11-18_232832/cam_A/63672.json: Copied (new)
+2026/12/02 04:28:56 INFO  : joints/2026-11-18_232832/cam_A/64747.json: Copied (new)
+2026/12/02 04:28:56 INFO  : joints/2026-11-18_232832/cam_A/65589.json: Copied (new)
+2026/12/02 04:28:56 INFO  : joints/2026-11-18_232832/cam_A/63667.json: Copied (new)
+2026/12/02 04:28:59 INFO  : joints/2026-11-18_232832/cam_B/63725.json: Copied (new)
+2026/12/02 04:28:59 INFO  : joints/2026-11-18_232832/cam_A/66117.json: Copied (new)
+2026/12/02 04:28:59 INFO  : joints/2026-11-18_232832/cam_A/66106.json: Copied (new)
+2026/12/02 04:29:05 INFO  : joints/2026-11-18_232832/cam_B/64172.json: Copied (new)
+2026/12/02 04:29:06 INFO  : joints/2026-11-18_232832/cam_B/63737.json: Copied (new)
+2026/12/02 04:29:06 INFO  : joints/2026-11-20_002354/cam_A/1356.json: Copied (new)
+2026/12/02 04:29:06 INFO  : joints/2026-11-18_232832/cam_B/65562.json: Copied (new)
+2026/12/02 04:29:07 INFO  : joints/2026-11-20_002354/cam_A/1384.json: Copied (new)
+2026/12/02 04:29:07 INFO  : joints/2026-11-20_002354/cam_A/1359.json: Copied (new)
+2026/12/02 04:29:07 INFO  : joints/2026-11-20_002354/cam_A/150.json: Copied (new)
+2026/12/02 04:29:07 INFO  : joints/2026-11-20_002354/cam_A/1446.json: Copied (new)
+2026/12/02 04:29:09 INFO  : joints/2026-11-20_002354/cam_A/157.json: Copied (new)
+2026/12/02 04:29:09 INFO  : joints/2026-11-20_002354/cam_A/160.json: Copied (new)
+2026/12/02 04:29:09 INFO  : joints/2026-11-20_002354/cam_A/179.json: Copied (new)
+2026/12/02 04:29:09 INFO  : joints/2026-11-20_002354/cam_A/576.json: Copied (new)
+2026/12/02 04:29:13 INFO  : joints/2026-11-20_002354/cam_A/580.json: Copied (new)
+2026/12/02 04:29:13 INFO  : joints/2026-11-20_002354/cam_B/1440.json: Copied (new)
+2026/12/02 04:29:13 INFO  : joints/2026-11-20_002354/cam_A/764.json: Copied (new)
+2026/12/02 04:29:13 INFO  : joints/2026-11-20_002354/cam_A/784.json: Copied (new)
+2026/12/02 04:29:14 INFO  : joints/2026-11-20_002354/cam_B/223.json: Copied (new)
+2026/12/02 04:29:14 INFO  : joints/2026-11-20_002354/cam_B/650.json: Copied (new)
+2026/12/02 04:29:14 INFO  : joints/2026-11-20_002354/cam_B/1443.json: Copied (new)
+2026/12/02 04:29:14 INFO  : joints/2026-11-20_002354/cam_B/220.json: Copied (new)
+2026/12/02 04:29:22 INFO  : 
+Transferred:   	  744.827 KiB / 931.391 KiB, 80%, 689 B/s, ETA 4m37s
+Checks:                 0 / 0, -, Listed 574
+Transferred:          261 / 373, 70%
+Elapsed time:      9m59.9s
+Transferring:
+ *       joints/2026-11-20_002354/cam_B/655.json:100% / 749 B, 93 B/s, 0s
+ *      joints/2026-11-20_002722/cam_A/4224.json:100% / 849 B, 106 B/s, 0s
+ *      joints/2026-11-20_002722/cam_A/4231.json:100% / 825 B, 0 B/s, -
+ *      joints/2026-11-20_002722/cam_A/4248.json:100% / 897 B, 112 B/s, 0s
+ *      joints/2026-11-20_002722/cam_A/4260.json:100% / 945 B, 0 B/s, -
+ *      joints/2026-11-20_002722/cam_A/4266.json:100% / 991 B, 0 B/s, -
+ *      joints/2026-11-20_002722/cam_A/4275.json:100% / 1 KiB, 0 B/s, -
+ *      joints/2026-11-20_002722/cam_A/4296.json:100% / 1019 B, 0 B/s, -
+
+2026/12/02 04:29:23 INFO  : joints/2026-11-20_002722/cam_A/4224.json: Copied (new)
+2026/12/02 04:29:23 INFO  : joints/2026-11-20_002354/cam_B/655.json: Copied (new)
+2026/12/02 04:29:24 INFO  : joints/2026-11-20_002722/cam_A/4275.json: Copied (new)
+2026/12/02 04:29:24 INFO  : joints/2026-11-20_002722/cam_A/4266.json: Copied (new)
+2026/12/02 04:29:24 INFO  : joints/2026-11-20_002722/cam_A/4231.json: Copied (new)
+2026/12/02 04:29:24 INFO  : joints/2026-11-20_002722/cam_A/4296.json: Copied (new)
+2026/12/02 04:29:24 INFO  : joints/2026-11-20_002722/cam_A/4260.json: Copied (new)
+2026/12/02 04:29:24 INFO  : joints/2026-11-20_002722/cam_A/4248.json: Copied (new)
+2026/12/02 04:29:29 INFO  : joints/2026-11-20_002722/cam_B/4330.json: Copied (new)
+2026/12/02 04:29:34 INFO  : joints/2026-11-20_002722/cam_A/4515.json: Copied (new)
+2026/12/02 04:29:40 INFO  : joints/2026-11-30_213020/cam_A/5693.json: Copied (new)
+2026/12/02 04:29:41 INFO  : joints/2026-11-30_213020/cam_A/5621.json: Copied (new)
+2026/12/02 04:29:41 INFO  : joints/2026-11-20_002722/cam_B/4342.json: Copied (new)
+2026/12/02 04:29:41 INFO  : joints/2026-11-30_213020/cam_A/5549.json: Copied (new)
+2026/12/02 04:29:41 INFO  : joints/2026-11-30_213020/cam_A/5397.json: Copied (new)
+2026/12/02 04:29:41 INFO  : joints/2026-11-30_213020/cam_A/5474.json: Copied (new)
+2026/12/02 04:29:42 INFO  : joints/2026-11-30_213020/cam_A/5769.json: Copied (new)
+2026/12/02 04:29:42 INFO  : joints/2026-11-30_213020/cam_A/5843.json: Copied (new)
+2026/12/02 04:29:48 INFO  : joints/2026-11-30_213020/cam_A/5915.json: Copied (new)
+2026/12/02 04:29:48 INFO  : joints/2026-11-30_213020/cam_B/5395.json: Copied (new)
+2026/12/02 04:29:49 INFO  : joints/2026-11-30_213020/cam_B/5548.json: Copied (new)
+2026/12/02 04:29:49 INFO  : joints/2026-11-30_213020/cam_B/5620.json: Copied (new)
+2026/12/02 04:29:49 INFO  : joints/2026-11-30_213020/cam_B/5692.json: Copied (new)
+2026/12/02 04:29:49 INFO  : joints/2026-11-30_213020/cam_B/5842.json: Copied (new)
+2026/12/02 04:29:49 INFO  : joints/2026-11-30_213020/cam_B/5472.json: Copied (new)
+2026/12/02 04:29:49 INFO  : joints/2026-11-30_213020/cam_B/5768.json: Copied (new)
+2026/12/02 04:29:58 INFO  : joints/2026-11-30_213232/cam_A/8322.json: Copied (new)
+2026/12/02 04:29:58 INFO  : joints/2026-11-30_213020/cam_B/5914.json: Copied (new)
+2026/12/02 04:29:59 INFO  : joints/2026-11-30_213232/cam_A/8614.json: Copied (new)
+2026/12/02 04:29:59 INFO  : joints/2026-11-30_213232/cam_A/8394.json: Copied (new)
+2026/12/02 04:29:59 INFO  : joints/2026-11-30_213232/cam_A/8542.json: Copied (new)
+2026/12/02 04:29:59 INFO  : joints/2026-11-30_213232/cam_A/8778.json: Copied (new)
+2026/12/02 04:29:59 INFO  : joints/2026-11-30_213232/cam_A/8470.json: Copied (new)
+2026/12/02 04:30:00 INFO  : joints/2026-11-30_213232/cam_A/8688.json: Copied (new)
+2026/12/02 04:30:02 INFO  : joints/2026-11-30_213232/cam_A/8851.json: Copied (new)
+2026/12/02 04:30:05 INFO  : joints/2026-11-30_213232/cam_B/8323.json: Copied (new)
+2026/12/02 04:30:13 INFO  : joints/2026-11-30_214459/cam_A/31556.json: Copied (new)
+2026/12/02 04:30:13 INFO  : joints/2026-11-30_213232/cam_B/8781.json: Copied (new)
+2026/12/02 04:30:13 INFO  : joints/2026-11-30_213232/cam_B/8854.json: Copied (new)
+2026/12/02 04:30:14 INFO  : joints/2026-11-30_214459/cam_A/31629.json: Copied (new)
+2026/12/02 04:30:14 INFO  : joints/2026-11-30_214459/cam_A/31858.json: Copied (new)
+2026/12/02 04:30:14 INFO  : joints/2026-11-30_214459/cam_A/31784.json: Copied (new)
+2026/12/02 04:30:14 INFO  : joints/2026-11-30_214459/cam_A/31933.json: Copied (new)
+2026/12/02 04:30:14 INFO  : joints/2026-11-30_214459/cam_A/31707.json: Copied (new)
+2026/12/02 04:30:21 INFO  : joints/2026-11-30_214459/cam_A/32085.json: Copied (new)
+2026/12/02 04:30:21 INFO  : joints/2026-11-30_214459/cam_A/32007.json: Copied (new)
+2026/12/02 04:30:21 INFO  : joints/2026-11-30_214459/cam_B/31568.json: Copied (new)
+2026/12/02 04:30:22 INFO  : 
+Transferred:   	  788.079 KiB / 931.391 KiB, 85%, 998 B/s, ETA 2m26s
+Checks:                 0 / 0, -, Listed 574
+Transferred:          308 / 373, 83%
+Elapsed time:     10m59.9s
+Transferring:
+ *     joints/2026-11-30_214459/cam_B/31640.json:100% / 1 KiB, 146 B/s, 0s
+ *     joints/2026-11-30_214459/cam_B/31719.json:100% / 1 KiB, 146 B/s, 0s
+ *     joints/2026-11-30_214459/cam_B/31797.json:100% / 1 KiB, 146 B/s, 0s
+ *     joints/2026-11-30_214459/cam_B/31871.json:100% / 1022 B, 146 B/s, 0s
+ *     joints/2026-11-30_214459/cam_B/31946.json:100% / 1.001 KiB, 146 B/s, 0s
+ *     joints/2026-11-30_214459/cam_B/32020.json:  0% / 1023 B, 0 B/s, -
+ *     joints/2026-11-30_214459/cam_B/32100.json:  0% / 1 KiB, 0 B/s, -
+ *     joints/2026-11-30_214627/cam_A/34791.json:  0% / 1018 B, 0 B/s, -
+
+2026/12/02 04:30:22 INFO  : joints/2026-11-30_214459/cam_B/31946.json: Copied (new)
+2026/12/02 04:30:22 INFO  : joints/2026-11-30_214459/cam_B/31871.json: Copied (new)
+2026/12/02 04:30:22 INFO  : joints/2026-11-30_214459/cam_B/31797.json: Copied (new)
+2026/12/02 04:30:22 INFO  : joints/2026-11-30_214459/cam_B/31640.json: Copied (new)
+2026/12/02 04:30:22 INFO  : joints/2026-11-30_214459/cam_B/31719.json: Copied (new)
+2026/12/02 04:30:31 INFO  : joints/2026-11-30_214459/cam_B/32020.json: Copied (new)
+2026/12/02 04:30:31 INFO  : joints/2026-11-30_214627/cam_A/34791.json: Copied (new)
+2026/12/02 04:30:31 INFO  : joints/2026-11-30_214459/cam_B/32100.json: Copied (new)
+2026/12/02 04:30:32 INFO  : joints/2026-11-30_214627/cam_A/34871.json: Copied (new)
+2026/12/02 04:30:32 INFO  : joints/2026-11-30_214627/cam_A/34913.json: Copied (new)
+2026/12/02 04:30:32 INFO  : joints/2026-11-30_214627/cam_A/34830.json: Copied (new)
+2026/12/02 04:30:32 INFO  : joints/2026-11-30_214627/cam_A/34967.json: Copied (new)
+2026/12/02 04:30:32 INFO  : joints/2026-11-30_214627/cam_A/35010.json: Copied (new)
+2026/12/02 04:30:38 INFO  : joints/2026-11-30_214627/cam_A/35094.json: Copied (new)
+2026/12/02 04:30:38 INFO  : joints/2026-11-30_214627/cam_B/34810.json: Copied (new)
+2026/12/02 04:30:38 INFO  : joints/2026-11-30_214627/cam_A/35050.json: Copied (new)
+2026/12/02 04:30:39 INFO  : joints/2026-11-30_214627/cam_B/34932.json: Copied (new)
+2026/12/02 04:30:39 INFO  : joints/2026-11-30_214627/cam_B/34985.json: Copied (new)
+2026/12/02 04:30:39 INFO  : joints/2026-11-30_214627/cam_B/34849.json: Copied (new)
+2026/12/02 04:30:39 INFO  : joints/2026-11-30_214627/cam_B/34890.json: Copied (new)
+2026/12/02 04:30:39 INFO  : joints/2026-11-30_214627/cam_B/35027.json: Copied (new)
+2026/12/02 04:30:42 INFO  : joints/2026-11-30_214627/cam_B/35067.json: Copied (new)
+2026/12/02 04:30:42 INFO  : joints/2026-11-30_214627/cam_B/35111.json: Copied (new)
+2026/12/02 04:30:43 INFO  : 2026-11-06_035942/cam_B/38920.png: Copied (new)
+2026/12/02 04:30:44 INFO  : 2026-11-06_035647/cam_A/31810.png: Copied (new)
+2026/12/02 04:30:44 INFO  : 2026-11-06_035647/cam_A/31508.png: Copied (new)
+2026/12/02 04:30:44 INFO  : 2026-11-06_035942/cam_B/39525.png: Copied (new)
+2026/12/02 04:30:44 INFO  : 2026-11-06_035647/cam_A/32123.png: Copied (new)
+2026/12/02 04:30:44 INFO  : 2026-11-06_035942/cam_B/40113.png: Copied (new)
+2026/12/02 04:30:46 INFO  : 2026-11-06_035942/cam_A/38230.png: Copied (new)
+2026/12/02 04:30:46 INFO  : 2026-11-06_035942/cam_A/38834.png: Copied (new)
+2026/12/02 04:30:47 INFO  : 2026-11-06_035942/cam_A/39424.png: Copied (new)
+2026/12/02 04:30:49 INFO  : 2026-11-06_035726/cam_A/33079.png: Copied (new)
+2026/12/02 04:30:49 INFO  : 2026-11-06_035726/cam_A/32786.png: Copied (new)
+2026/12/02 04:30:49 INFO  : 2026-11-06_035726/cam_A/32494.png: Copied (new)
+2026/12/02 04:30:50 INFO  : 2026-11-06_035726/cam_B/33482.png: Copied (new)
+2026/12/02 04:30:50 INFO  : 2026-11-06_035726/cam_B/33190.png: Copied (new)
+2026/12/02 04:30:51 INFO  : 2026-11-06_035726/cam_B/33772.png: Copied (new)
+2026/12/02 04:30:51 INFO  : 2026-11-06_035647/cam_B/32203.png: Copied (new)
+2026/12/02 04:30:52 INFO  : 2026-11-06_035647/cam_B/32506.png: Copied (new)
+2026/12/02 04:30:54 INFO  : 2026-11-06_035830/cam_A/35335.png: Copied (new)
+2026/12/02 04:30:54 INFO  : 2026-11-06_035830/cam_A/35622.png: Copied (new)
+2026/12/02 04:30:54 INFO  : 2026-11-06_035647/cam_B/32818.png: Copied (new)
+2026/12/02 04:30:54 INFO  : 2026-11-06_035830/cam_A/35897.png: Copied (new)
+2026/12/02 04:30:54 INFO  : 2026-11-06_035830/cam_B/36023.png: Copied (new)
+2026/12/02 04:30:56 INFO  : 2026-11-06_035830/cam_B/36310.png: Copied (new)
+2026/12/02 04:30:56 INFO  : 2026-11-06_035830/cam_B/36585.png: Copied (new)
+2026/12/02 04:30:57 INFO  : 2026-11-06_035752/cam_B/34133.png: Copied (new)
+2026/12/02 04:30:58 INFO  : 2026-11-06_035752/cam_B/34418.png: Copied (new)
+2026/12/02 04:30:58 INFO  : 2026-11-06_035752/cam_B/34724.png: Copied (new)
+2026/12/02 04:30:58 INFO  : 2026-11-06_035809/cam_B/35083.png: Copied (new)
+2026/12/02 04:30:59 INFO  : 2026-11-06_035809/cam_B/35372.png: Copied (new)
+2026/12/02 04:30:59 INFO  : 2026-11-06_035809/cam_B/35656.png: Copied (new)
+2026/12/02 04:31:00 INFO  : 2026-11-06_035809/cam_A/34389.png: Copied (new)
+2026/12/02 04:31:01 INFO  : 2026-11-06_035809/cam_A/34680.png: Copied (new)
+2026/12/02 04:31:01 INFO  : 2026-11-06_035809/cam_A/34965.png: Copied (new)
+2026/12/02 04:31:03 INFO  : 2026-11-06_035752/cam_A/33438.png: Copied (new)
+2026/12/02 04:31:03 INFO  : 2026-11-06_035752/cam_A/33723.png: Copied (new)
+2026/12/02 04:31:03 INFO  : 2026-11-06_035752/cam_A/34026.png: Copied (new)
+2026/12/02 04:31:04 INFO  : 2026-11-06_035901/cam_A/36394.png: Copied (new)
+2026/12/02 04:31:04 INFO  : 2026-11-06_035901/cam_A/36997.png: Copied (new)
+2026/12/02 04:31:06 INFO  : 2026-11-06_035901/cam_A/37605.png: Copied (new)
+2026/12/02 04:31:06 INFO  : 2026-11-06_035901/cam_B/37081.png: Copied (new)
+2026/12/02 04:31:08 INFO  : 2026-11-06_035901/cam_B/38296.png: Copied (new)
+2026/12/02 04:31:09 INFO  : 2026-11-06_035901/cam_B/37686.png: Copied (new)
+2026/12/02 04:31:11 INFO  : joints/2026-11-06_035726/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:11 INFO  : joints/2026-11-06_035809/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:11 INFO  : joints/2026-11-06_035752/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:11 INFO  : joints/2026-11-06_035809/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:11 INFO  : joints/2026-11-06_035752/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:11 INFO  : joints/2026-11-06_035726/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:11 INFO  : joints/2026-11-06_035647/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:11 INFO  : joints/2026-11-06_035647/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:13 INFO  : joints/2026-11-06_035901/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:13 INFO  : joints/2026-11-06_035830/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:13 INFO  : joints/2026-11-06_035942/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:13 INFO  : joints/2026-11-06_035901/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:13 INFO  : joints/2026-11-06_035942/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:13 INFO  : joints/2026-11-06_035830/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:13 INFO  : joints/2026-11-11_232548/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:13 INFO  : joints/2026-11-11_232548/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:15 INFO  : joints/2026-11-11_232756/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:15 INFO  : joints/2026-11-11_232631/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:15 INFO  : joints/2026-11-11_232631/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:15 INFO  : joints/2026-11-11_232838/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:15 INFO  : joints/2026-11-11_232756/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:15 INFO  : joints/2026-11-11_232838/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:16 INFO  : joints/2026-11-11_232713/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:16 INFO  : joints/2026-11-11_232713/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:16 INFO  : joints/2026-11-11_232944/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:16 INFO  : joints/2026-11-11_232944/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:16 INFO  : joints/2026-11-12_103347/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:16 INFO  : joints/2026-11-12_103347/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:16 INFO  : joints/2026-11-12_103432/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:16 INFO  : joints/2026-11-12_103432/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:17 INFO  : joints/2026-11-12_103509/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:18 INFO  : joints/2026-11-12_103509/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:18 INFO  : joints/2026-11-12_103540/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:18 INFO  : joints/2026-11-12_103619/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:18 INFO  : joints/2026-11-12_103619/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:18 INFO  : joints/2026-11-12_103540/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:18 INFO  : joints/2026-11-12_103645/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:19 INFO  : joints/2026-11-12_103645/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:20 INFO  : joints/2026-11-12_103737/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:20 INFO  : joints/2026-11-12_103737/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:20 INFO  : joints/2026-11-12_103822/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:20 INFO  : joints/2026-11-12_103822/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:20 INFO  : joints/2026-11-12_103904/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:20 INFO  : joints/2026-11-12_103949/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:21 INFO  : joints/2026-11-12_103949/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:21 INFO  : joints/2026-11-12_104028/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:22 INFO  : 
+Transferred:   	  931.391 KiB / 931.391 KiB, 100%, 3.188 KiB/s, ETA 0s
+Checks:                46 / 54, 85%, Listed 574
+Updated dirs:          46
+Transferred:          373 / 373, 100%
+Elapsed time:     11m59.9s
+Checking:
+ *                joints/2026-11-12_104028/cam_B: setting modtime
+ *                joints/2026-11-18_225543/cam_A: setting modtime
+ *                joints/2026-11-18_225543/cam_B: setting modtime
+ *                joints/2026-11-18_225905/cam_A: setting modtime
+ *                joints/2026-11-18_225905/cam_B: setting modtime
+ *                joints/2026-11-18_225942/cam_A: setting modtime
+ *                joints/2026-11-18_225942/cam_B: setting modtime
+ *                joints/2026-11-18_230057/cam_A: setting modtime
+
+2026/12/02 04:31:22 INFO  : joints/2026-11-12_104028/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:22 INFO  : joints/2026-11-18_225543/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:23 INFO  : joints/2026-11-18_225543/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:23 INFO  : joints/2026-11-18_225905/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:23 INFO  : joints/2026-11-18_225942/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:23 INFO  : joints/2026-11-18_225942/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:23 INFO  : joints/2026-11-18_225905/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:23 INFO  : joints/2026-11-18_230057/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:24 INFO  : joints/2026-11-18_230057/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:25 INFO  : joints/2026-11-18_230240/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:25 INFO  : joints/2026-11-18_230240/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:25 INFO  : joints/2026-11-18_230412/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:25 INFO  : joints/2026-11-18_230522/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:25 INFO  : joints/2026-11-18_230522/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:25 INFO  : joints/2026-11-18_230412/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:25 INFO  : joints/2026-11-18_231151/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:27 INFO  : joints/2026-11-18_231235/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:28 INFO  : joints/2026-11-18_231331/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:28 INFO  : joints/2026-11-18_231533/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:28 INFO  : joints/2026-11-18_231533/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:28 INFO  : joints/2026-11-18_231331/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:28 INFO  : joints/2026-11-18_231629/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:28 INFO  : joints/2026-11-18_231151/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:29 INFO  : joints/2026-11-18_231235/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:29 INFO  : joints/2026-11-18_231629/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:29 INFO  : joints/2026-11-18_232040/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:29 INFO  : joints/2026-11-18_232110/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:29 INFO  : joints/2026-11-18_231702/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:29 INFO  : joints/2026-11-18_232040/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:29 INFO  : joints/2026-11-18_231702/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:30 INFO  : joints/2026-11-18_232110/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:31 INFO  : joints/2026-11-18_232235/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:31 INFO  : joints/2026-11-18_232235/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:31 INFO  : joints/2026-11-18_232323/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:31 INFO  : joints/2026-11-18_232413/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:31 INFO  : joints/2026-11-18_232413/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:31 INFO  : joints/2026-11-18_232512/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:31 INFO  : joints/2026-11-18_232512/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:31 INFO  : joints/2026-11-18_232323/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:32 INFO  : joints/2026-11-18_232605/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:32 INFO  : joints/2026-11-18_232701/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:32 INFO  : joints/2026-11-18_232605/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:33 INFO  : joints/2026-11-18_232701/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:33 INFO  : joints/2026-11-18_232747/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:33 INFO  : joints/2026-11-18_232832/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:33 INFO  : joints/2026-11-18_232832/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:34 INFO  : joints/2026-11-18_232747/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:34 INFO  : joints/2026-11-20_002354/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:34 INFO  : joints/2026-11-20_002354/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:34 INFO  : joints/2026-11-20_002722/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:35 INFO  : joints/2026-11-20_002722/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:35 INFO  : joints/2026-11-30_213020/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:35 INFO  : joints/2026-11-30_213020/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:35 INFO  : joints/2026-11-30_213232/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:36 INFO  : joints/2026-11-30_213232/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:36 INFO  : joints/2026-11-30_214459/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:36 INFO  : joints/2026-11-30_214459/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:36 INFO  : joints/2026-11-30_214627/cam_A: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:37 INFO  : joints/2026-11-30_214627/cam_B: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:39 INFO  : joints/2026-11-06_035942: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:39 INFO  : joints/2026-11-06_035726: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:39 INFO  : joints/2026-11-06_035901: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:39 INFO  : joints/2026-11-06_035830: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:39 INFO  : joints/2026-11-06_035647: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:39 INFO  : joints/2026-11-06_035752: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:39 INFO  : joints/2026-11-06_035809: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:39 INFO  : joints/2026-11-11_232548: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:42 INFO  : joints/2026-11-11_232944: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:42 INFO  : joints/2026-11-11_232838: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:42 INFO  : joints/2026-11-12_103432: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:42 INFO  : joints/2026-11-12_103347: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:42 INFO  : joints/2026-11-12_103509: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:43 INFO  : joints/2026-11-11_232756: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:43 INFO  : joints/2026-11-11_232631: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:43 INFO  : joints/2026-11-11_232713: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:43 INFO  : joints/2026-11-12_103540: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:43 INFO  : joints/2026-11-12_103619: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:43 INFO  : joints/2026-11-12_103645: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:43 INFO  : joints/2026-11-12_103737: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:44 INFO  : joints/2026-11-12_103822: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:45 INFO  : joints/2026-11-12_103949: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:45 INFO  : joints/2026-11-12_103904: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:45 INFO  : joints/2026-11-12_104028: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:45 INFO  : joints/2026-11-18_225905: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:45 INFO  : joints/2026-11-18_225543: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:45 INFO  : joints/2026-11-18_225942: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:45 INFO  : joints/2026-11-18_230057: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:45 INFO  : joints/2026-11-18_230240: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:47 INFO  : joints/2026-11-18_231151: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:47 INFO  : joints/2026-11-18_230412: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:47 INFO  : joints/2026-11-18_230522: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:47 INFO  : joints/2026-11-18_231235: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:47 INFO  : joints/2026-11-18_231331: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:47 INFO  : joints/2026-11-18_231533: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:47 INFO  : joints/2026-11-18_231629: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:47 INFO  : joints/2026-11-18_231702: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:49 INFO  : joints/2026-11-18_232040: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:50 INFO  : joints/2026-11-18_232110: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:50 INFO  : joints/2026-11-18_232235: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:50 INFO  : joints/2026-11-18_232323: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:50 INFO  : joints/2026-11-18_232512: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:50 INFO  : joints/2026-11-18_232413: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:50 INFO  : joints/2026-11-18_232605: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:50 INFO  : joints/2026-11-18_232701: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:51 INFO  : joints/2026-11-18_232747: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:51 INFO  : joints/2026-11-18_232832: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:51 INFO  : joints/2026-11-20_002354: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:51 INFO  : joints/2026-11-20_002722: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:51 INFO  : joints/2026-11-30_213232: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:51 INFO  : joints/2026-11-30_213020: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:52 INFO  : joints/2026-11-30_214627: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:52 INFO  : joints/2026-11-30_214459: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:53 INFO  : 2026-11-06_035726/cam_A: Set directory modification time (using SetModTime)
+2026/12/02 04:31:53 INFO  : 2026-11-06_035726/cam_B: Set directory modification time (using SetModTime)
+2026/12/02 04:31:53 INFO  : 2026-11-06_035942/cam_A: Set directory modification time (using SetModTime)
+2026/12/02 04:31:53 INFO  : 2026-11-06_035942/cam_B: Set directory modification time (using SetModTime)
+2026/12/02 04:31:53 INFO  : 2026-11-06_035647/cam_A: Set directory modification time (using SetModTime)
+2026/12/02 04:31:53 INFO  : 2026-11-06_035647/cam_B: Set directory modification time (using SetModTime)
+2026/12/02 04:31:53 INFO  : 2026-11-06_035830/cam_A: Set directory modification time (using SetModTime)
+2026/12/02 04:31:53 INFO  : 2026-11-06_035830/cam_B: Set directory modification time (using SetModTime)
+2026/12/02 04:31:55 INFO  : 2026-11-06_035901/cam_A: Set directory modification time (using SetModTime)
+2026/12/02 04:31:55 INFO  : 2026-11-06_035901/cam_B: Set directory modification time (using SetModTime)
+2026/12/02 04:31:55 INFO  : 2026-11-06_035752/cam_B: Set directory modification time (using SetModTime)
+2026/12/02 04:31:55 INFO  : 2026-11-06_035752/cam_A: Set directory modification time (using SetModTime)
+2026/12/02 04:31:55 INFO  : 2026-11-06_035809/cam_A: Set directory modification time (using SetModTime)
+2026/12/02 04:31:55 INFO  : 2026-11-06_035809/cam_B: Set directory modification time (using SetModTime)
+2026/12/02 04:31:56 INFO  : 2026-11-06_035752: Set directory modification time (using SetModTime)
+2026/12/02 04:31:56 INFO  : 2026-11-06_035647: Set directory modification time (using SetModTime)
+2026/12/02 04:31:56 INFO  : 2026-11-06_035901: Set directory modification time (using SetModTime)
+2026/12/02 04:31:57 INFO  : 2026-11-06_035726: Set directory modification time (using SetModTime)
+2026/12/02 04:31:57 INFO  : 2026-11-06_035809: Set directory modification time (using SetModTime)
+2026/12/02 04:31:57 INFO  : 2026-11-06_035830: Set directory modification time (using SetModTime)
+2026/12/02 04:31:57 INFO  : 2026-11-06_035942: Set directory modification time (using SetModTime)
+2026/12/02 04:31:57 INFO  : joints: Set directory modification time (using DirSetModTime)
+2026/12/02 04:31:57 INFO  : 
+Transferred:   	  931.391 KiB / 931.391 KiB, 100%, 3.188 KiB/s, ETA 0s
+Checks:               180 / 180, 100%, Listed 574
+Updated dirs:         180
+Transferred:          373 / 373, 100%
+Elapsed time:     12m34.9s
+

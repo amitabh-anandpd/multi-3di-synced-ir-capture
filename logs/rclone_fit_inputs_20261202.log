@@ -1,0 +1,338 @@
+2026/12/02 04:32:25 INFO  : 2026-11-06_035647_params.npz: Copied (new)
+2026/12/02 04:32:26 INFO  : 2026-11-06_035752_params.npz: Copied (new)
+2026/12/02 04:32:26 INFO  : 2026-11-06_035726_params.npz: Copied (new)
+2026/12/02 04:32:26 INFO  : 2026-11-06_035809_params.npz: Copied (new)
+2026/12/02 04:32:26 INFO  : 2026-11-06_035726.npz: Copied (new)
+2026/12/02 04:32:26 INFO  : 2026-11-06_035809.npz: Copied (new)
+2026/12/02 04:32:27 INFO  : 2026-11-06_035647.npz: Copied (new)
+2026/12/02 04:32:27 INFO  : 2026-11-06_035752.npz: Copied (new)
+2026/12/02 04:32:28 INFO  : 2026-11-06_035830_params.npz: Copied (new)
+2026/12/02 04:32:28 INFO  : 2026-11-06_035901_params.npz: Copied (new)
+2026/12/02 04:32:28 INFO  : 2026-11-06_035830.npz: Copied (new)
+2026/12/02 04:32:29 INFO  : 2026-11-06_035942_params.npz: Copied (new)
+2026/12/02 04:32:29 INFO  : 2026-11-06_035901.npz: Copied (new)
+2026/12/02 04:32:29 INFO  : 2026-11-12_103347_params.npz: Copied (new)
+2026/12/02 04:32:30 INFO  : 2026-11-12_103347.npz: Copied (new)
+2026/12/02 04:32:30 INFO  : 2026-11-12_103432_params.npz: Copied (new)
+2026/12/02 04:32:31 INFO  : 2026-11-12_103509_params.npz: Copied (new)
+2026/12/02 04:32:31 INFO  : 2026-11-12_103432.npz: Copied (new)
+2026/12/02 04:32:32 INFO  : 2026-11-12_103540_params.npz: Copied (new)
+2026/12/02 04:32:32 INFO  : 2026-11-12_103509.npz: Copied (new)
+2026/12/02 04:32:33 INFO  : 2026-11-12_103540.npz: Copied (new)
+2026/12/02 04:32:33 INFO  : 2026-11-12_103619_params.npz: Copied (new)
+2026/12/02 04:32:34 INFO  : 2026-11-12_103645_params.npz: Copied (new)
+2026/12/02 04:32:35 INFO  : 2026-11-12_103737_params.npz: Copied (new)
+2026/12/02 04:32:35 INFO  : 2026-11-12_103822_params.npz: Copied (new)
+2026/12/02 04:32:37 INFO  : 2026-11-12_103619.npz: Copied (new)
+2026/12/02 04:32:38 INFO  : 2026-11-12_103904_params.npz: Copied (new)
+2026/12/02 04:32:40 INFO  : 2026-11-12_103949_params.npz: Copied (new)
+2026/12/02 04:32:42 INFO  : 2026-11-12_104028_params.npz: Copied (new)
+2026/12/02 04:32:43 INFO  : 2026-11-12_103949.npz: Copied (new)
+2026/12/02 04:32:46 INFO  : 2026-11-18_225543_params.npz: Copied (new)
+2026/12/02 04:32:50 INFO  : 2026-11-06_035942.npz: Copied (new)
+2026/12/02 04:32:53 INFO  : 2026-11-18_225905_params.npz: Copied (new)
+2026/12/02 04:32:53 INFO  : 2026-11-12_103737.npz: Copied (new)
+2026/12/02 04:32:54 INFO  : 2026-11-18_225543.npz: Copied (new)
+2026/12/02 04:32:54 INFO  : 2026-11-12_103645.npz: Copied (new)
+2026/12/02 04:32:55 INFO  : 2026-11-18_225905.npz: Copied (new)
+2026/12/02 04:32:56 INFO  : 2026-11-18_225942_params.npz: Copied (new)
+2026/12/02 04:32:57 INFO  : 2026-11-12_103822.npz: Copied (new)
+2026/12/02 04:32:57 INFO  : 2026-11-18_230057_params.npz: Copied (new)
+2026/12/02 04:32:58 INFO  : 2026-11-18_230240_params.npz: Copied (new)
+2026/12/02 04:32:59 INFO  : 2026-11-12_103904.npz: Copied (new)
+2026/12/02 04:33:00 INFO  : 2026-11-18_230412_params.npz: Copied (new)
+2026/12/02 04:33:01 INFO  : 2026-11-18_225942.npz: Copied (new)
+2026/12/02 04:33:02 INFO  : 2026-11-18_230522_params.npz: Copied (new)
+2026/12/02 04:33:03 INFO  : 2026-11-18_231151_params.npz: Copied (new)
+2026/12/02 04:33:04 INFO  : 2026-11-18_230057.npz: Copied (new)
+2026/12/02 04:33:06 INFO  : 2026-11-18_231235_params.npz: Copied (new)
+2026/12/02 04:33:09 INFO  : 2026-11-18_231331_params.npz: Copied (new)
+2026/12/02 04:33:14 INFO  : 2026-11-12_104028.npz: Copied (new)
+2026/12/02 04:33:16 INFO  : 2026-11-18_230240.npz: Copied (new)
+2026/12/02 04:33:16 INFO  : 2026-11-18_230412.npz: Copied (new)
+2026/12/02 04:33:16 INFO  : 2026-11-18_230522.npz: Copied (new)
+2026/12/02 04:33:17 INFO  : 2026-11-18_231533_params.npz: Copied (new)
+2026/12/02 04:33:19 INFO  : 2026-11-18_231629_params.npz: Copied (new)
+2026/12/02 04:33:20 INFO  : 2026-11-18_231702_params.npz: Copied (new)
+2026/12/02 04:33:22 INFO  : 2026-11-18_232040_params.npz: Copied (new)
+2026/12/02 04:33:23 INFO  : 
+Transferred:   	  257.224 MiB / 1.204 GiB, 21%, 3.454 MiB/s, ETA 4m42s
+Checks:                12 / 12, 100%, Listed 269
+Transferred:           57 / 250, 23%
+Elapsed time:        59.9s
+Transferring:
+ *                         2026-11-18_231151.npz:100% / 12.407 MiB, 505.413 KiB/s, 0s
+ *                         2026-11-18_231235.npz: 98% / 16.207 MiB, 791.016 KiB/s, 0s
+ *                         2026-11-18_231331.npz: 91% / 7.653 MiB, 401.272 KiB/s, 1s
+ *                         2026-11-18_231533.npz:100% / 6.024 MiB, 474.544 KiB/s, 0s
+ *                         2026-11-18_231629.npz:100% / 3.764 MiB, 642.424 KiB/s, 0s
+ *                         2026-11-18_231702.npz:100% / 3.361 MiB, 573.556 KiB/s, 0s
+ *                         2026-11-18_232040.npz: 55% / 3.620 MiB, 681.333 KiB/s, 2s
+ *                         2026-11-18_232110.npz:  0% / 5.578 MiB, 0 B/s, -
+
+2026/12/02 04:33:23 INFO  : 2026-11-18_231702.npz: Copied (new)
+2026/12/02 04:33:23 INFO  : 2026-11-18_231151.npz: Copied (new)
+2026/12/02 04:33:24 INFO  : 2026-11-18_231533.npz: Copied (new)
+2026/12/02 04:33:24 INFO  : 2026-11-18_231629.npz: Copied (new)
+2026/12/02 04:33:25 INFO  : 2026-11-18_231331.npz: Copied (new)
+2026/12/02 04:33:26 INFO  : 2026-11-18_232110_params.npz: Copied (new)
+2026/12/02 04:33:26 INFO  : 2026-11-18_232235_params.npz: Copied (new)
+2026/12/02 04:33:27 INFO  : 2026-11-18_232323_params.npz: Copied (new)
+2026/12/02 04:33:29 INFO  : 2026-11-18_232413_params.npz: Copied (new)
+2026/12/02 04:33:29 INFO  : 2026-11-18_232040.npz: Copied (new)
+2026/12/02 04:33:31 INFO  : 2026-11-18_232512_params.npz: Copied (new)
+2026/12/02 04:33:32 INFO  : 2026-11-18_232110.npz: Copied (new)
+2026/12/02 04:33:32 INFO  : 2026-11-18_231235.npz: Copied (new)
+2026/12/02 04:33:34 INFO  : 2026-11-18_232605_params.npz: Copied (new)
+2026/12/02 04:33:34 INFO  : 2026-11-18_232605.npz: Copied (new)
+2026/12/02 04:33:35 INFO  : 2026-11-18_232701_params.npz: Copied (new)
+2026/12/02 04:33:37 INFO  : 2026-11-18_232747_params.npz: Copied (new)
+2026/12/02 04:33:40 INFO  : 2026-11-18_232832_params.npz: Copied (new)
+2026/12/02 04:33:44 INFO  : 2026-11-18_232323.npz: Copied (new)
+2026/12/02 04:33:44 INFO  : 2026-11-18_232512.npz: Copied (new)
+2026/12/02 04:33:46 INFO  : 2026-11-20_002354_params.npz: Copied (new)
+2026/12/02 04:33:47 INFO  : 2026-11-18_232235.npz: Copied (new)
+2026/12/02 04:33:48 INFO  : 2026-11-18_232413.npz: Copied (new)
+2026/12/02 04:33:49 INFO  : 2026-11-20_002722_params.npz: Copied (new)
+2026/12/02 04:33:50 INFO  : 2026-11-20_002354.npz: Copied (new)
+2026/12/02 04:33:50 INFO  : 2026-11-30_213020_params.npz: Copied (new)
+2026/12/02 04:33:50 INFO  : 2026-11-20_002722.npz: Copied (new)
+2026/12/02 04:33:52 INFO  : 2026-11-30_213056_params.npz: Copied (new)
+2026/12/02 04:33:53 INFO  : 2026-11-30_213128_params.npz: Copied (new)
+2026/12/02 04:33:54 INFO  : 2026-11-30_213020.npz: Copied (new)
+2026/12/02 04:33:54 INFO  : 2026-11-18_232701.npz: Copied (new)
+2026/12/02 04:33:55 INFO  : 2026-11-18_232832.npz: Copied (new)
+2026/12/02 04:33:55 INFO  : 2026-11-30_213056.npz: Copied (new)
+2026/12/02 04:33:56 INFO  : 2026-11-30_213232_params.npz: Copied (new)
+2026/12/02 04:33:57 INFO  : 2026-11-30_213344_params.npz: Copied (new)
+2026/12/02 04:33:58 INFO  : 2026-11-30_213438_params.npz: Copied (new)
+2026/12/02 04:33:59 INFO  : 2026-11-30_213232.npz: Copied (new)
+2026/12/02 04:33:59 INFO  : 2026-11-30_213541_params.npz: Copied (new)
+2026/12/02 04:34:00 INFO  : 2026-11-30_213128.npz: Copied (new)
+2026/12/02 04:34:01 INFO  : 2026-11-30_214027_params.npz: Copied (new)
+2026/12/02 04:34:03 INFO  : 2026-11-30_214241_params.npz: Copied (new)
+2026/12/02 04:34:05 INFO  : 2026-11-30_214330_params.npz: Copied (new)
+2026/12/02 04:34:09 INFO  : 2026-11-18_232747.npz: Copied (new)
+2026/12/02 04:34:12 INFO  : 2026-11-30_214459_params.npz: Copied (new)
+2026/12/02 04:34:17 INFO  : 2026-11-30_213344.npz: Copied (new)
+2026/12/02 04:34:17 INFO  : 2026-11-30_214459.npz: Copied (new)
+2026/12/02 04:34:18 INFO  : 2026-11-30_213438.npz: Copied (new)
+2026/12/02 04:34:18 INFO  : 2026-11-30_214535.npz: Copied (new)
+2026/12/02 04:34:18 INFO  : 2026-11-30_213541.npz: Copied (new)
+2026/12/02 04:34:19 INFO  : 2026-11-30_214027.npz: Copied (new)
+2026/12/02 04:34:19 INFO  : 2026-11-30_214535_params.npz: Copied (new)
+2026/12/02 04:34:20 INFO  : 2026-11-30_214330.npz: Copied (new)
+2026/12/02 04:34:21 INFO  : 2026-11-30_214556_params.npz: Copied (new)
+2026/12/02 04:34:21 INFO  : 2026-11-30_214627_params.npz: Copied (new)
+2026/12/02 04:34:22 INFO  : 2026-11-30_214627.npz: Copied (new)
+2026/12/02 04:34:22 INFO  : 2026-11-30_214654_params.npz: Copied (new)
+2026/12/02 04:34:23 INFO  : 
+Transferred:   	  485.527 MiB / 1.204 GiB, 39%, 3.418 MiB/s, ETA 3m38s
+Checks:                12 / 12, 100%, Listed 269
+Transferred:          113 / 250, 45%
+Elapsed time:      1m59.9s
+Transferring:
+ *                         2026-11-30_214241.npz: 82% / 19.403 MiB, 651.776 KiB/s, 5s
+ *                         2026-11-30_214556.npz:100% / 4.256 MiB, 871.659 KiB/s, 0s
+ *                         2026-11-30_214654.npz: 50% / 3.953 MiB, 681.333 KiB/s, 2s
+ *                         2026-11-30_214736.npz: 65% / 12.230 MiB, 4 MiB/s, 1s
+ *                  2026-11-30_214736_params.npz:100% / 325.513 KiB, 325.513 KiB/s, 0s
+ *                         2026-11-30_214826.npz: 76% / 10.431 MiB, 0 B/s, -
+ *                  2026-11-30_214826_params.npz:100% / 284.330 KiB, 0 B/s, -
+ *                         2026-11-30_214933.npz:  0% / 12.053 MiB, 0 B/s, -
+
+2026/12/02 04:34:23 INFO  : 2026-11-30_214736_params.npz: Copied (new)
+2026/12/02 04:34:23 INFO  : 2026-11-30_214556.npz: Copied (new)
+2026/12/02 04:34:25 INFO  : 2026-11-30_214826_params.npz: Copied (new)
+2026/12/02 04:34:26 INFO  : 2026-11-30_214933_params.npz: Copied (new)
+2026/12/02 04:34:27 INFO  : 2026-11-30_215016_params.npz: Copied (new)
+2026/12/02 04:34:28 INFO  : 2026-11-30_214654.npz: Copied (new)
+2026/12/02 04:34:30 INFO  : 2026-11-30_215106_params.npz: Copied (new)
+2026/12/02 04:34:32 INFO  : 2026-11-30_215201_params.npz: Copied (new)
+2026/12/02 04:34:36 INFO  : 2026-11-30_215106.npz: Copied (new)
+2026/12/02 04:34:37 INFO  : 2026-11-30_215016.npz: Copied (new)
+2026/12/02 04:34:39 INFO  : 2026-11-30_215252_params.npz: Copied (new)
+2026/12/02 04:34:41 INFO  : 2026-11-30_215622_params.npz: Copied (new)
+2026/12/02 04:34:42 INFO  : 2026-11-30_214826.npz: Copied (new)
+2026/12/02 04:34:42 INFO  : 2026-11-30_214241.npz: Copied (new)
+2026/12/02 04:34:44 INFO  : 2026-12-01_170823_params.npz: Copied (new)
+2026/12/02 04:34:47 INFO  : 2026-12-01_170910_params.npz: Copied (new)
+2026/12/02 04:34:47 INFO  : 2026-11-30_214736.npz: Copied (new)
+2026/12/02 04:34:48 INFO  : 2026-12-01_170823.npz: Copied (new)
+2026/12/02 04:34:48 INFO  : 2026-12-01_170910.npz: Copied (new)
+2026/12/02 04:34:48 INFO  : 2026-11-30_214933.npz: Copied (new)
+2026/12/02 04:34:50 INFO  : 2026-12-01_171849_params.npz: Copied (new)
+2026/12/02 04:34:51 INFO  : 2026-12-01_172033_params.npz: Copied (new)
+2026/12/02 04:34:51 INFO  : 2026-11-30_215622.npz: Copied (new)
+2026/12/02 04:34:52 INFO  : 2026-12-01_172434_params.npz: Copied (new)
+2026/12/02 04:34:53 INFO  : 2026-11-30_215201.npz: Copied (new)
+2026/12/02 04:34:54 INFO  : 2026-12-01_172618_params.npz: Copied (new)
+2026/12/02 04:34:55 INFO  : 2026-12-01_172717_params.npz: Copied (new)
+2026/12/02 04:34:58 INFO  : 2026-12-01_173205_params.npz: Copied (new)
+2026/12/02 04:34:58 INFO  : 2026-12-01_172434.npz: Copied (new)
+2026/12/02 04:35:01 INFO  : 2026-12-01_173300_params.npz: Copied (new)
+2026/12/02 04:35:02 INFO  : 2026-12-01_173205.npz: Copied (new)
+2026/12/02 04:35:03 INFO  : 2026-12-01_172033.npz: Copied (new)
+2026/12/02 04:35:05 INFO  : 2026-12-01_173451_params.npz: Copied (new)
+2026/12/02 04:35:05 INFO  : evaluation_20261112_0947.json: Copied (new)
+2026/12/02 04:35:06 INFO  : 2026-11-30_215252.npz: Copied (new)
+2026/12/02 04:35:06 INFO  : 2026-12-01_173300.npz: Copied (new)
+2026/12/02 04:35:07 INFO  : evaluation_20261112_1959.json: Copied (new)
+2026/12/02 04:35:08 INFO  : evaluation_20261113_2148.json: Copied (new)
+2026/12/02 04:35:08 INFO  : evaluation_20261114_2333.json: Copied (new)
+2026/12/02 04:35:08 INFO  : evaluation_20261115_0123.json: Copied (new)
+2026/12/02 04:35:09 INFO  : 2026-12-01_171849.npz: Copied (new)
+2026/12/02 04:35:10 INFO  : evaluation_20261115_0242.json: Copied (new)
+2026/12/02 04:35:10 INFO  : evaluation_20261115_1250.json: Copied (new)
+2026/12/02 04:35:11 INFO  : evaluation_20261117_0233.json: Copied (new)
+2026/12/02 04:35:11 INFO  : evaluation_20261119_0902.json: Copied (new)
+2026/12/02 04:35:11 INFO  : evaluation_20261120_0354.json: Copied (new)
+2026/12/02 04:35:12 INFO  : evaluation_20261201_0357.json: Copied (new)
+2026/12/02 04:35:12 INFO  : evaluation_20261201_1949.json: Copied (new)
+2026/12/02 04:35:13 INFO  : 2026-12-01_172717.npz: Copied (new)
+2026/12/02 04:35:13 INFO  : 2026-12-01_172618.npz: Copied (new)
+2026/12/02 04:35:13 INFO  : 2026-11-11_232631_params.npz: Copied (replaced existing)
+2026/12/02 04:35:13 INFO  : 2026-11-11_232548_params.npz: Copied (replaced existing)
+2026/12/02 04:35:13 INFO  : 2026-12-01_173451.npz: Copied (new)
+2026/12/02 04:35:14 INFO  : 2026-11-11_232838_params.npz: Copied (replaced existing)
+2026/12/02 04:35:14 INFO  : 2026-11-11_232756_params.npz: Copied (replaced existing)
+2026/12/02 04:35:15 INFO  : 2026-11-11_232944_params.npz: Copied (replaced existing)
+2026/12/02 04:35:15 INFO  : 2026-11-11_232713_params.npz: Copied (replaced existing)
+2026/12/02 04:35:18 INFO  : params/params_P01_2026-11-17.zip: Copied (new)
+2026/12/02 04:35:19 INFO  : params/params_P01_2026-11-12a.zip: Copied (new)
+2026/12/02 04:35:19 INFO  : params/params_P01_2026-12-01.zip: Copied (new)
+2026/12/02 04:35:19 INFO  : params/params_P01_2026-11-12c.zip: Copied (new)
+2026/12/02 04:35:21 INFO  : params/params_P01_2026-11-12b.zip: Copied (new)
+2026/12/02 04:35:23 INFO  : 
+Transferred:   	  668.080 MiB / 1.204 GiB, 54%, 2.666 MiB/s, ETA 3m31s
+Checks:                12 / 12, 100%, Listed 269
+Transferred:          175 / 250, 70%
+Elapsed time:      2m59.9s
+Transferring:
+ *                         2026-11-11_232756.npz: 79% / 7.558 MiB, 558.182 KiB/s, 2s
+ *             params/params_P01_2026-11-15a.zip: 90% / 5.549 MiB, 639.500 KiB/s, 0s
+ *             params/params_P01_2026-11-15b.zip:100% / 5.549 MiB, 710.255 KiB/s, 0s
+ *                         params/params_P02.zip: 37% / 5.343 MiB, 511 KiB/s, 6s
+ *                         params/params_P03.zip: 55% / 5.403 MiB, 767 KiB/s, 3s
+ *                   n9_v2/2026-11-11_232548.npz: 13% / 7.133 MiB, 169.333 KiB/s, 37s
+ *                   n9_v2/2026-11-11_232631.npz: 13% / 7.411 MiB, 340 KiB/s, 19s
+ *                   n9_v2/2026-11-11_232713.npz: 91% / 8.706 MiB, 0 B/s, -
+
+2026/12/02 04:35:24 INFO  : params/params_P01_2026-11-15b.zip: Copied (new)
+2026/12/02 04:35:25 INFO  : 2026-11-11_232756.npz: Copied (replaced existing)
+2026/12/02 04:35:26 INFO  : params/params_P01_2026-11-15a.zip: Copied (new)
+2026/12/02 04:35:30 INFO  : params/params_P03.zip: Copied (new)
+2026/12/02 04:35:33 INFO  : params/params_P02.zip: Copied (new)
+2026/12/02 04:35:34 INFO  : n9_v2/2026-11-11_232631.npz: Copied (new)
+2026/12/02 04:35:36 INFO  : n9_v2/2026-11-11_232548.npz: Copied (new)
+2026/12/02 04:35:39 INFO  : n9_v2/2026-11-11_232756.npz: Copied (new)
+2026/12/02 04:35:40 INFO  : n9_v2/2026-11-11_232713.npz: Copied (new)
+2026/12/02 04:35:41 INFO  : kaggle_upload/P03/2026-11-30_213128.npz: Copied (new)
+2026/12/02 04:35:41 INFO  : kaggle_upload/P03/2026-11-30_213020.npz: Copied (new)
+2026/12/02 04:35:42 INFO  : kaggle_upload/P03/2026-11-30_213056.npz: Copied (new)
+2026/12/02 04:35:42 INFO  : n9_v2/2026-11-11_232838.npz: Copied (new)
+2026/12/02 04:35:44 INFO  : kaggle_upload/P03/2026-11-30_213232.npz: Copied (new)
+2026/12/02 04:35:47 INFO  : n9_v2/2026-11-11_232944.npz: Copied (new)
+2026/12/02 04:35:53 INFO  : kaggle_upload/P03/2026-11-30_214459.npz: Copied (new)
+2026/12/02 04:35:54 INFO  : kaggle_upload/P03/2026-11-30_214535.npz: Copied (new)
+2026/12/02 04:35:55 INFO  : kaggle_upload/P03/2026-11-30_214330.npz: Copied (new)
+2026/12/02 04:35:57 INFO  : kaggle_upload/P03/2026-11-30_213344.npz: Copied (new)
+2026/12/02 04:35:59 INFO  : kaggle_upload/P03/2026-11-30_214627.npz: Copied (new)
+2026/12/02 04:36:02 INFO  : kaggle_upload/P03/2026-11-30_214556.npz: Copied (new)
+2026/12/02 04:36:03 INFO  : kaggle_upload/P03/2026-11-30_214654.npz: Copied (new)
+2026/12/02 04:36:03 INFO  : kaggle_upload/P03/2026-11-30_214027.npz: Copied (new)
+2026/12/02 04:36:03 INFO  : kaggle_upload/P03/2026-11-30_213438.npz: Copied (new)
+2026/12/02 04:36:06 INFO  : kaggle_upload/P03/2026-11-30_213541.npz: Copied (new)
+2026/12/02 04:36:09 INFO  : kaggle_upload/P03/2026-11-30_215106.npz: Copied (new)
+2026/12/02 04:36:17 INFO  : kaggle_upload/P03/2026-11-30_215016.npz: Copied (new)
+2026/12/02 04:36:18 INFO  : kaggle_upload/P03/2026-11-30_214826.npz: Copied (new)
+2026/12/02 04:36:20 INFO  : kaggle_upload/P03/2026-11-30_214736.npz: Copied (new)
+2026/12/02 04:36:23 INFO  : 
+Transferred:   	  920.403 MiB / 1.204 GiB, 75%, 3.892 MiB/s, ETA 1m20s
+Checks:                12 / 12, 100%, Listed 269
+Transferred:          204 / 250, 82%
+Elapsed time:      3m59.9s
+Transferring:
+ *       kaggle_upload/P03/2026-11-30_214241.npz:100% / 19.403 MiB, 371.195 KiB/s, 0s
+ *       kaggle_upload/P03/2026-11-30_214933.npz:100% / 12.053 MiB, 595.857 KiB/s, 0s
+ *       kaggle_upload/P03/2026-11-30_215201.npz: 63% / 12.536 MiB, 421.875 KiB/s, 11s
+ *       kaggle_upload/P03/2026-11-30_215252.npz: 88% / 18.035 MiB, 1 MiB/s, 2s
+ *       kaggle_upload/P03/2026-11-30_215622.npz: 95% / 7.289 MiB, 551.076 KiB/s, 0s
+ * kaggle_upload/P01_2026…/2026-12-01_170823.npz: 55% / 3.584 MiB, 408.800 KiB/s, 3s
+ * kaggle_upload/P01_2026…/2026-12-01_170910.npz: 51% / 3.912 MiB, 408.800 KiB/s, 4s
+ * kaggle_upload/P01_2026…/2026-12-01_171849.npz: 86% / 9.228 MiB, 4 MiB/s, 0s
+
+2026/12/02 04:36:23 INFO  : kaggle_upload/P03/2026-11-30_214933.npz: Copied (new)
+2026/12/02 04:36:24 INFO  : kaggle_upload/P03/2026-11-30_214241.npz: Copied (new)
+2026/12/02 04:36:26 INFO  : kaggle_upload/P03/2026-11-30_215622.npz: Copied (new)
+2026/12/02 04:36:27 INFO  : kaggle_upload/P01_2026-12-01/2026-12-01_170823.npz: Copied (new)
+2026/12/02 04:36:29 INFO  : kaggle_upload/P01_2026-12-01/2026-12-01_170910.npz: Copied (new)
+2026/12/02 04:36:31 INFO  : kaggle_upload/P01_2026-12-01/2026-12-01_172434.npz: Copied (new)
+2026/12/02 04:36:32 INFO  : kaggle_upload/P03/2026-11-30_215252.npz: Copied (new)
+2026/12/02 04:36:33 INFO  : kaggle_upload/P03/2026-11-30_215201.npz: Copied (new)
+2026/12/02 04:36:37 INFO  : kaggle_upload/P01_2026-12-01/2026-12-01_173205.npz: Copied (new)
+2026/12/02 04:36:39 INFO  : kaggle_upload/P01_2026-12-01/2026-12-01_173300.npz: Copied (new)
+2026/12/02 04:36:40 INFO  : kaggle_upload/P01_2026-12-01/2026-12-01_171849.npz: Copied (new)
+2026/12/02 04:36:41 INFO  : kaggle_upload/P01_2026-12-01/2026-12-01_172033.npz: Copied (new)
+2026/12/02 04:36:42 INFO  : kaggle_upload/P01_2026-12-01/2026-12-01_172618.npz: Copied (new)
+2026/12/02 04:36:44 INFO  : kaggle_upload/P02/2026-11-18_225905.npz: Copied (new)
+2026/12/02 04:36:44 INFO  : kaggle_upload/P02/2026-11-18_225543.npz: Copied (new)
+2026/12/02 04:36:47 INFO  : kaggle_upload/P01_2026-12-01/2026-12-01_172717.npz: Copied (new)
+2026/12/02 04:36:49 INFO  : kaggle_upload/P02/2026-11-18_225942.npz: Copied (new)
+2026/12/02 04:36:50 INFO  : kaggle_upload/P01_2026-12-01/2026-12-01_173451.npz: Copied (new)
+2026/12/02 04:36:51 INFO  : kaggle_upload/P02/2026-11-18_230057.npz: Copied (new)
+2026/12/02 04:37:01 INFO  : kaggle_upload/P02/2026-11-18_230412.npz: Copied (new)
+2026/12/02 04:37:02 INFO  : kaggle_upload/P02/2026-11-18_230240.npz: Copied (new)
+2026/12/02 04:37:04 INFO  : kaggle_upload/P02/2026-11-18_231629.npz: Copied (new)
+2026/12/02 04:37:04 INFO  : kaggle_upload/P02/2026-11-18_231533.npz: Copied (new)
+2026/12/02 04:37:05 INFO  : kaggle_upload/P02/2026-11-18_231331.npz: Copied (new)
+2026/12/02 04:37:07 INFO  : kaggle_upload/P02/2026-11-18_230522.npz: Copied (new)
+2026/12/02 04:37:08 INFO  : kaggle_upload/P02/2026-11-18_231702.npz: Copied (new)
+2026/12/02 04:37:10 INFO  : kaggle_upload/P02/2026-11-18_232040.npz: Copied (new)
+2026/12/02 04:37:10 INFO  : kaggle_upload/P02/2026-11-18_231235.npz: Copied (new)
+2026/12/02 04:37:11 INFO  : kaggle_upload/P02/2026-11-18_231151.npz: Copied (new)
+2026/12/02 04:37:16 INFO  : kaggle_upload/P02/2026-11-18_232605.npz: Copied (new)
+2026/12/02 04:37:16 INFO  : kaggle_upload/P02/2026-11-18_232110.npz: Copied (new)
+2026/12/02 04:37:23 INFO  : 
+Transferred:   	    1.130 GiB / 1.204 GiB, 94%, 3.726 MiB/s, ETA 20s
+Checks:                12 / 12, 100%, Listed 269
+Transferred:          235 / 250, 94%
+Elapsed time:      4m59.9s
+Transferring:
+ *       kaggle_upload/P02/2026-11-18_232235.npz: 68% / 11.674 MiB, 450 KiB/s, 8s
+ *       kaggle_upload/P02/2026-11-18_232323.npz:100% / 11.082 MiB, 664.907 KiB/s, 0s
+ *       kaggle_upload/P02/2026-11-18_232413.npz: 72% / 11.002 MiB, 546.133 KiB/s, 5s
+ *       kaggle_upload/P02/2026-11-18_232512.npz: 71% / 11.160 MiB, 585.143 KiB/s, 5s
+ *       kaggle_upload/P02/2026-11-18_232701.npz:100% / 10.365 MiB, 884.477 KiB/s, 0s
+ *       kaggle_upload/P02/2026-11-18_232747.npz: 43% / 18.430 MiB, 744.727 KiB/s, 14s
+ *       kaggle_upload/P02/2026-11-18_232832.npz: 98% / 8.101 MiB, 1.333 MiB/s, 0s
+ *       kaggle_upload/P02/2026-11-20_002354.npz: 81% / 4.890 MiB, 682 KiB/s, 1s
+
+2026/12/02 04:37:26 INFO  : kaggle_upload/P02/2026-11-18_232323.npz: Copied (new)
+2026/12/02 04:37:26 INFO  : kaggle_upload/P02/2026-11-20_002354.npz: Copied (new)
+2026/12/02 04:37:26 INFO  : kaggle_upload/P02/2026-11-18_232701.npz: Copied (new)
+2026/12/02 04:37:31 INFO  : kaggle_upload/P02/2026-11-18_232832.npz: Copied (new)
+2026/12/02 04:37:31 INFO  : kaggle_upload/P02/2026-11-18_232235.npz: Copied (new)
+2026/12/02 04:37:33 INFO  : kaggle_upload/P02/2026-11-18_232413.npz: Copied (new)
+2026/12/02 04:37:33 INFO  : kaggle_upload/P02/2026-11-18_232512.npz: Copied (new)
+2026/12/02 04:37:35 INFO  : kaggle_upload/P02/2026-11-20_002722.npz: Copied (new)
+2026/12/02 04:37:38 INFO  : 2026-11-11_232548.npz: Copied (replaced existing)
+2026/12/02 04:37:40 INFO  : kaggle_upload/P02/params.zip: Copied (new)
+2026/12/02 04:37:44 INFO  : 2026-11-11_232631.npz: Copied (replaced existing)
+2026/12/02 04:37:44 INFO  : kaggle_upload/P02/2026-11-18_232747.npz: Copied (new)
+2026/12/02 04:37:47 INFO  : 2026-11-11_232713.npz: Copied (replaced existing)
+2026/12/02 04:37:51 INFO  : 2026-11-11_232838.npz: Copied (replaced existing)
+2026/12/02 04:37:53 INFO  : 2026-11-11_232944.npz: Copied (replaced existing)
+2026/12/02 04:37:54 INFO  : kaggle_upload/P03: Set directory modification time (using DirSetModTime)
+2026/12/02 04:37:54 INFO  : kaggle_upload/P02: Set directory modification time (using DirSetModTime)
+2026/12/02 04:37:54 INFO  : kaggle_upload/P01_2026-12-01: Set directory modification time (using DirSetModTime)
+2026/12/02 04:37:55 INFO  : kaggle_upload: Set directory modification time (using DirSetModTime)
+2026/12/02 04:37:55 INFO  : params: Set directory modification time (using DirSetModTime)
+2026/12/02 04:37:55 INFO  : n9_v2: Set directory modification time (using DirSetModTime)
+2026/12/02 04:37:55 INFO  : 
+Transferred:   	    1.204 GiB / 1.204 GiB, 100%, 1.935 MiB/s, ETA 0s
+Checks:                18 / 18, 100%, Listed 269
+Updated dirs:           6
+Transferred:          250 / 250, 100%
+Elapsed time:      5m32.5s
+
