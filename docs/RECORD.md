@@ -279,7 +279,7 @@ recorded (edge of view 123–134 mm, grasping 93 mm), and stopped improving afte
 | 5 | **Stop at about 10 epochs**, or keep the best checkpoint on the validation frames | none | After that it only memorises |
 | 6 | Larger backbone (ResNet-34/50) | ~0.5 h | Only after 2–4; alone it overfits more |
 
-**#2 and #3 are switches in `train_kaggle_v1.ipynb`, both off by default.** Run the three folds first with both off (the baseline), then again with both on, and report both: the before/after comparison is the result.
+**#2 and #3 run automatically:** `VARIANTS = [(False, False), (True, True)]` trains the baseline and the improved model (wrist-relative + augmentation) for every test person in one run, from one download, and prints a comparison table. The notebook downloads only the manifest's sessions; if Google Drive refuses a download (it limits repeated public downloads), wait about an hour and run again: finished downloads are kept.
 
 `IMG = 256` uses about 10 GB of GPU memory with all three people; if it runs out, use `IMG = 192` for **all** runs so
 results stay comparable. GPU T4 or P100, Internet on.
