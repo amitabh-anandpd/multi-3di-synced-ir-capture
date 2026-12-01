@@ -29,6 +29,8 @@ trained on it) is in progress: the tooling and the accuracy work are done, more 
 - **[STATUS.md](docs/STATUS.md)** — every measured result, in the order it was measured.
 - **[RECORD.md](docs/RECORD.md)** — how to record a new person (all 13 poses per hand, step by step) and how to
   train on the data, with the model improvements ranked by value for the time.
+- **[RELATED_WORK.md](docs/RELATED_WORK.md)** — the papers this builds on (Ultraleap accuracy, MPJPE protocol, root-relative
+  targets, hand-object occlusion, stereo/IR datasets) and what each means for this project.
 - **`dataset_v1.json`** — the frozen dataset used for training: 3 people, 68 sessions, 38,748 labelled frames.
 - **`dataset.json`** — one row per session: person, hand, poses, rig, FPS, frame count, surface error,
   packed zip. Read this for training splits rather than scanning folders.
@@ -44,7 +46,7 @@ trained on it) is in progress: the tooling and the accuracy work are done, more 
 | `shapes/` | one MANO hand shape per person and hand (`P02_left.json`, ...) |
 | `units/` | each camera's stereo calibration |
 | `rig.json`, `config.json` | the current camera rig, and the camera names |
-| `docs/` | HANDOFF, PLAN, STATUS, RECORD |
+| `docs/` | HANDOFF, PLAN, STATUS, RECORD, RELATED_WORK |
 | `logs/` | run logs (`process_*.log`, `finish_*.log`, ...): kept for the record, nothing reads them |
 | not in git | `sessions/` (recordings), `fit_inputs/`, `drive_upload/`, `drive_hold/`, `labels/` (clicks), `mano/` (licensed model) |
 
