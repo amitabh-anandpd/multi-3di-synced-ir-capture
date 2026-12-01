@@ -1,0 +1,37 @@
+== 2026-11-30_214330  'P03 left edge of view'  (P03 left)
+   groups kept: 2415 of 2548 reference frames (94.8 %);  fps cam_A 84.9, cam_B 84.8   (below 85: Ultraleap Control Panel open?)
+   refinement: 0.77 deg, 5.71 mm from 59 frames; on 58 other frames the gap goes 4.83 -> 4.29 mm -> used
+   fused 805 frames (every 3), 24976 points/frame; rig check: gap 2.46 mm, overlap 73 % -> OK
+== 2026-11-30_215622  'P03 right edge of view'  (P03 right)
+   groups kept: 2553 of 2649 reference frames (96.4 %);  fps cam_A 88.3, cam_B 88.3
+   refinement: 2.02 deg, 9.00 mm from 54 frames; on 54 other frames the gap goes 4.84 -> 4.75 mm -> used
+   fused 851 frames (every 3), 16177 points/frame; rig check: gap 2.74 mm, overlap 44 % -> OK
+== 2026-11-30_213310  'P03 left point still'  (P03 left)
+   groups kept: 740 of 805 reference frames (91.9 %);  fps cam_A 80.5, cam_B 81.2   (below 85: Ultraleap Control Panel open?)
+   refinement: 20.80 deg, 63.01 mm from 25 frames; on 25 other frames the gap goes 6.24 -> 5.52 mm -> NOT used
+   fused 247 frames (every 3), 37340 points/frame; rig check: gap 4.16 mm, overlap 53 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 4.16 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-11-30_213807  'P03 left wrist rotation'  (P03 left)
+   groups kept: 2564 of 2624 reference frames (97.7 %);  fps cam_A 87.5, cam_B 87.5
+   refinement: 8.29 deg, 25.39 mm from 77 frames; on 76 other frames the gap goes 6.77 -> 6.54 mm -> NOT used
+   fused 855 frames (every 3), 30539 points/frame; rig check: gap 3.2 mm, overlap 50 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.2 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-11-30_213931  'P03 left grasping object'  (P03 left)
+   groups kept: 2234 of 2423 reference frames (92.2 %);  fps cam_A 80.8, cam_B 80.6   (below 85: Ultraleap Control Panel open?)
+   refinement: 3.45 deg, 9.86 mm from 69 frames; on 69 other frames the gap goes 5.52 -> 5.60 mm -> NOT used
+   fused 745 frames (every 3), 19176 points/frame; rig check: gap 3.17 mm, overlap 54 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.17 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-11-30_214556  'P03 right pinch still'  (P03 right)
+   groups kept: 859 of 884 reference frames (97.2 %);  fps cam_A 88.1, cam_B 88.2
+   refinement: 2.97 deg, 8.28 mm from 29 frames; on 29 other frames the gap goes 5.35 -> 3.46 mm -> used
+   fused 287 frames (every 3), 38667 points/frame; rig check: gap 2.01 mm, overlap 93 % -> OK
+== 2026-11-30_214654  'P03 right point still'  (P03 right)
+   groups kept: 829 of 871 reference frames (95.2 %);  fps cam_A 87.0, cam_B 87.1
+   refinement: 2.37 deg, 6.98 mm from 28 frames; on 28 other frames the gap goes 6.78 -> 4.95 mm -> used
+   fused 277 frames (every 3), 35265 points/frame; rig check: gap 1.97 mm, overlap 62 % -> OK
+== 2026-11-30_214933  'P03 right pinches each finger'  (P03 right)
+   groups kept: 2569 of 2643 reference frames (97.2 %);  fps cam_A 88.0, cam_B 88.2
+   refinement: 2.99 deg, 11.58 mm from 81 frames; on 81 other frames the gap goes 6.39 -> 4.27 mm -> used
+   fused 857 frames (every 3), 38920 points/frame; rig check: gap 2.52 mm, overlap 83 % -> OK
+
+no hand shape shapes\P03_left.json yet, and none of these sessions is a still pose. Record 3-5 still poses (notes containing 'still', e.g. "P02 fist still") and run process.py on them together with these.

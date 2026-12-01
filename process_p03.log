@@ -22,3 +22,132 @@
    fused 820 frames (every 3), 35389 points/frame; rig check: gap 2.68 mm, overlap 57 % -> OK
 == 2026-11-30_213541  'P03 left pinches each finger'  (P03 left)
    groups kept: 2456 of 2567 reference frames (95.7 %);  fps cam_A 85.5, cam_B 85.8
+   fused 819 frames (every 3), 40762 points/frame; rig check: gap 2.67 mm, overlap 59 % -> OK
+== 2026-11-30_213807  'P03 left wrist rotation'  (P03 left)
+   groups kept: 2564 of 2624 reference frames (97.7 %);  fps cam_A 87.5, cam_B 87.5
+   fused 855 frames (every 3), 30539 points/frame; rig check: gap 3.2 mm, overlap 50 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.2 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-11-30_213931  'P03 left grasping object'  (P03 left)
+   groups kept: 2234 of 2423 reference frames (92.2 %);  fps cam_A 80.8, cam_B 80.6   (below 85: Ultraleap Control Panel open?)
+   fused 745 frames (every 3), 19176 points/frame; rig check: gap 3.17 mm, overlap 54 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.17 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-11-30_214027  'P03 left free slow'  (P03 left)
+   groups kept: 2301 of 2472 reference frames (93.1 %);  fps cam_A 82.4, cam_B 82.4   (below 85: Ultraleap Control Panel open?)
+   fused 767 frames (every 3), 23602 points/frame; rig check: gap 1.85 mm, overlap 91 % -> OK
+== 2026-11-30_214241  'P03 left free fast'  (P03 left)
+   groups kept: 2600 of 2654 reference frames (98.0 %);  fps cam_A 88.5, cam_B 88.4
+   fused 1300 frames (every 2), 32422 points/frame; rig check: gap 2.1 mm, overlap 77 % -> OK
+== 2026-11-30_214330  'P03 left edge of view'  (P03 left)
+   groups kept: 2415 of 2548 reference frames (94.8 %);  fps cam_A 84.9, cam_B 84.8   (below 85: Ultraleap Control Panel open?)
+  0/805 frames
+  100/805 frames
+  200/805 frames
+  300/805 frames
+ OMPUTER-PROJECT\3d hand reconstruction\multi-3di-synced-ir-capture\fuse.py", line 170, in <module>
+    a, b = frame_points(g)
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\SANGAMESHWAR\OneDrive - International Institute of Information Technology\Documents\COMPUTER-PROJECT\3d hand reconstruction\multi-3di-synced-ir-capture\fuse.py", line 135, in frame_points
+    a, b = sa.points(k[0]), sb.points(k[1])
+                            ^^^^^^^^^^^^^^^
+  File "C:\Users\SANGAMESHWAR\OneDrive - International Institute of Information Technology\Documents\COMPUTER-PROJECT\3d hand reconstruction\multi-3di-synced-ir-capture\segment.py", line 107, in points
+    m, _ = self.mask(frame_id)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANGAMESHWAR\OneDrive - International Institute of Information Technology\Documents\COMPUTER-PROJECT\3d hand reconstruction\multi-3di-synced-ir-capture\segment.py", line 129, in mask
+    drawn = drawn_mask(self.unit, J, wrist, n)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANGAMESHWAR\OneDrive - International Institute of Information Technology\Documents\COMPUTER-PROJECT\3d hand reconstruction\multi-3di-synced-ir-capture\segment.py", line 182, in drawn_mask
+    cv2.line(m, ip(px[a]), ip(px[c]), 1, max(2, int(unit.f * w / ((z[a] + z[c]) / 2))))
+cv2.error: OpenCV(5.0.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\drawing.cpp:1837: error: (-215:Assertion failed) 0 < thickness && thickness <= MAX_THICKNESS in function 'cv::line'
+
+
+== 2026-11-30_214459  'P03 right open still'  (P03 right)
+   groups kept: 857 of 875 reference frames (97.9 %);  fps cam_A 87.5, cam_B 87.8
+   fused 286 frames (every 3), 41229 points/frame; rig check: gap 2.84 mm, overlap 90 % -> OK
+== 2026-11-30_214535  'P03 right fist still'  (P03 right)
+   groups kept: 839 of 869 reference frames (96.5 %);  fps cam_A 86.9, cam_B 87.3
+   fused 280 frames (every 3), 25046 points/frame; rig check: gap 2.93 mm, overlap 83 % -> OK
+== 2026-11-30_214556  'P03 right pinch still'  (P03 right)
+   groups kept: 859 of 884 reference frames (97.2 %);  fps cam_A 88.1, cam_B 88.2
+   fused 287 frames (every 3), 38667 points/frame; rig check: gap 3.08 mm, overlap 87 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.08 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-11-30_214627  'P03 right spread still'  (P03 right)
+   groups kept: 827 of 870 reference frames (95.1 %);  fps cam_A 87.0, cam_B 87.0
+   fused 276 frames (every 3), 29086 points/frame; rig check: gap 2.7 mm, overlap 85 % -> OK
+== 2026-11-30_214654  'P03 right point still'  (P03 right)
+   groups kept: 829 of 871 reference frames (95.2 %);  fps cam_A 87.0, cam_B 87.1
+   fused 277 frames (every 3), 35265 points/frame; rig check: gap 6.33 mm, overlap 54 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 6.33 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-11-30_214736  'P03 right open close slow'  (P03 right)
+   groups kept: 2582 of 2652 reference frames (97.4 %);  fps cam_A 88.4, cam_B 88.4
+   fused 861 frames (every 3), 43890 points/frame; rig check: gap 2.66 mm, overlap 77 % -> OK
+== 2026-11-30_214826  'P03 right finger counting'  (P03 right)
+   groups kept: 2252 of 2441 reference frames (92.3 %);  fps cam_A 81.4, cam_B 80.9   (below 85: Ultraleap Control Panel open?)
+   fused 751 frames (every 3), 34777 points/frame; rig check: gap 2.61 mm, overlap 74 % -> OK
+== 2026-11-30_214933  'P03 right pinches each finger'  (P03 right)
+   groups kept: 2569 of 2643 reference frames (97.2 %);  fps cam_A 88.0, cam_B 88.2
+   fused 857 frames (every 3), 38920 points/frame; rig check: gap 3.63 mm, overlap 75 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.63 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-11-30_215016  'P03 right wrist rotation'  (P03 right)
+   groups kept: 2482 of 2599 reference frames (95.5 %);  fps cam_A 86.6, cam_B 86.5
+   fused 828 frames (every 3), 22940 points/frame; rig check: gap 2.68 mm, overlap 61 % -> OK
+== 2026-11-30_215106  'P03 right grasping object'  (P03 right)
+   groups kept: 2217 of 2439 reference frames (90.9 %);  fps cam_A 81.3, cam_B 81.3   (below 85: Ultraleap Control Panel open?)
+   fused 739 frames (every 3), 12748 points/frame; rig check: gap 2.17 mm, overlap 81 % -> OK
+== 2026-11-30_215201  'P03 right free slow'  (P03 right)
+   groups kept: 2510 of 2643 reference frames (95.0 %);  fps cam_A 88.0, cam_B 87.9
+   fused 837 frames (every 3), 41135 points/frame; rig check: gap 3.0 mm, overlap 77 % -> OK
+== 2026-11-30_215252  'P03 right free fast'  (P03 right)
+   groups kept: 2403 of 2606 reference frames (92.2 %);  fps cam_A 86.9, cam_B 87.0
+   fused 1202 frames (every 2), 37564 points/frame; rig check: gap 2.98 mm, overlap 75 % -> OK
+== 2026-11-30_215622  'P03 right edge of view'  (P03 right)
+   groups kept: 2553 of 2649 reference frames (96.4 %);  fps cam_A 88.3, cam_B 88.3
+  0/851 frames
+  100/851 frames
+  200/851 frames
+ ology\Documents\COMPUTER-PROJECT\3d hand reconstruction\multi-3di-synced-ir-capture\fuse.py", line 170, in <module>
+    a, b = frame_points(g)
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\SANGAMESHWAR\OneDrive - International Institute of Information Technology\Documents\COMPUTER-PROJECT\3d hand reconstruction\multi-3di-synced-ir-capture\fuse.py", line 135, in frame_points
+    a, b = sa.points(k[0]), sb.points(k[1])
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\SANGAMESHWAR\OneDrive - International Institute of Information Technology\Documents\COMPUTER-PROJECT\3d hand reconstruction\multi-3di-synced-ir-capture\segment.py", line 107, in points
+    m, _ = self.mask(frame_id)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANGAMESHWAR\OneDrive - International Institute of Information Technology\Documents\COMPUTER-PROJECT\3d hand reconstruction\multi-3di-synced-ir-capture\segment.py", line 129, in mask
+    drawn = drawn_mask(self.unit, J, wrist, n)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANGAMESHWAR\OneDrive - International Institute of Information Technology\Documents\COMPUTER-PROJECT\3d hand reconstruction\multi-3di-synced-ir-capture\segment.py", line 182, in drawn_mask
+    cv2.line(m, ip(px[a]), ip(px[c]), 1, max(2, int(unit.f * w / ((z[a] + z[c]) / 2))))
+cv2.error: OpenCV(5.0.0) D:\a\opencv-python\opencv-python\opencv\modules\imgproc\src\drawing.cpp:1837: error: (-215:Assertion failed) 0 < thickness && thickness <= MAX_THICKNESS in function 'cv::line'
+
+
+
+no shapes\P03_left.json yet: fitting P03's left hand shape from the clicked joints
+P03 left: 11 moments clicked in both cameras, from 2 sessions
+  index     82.6 mm   p25   80.6  p75   83.6  [11 moments]
+  middle    93.0 mm   p25   91.9  p75   93.6  [8 moments]
+  ring      90.4 mm   p25   89.8  p75   90.9  [8 moments]
+  thumb    122.2 mm   p25  121.4  p75  124.2  [9 moments]
+  palm      79.0 mm   p25   77.0  p75   80.2  [11 moments]
+
+too few moments (need 5) for: little (3). Click more frames where these joints are visible in BOTH cameras (open or spread hand):
+  python tools/click_joints.py --person P03 --hand left --poses open spread --per 12
+
+no shapes\P03_right.json yet: fitting P03's right hand shape from the clicked joints
+P03 right: 2 moments clicked in both cameras, from 1 sessions
+
+too few moments (need 5) for: index (2), middle (2), ring (2), little (2), thumb (2), palm (2). Click more frames where these joints are visible in BOTH cameras (open or spread hand):
+  python tools/click_joints.py --person P03 --hand right --poses open spread --per 12
+
+packed 0: []
+NOT packed 8: ['2026-11-30_213310', '2026-11-30_213807', '2026-11-30_213931', '2026-11-30_214330', '2026-11-30_214556', '2026-11-30_214654', '2026-11-30_214933', '2026-11-30_215622']
+
+WAITING for clicks, P03 left (9 sessions fused, not packed): no hand shape yet, and it is fitted from clicked joints, not guessed. Click the open and spread stills (32 frames, ~30 min; skip any with fingers hidden):
+  python tools/click_joints.py --person P03 --hand left --poses open spread --per 8
+then pack them (the fusing is reused):
+  python process.py --no-fuse sessions/2026-11-30_213020 sessions/2026-11-30_213056 sessions/2026-11-30_213128 sessions/2026-11-30_213232 sessions/2026-11-30_213344 sessions/2026-11-30_213438 sessions/2026-11-30_213541 sessions/2026-11-30_214027 sessions/2026-11-30_214241
+
+WAITING for clicks, P03 right (9 sessions fused, not packed): no hand shape yet, and it is fitted from clicked joints, not guessed. Click the open and spread stills (32 frames, ~30 min; skip any with fingers hidden):
+  python tools/click_joints.py --person P03 --hand right --poses open spread --per 8
+then pack them (the fusing is reused):
+  python process.py --no-fuse sessions/2026-11-30_214459 sessions/2026-11-30_214535 sessions/2026-11-30_214627 sessions/2026-11-30_214736 sessions/2026-11-30_214826 sessions/2026-11-30_215016 sessions/2026-11-30_215106 sessions/2026-11-30_215201 sessions/2026-11-30_215252

@@ -172,15 +172,24 @@ def drawn_mask(unit, J, wrist, size, finger_mm=20, thumb_mm=24):
     """depth.hand_mask on joints already in the unit's frame."""
     P = np.vstack([J, wrist])
     z = P[:, 2]
-    px = np.stack([unit.f * P[:, 0] / z + unit.cx, unit.f * P[:, 1] / z + unit.cy], 1)
+    # A tracked joint at ~0 depth (a hand at the very edge of the view: 2026-11-30 P03 "edge of view" takes) cannot be
+    # real, the hand is never within 1 cm of the lens; its pixel position is infinite and its bone's thickness
+    # f * w / z is huge or negative, which made cv2.line abort the whole fuse. Such joints are left out.
+    good = np.isfinite(P).all(1) & (z > 10)
+    zs = np.where(good, z, 1.0)
+    px = np.stack([unit.f * P[:, 0] / zs + unit.cx, unit.f * P[:, 1] / zs + unit.cy], 1)
+    px = np.clip(px, -4 * size, 5 * size)  # far outside the image, same mask; keeps the integers small for OpenCV
     m = np.zeros((size, size), np.uint8)
     ip = lambda q: (int(round(q[0])), int(round(q[1])))  # noqa: E731
     for f in range(5):
         w = thumb_mm if f == 0 else finger_mm
         for b in range(4):
             a, c = 5 * f + b, 5 * f + b + 1
-            cv2.line(m, ip(px[a]), ip(px[c]), 1, max(2, int(unit.f * w / ((z[a] + z[c]) / 2))))
-    cv2.fillConvexPoly(m, cv2.convexHull(px[[25, 0, 1, 5, 6, 10, 11, 15, 16, 20, 21]].astype(np.int32)), 1)
+            if good[a] and good[c]:
+                cv2.line(m, ip(px[a]), ip(px[c]), 1, min(max(2, int(unit.f * w / ((z[a] + z[c]) / 2))), 32000))
+    hull = [i for i in (25, 0, 1, 5, 6, 10, 11, 15, 16, 20, 21) if good[i]]
+    if len(hull) >= 3:
+        cv2.fillConvexPoly(m, cv2.convexHull(px[hull].astype(np.int32)), 1)
     return m > 0
 
 
