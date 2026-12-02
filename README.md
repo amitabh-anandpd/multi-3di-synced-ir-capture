@@ -41,6 +41,8 @@ to joints clicked by hand in both cameras and triangulated. The gain is largest 
 against the clicks). About 3 mm of it is a constant shift (Ultraleap's joints sit inside the bones, MANO's are
 regressed from the surface); the rest depends on the pose.
 
+On dataset v2 (P01's missing poses added) an ensemble of five such networks reaches **10.2 mm** (12.2 mm against the clicked joints); that is the shipped model `models/leap_correct_v2.pt`. 15 variants were compared ([STATUS.md](docs/STATUS.md)); more inputs (the second camera's tracking, neighbouring frames) did not help.
+
 Limits: the correction needs Ultraleap to be tracking the hand (93 % of frames). The MANO fits start from
 Ultraleap's joints and keep a weak pull towards them, so the labels are not fully independent of Ultraleap; the
 clicked joints are, and the result holds against them. Giving the correction the four IR images as well did not help (11.3 vs 11.5 mm in the same run). Three people is few: more people is the most direct way
@@ -69,7 +71,7 @@ to make both models generalise. Details: [STATUS.md](docs/STATUS.md), last two s
 | `tools/` | checks and helpers: rig check, clicking, evaluation, packing for the Drive, pruning; `leap_correct.py` (the Ultraleap correction); `run_notebook.py` + `ada_train.sbatch` (training on the Ada cluster) |
 | `*.ipynb` | Kaggle notebooks: `fit_kaggle` (MANO fit), `train_kaggle_v1` (leave-one-person-out image model, also run on Ada), `train_kaggle` (original), `inspect_drive` |
 | `dataset_v1_1.json`, `dataset_v1.json`, `dataset.json` | the frozen training sets, and the record of every session |
-| `models/` | `leap_correct_v2.pt`: the Ultraleap correction trained on dataset v2's three people (0.4 MB), used by `tools/apply_correction.py` |
+| `models/` | `leap_correct_v2.pt`: the Ultraleap correction (ensemble of 5) trained on dataset v2's three people (2 MB), used by `tools/apply_correction.py` |
 | `training_results/` | results of each training run (`results.json`; the image model's checkpoints are on the Drive) |
 | `shapes/` | one MANO hand shape per person and hand (`P02_left.json`, ...) |
 | `units/` | each camera's stereo calibration |

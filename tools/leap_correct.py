@@ -36,7 +36,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from leap_features import features as features_of, leap21, to_cam as to_cam_of, to_local as to_local_of, train_mlp  # noqa: E402
+from leap_features import Correction, features as features_of, leap21, to_cam as to_cam_of, to_local as to_local_of, train_mlp  # noqa: E402
 from stereo import Unit  # noqa: E402
 
 SMALL = ["session.json", "groups.json", "rig.json", "mano/smoothed.npz", "cam_A/tracking.csv", "cam_B/tracking.csv"]
@@ -53,6 +53,18 @@ ap.add_argument("--export", help="also write Ultraleap's joints, hand frames and
 ap.add_argument("--save-model", help="instead of evaluating: train the MLP correction on every person in the manifest "
                 "(checkpoint chosen on their last 20 %% in time) and save it here, for tools/apply_correction.py")
 ap.add_argument("--exclude-person", help="with --save-model: leave this person out (to test apply_correction.py on them)")
+ap.add_argument("--second-view", action="store_true", help="also give the MLP cam_B's own tracking when both track")
+ap.add_argument("--window", default="", help="neighbouring frames as input, cam_A frame offsets from "
+                f"{list((-8, -4, -2, 2, 4, 8))}, e.g. -8,-4,-2 (past only: usable live) or -4,-2,2,4")
+ap.add_argument("--ensemble", type=int, default=1, help="average this many MLPs (different seeds)")
+ap.add_argument("--scale-norm", action="store_true", help="inputs and correction in units of the hand's size")
+ap.add_argument("--pose-only", action="store_true", help="leave out the hand's position, orientation, palm width")
+ap.add_argument("--width", type=int, default=256)
+ap.add_argument("--dropout", type=float, default=0.1)
+ap.add_argument("--wd", type=float, default=1e-3)
+ap.add_argument("--train-max-flip", type=float, default=None, help="train (not test) only on frames further than this from a palm/back flip (labels near one are worse)")
+ap.add_argument("--huber", type=float, default=0, help="robust loss: Huber on each joint distance, this many mm")
+ap.add_argument("--smooth", type=float, default=0, help="smooth the corrected joints over time (Gaussian sigma, in labelled frames; recordings only, not live)")
 args = ap.parse_args()
 man = json.load(open(args.manifest))
 T0 = time.time()
@@ -79,12 +91,15 @@ def session_dir(s):
 
 
 # ---- 1. pair Ultraleap's joints with the labels, frame by frame
+OFFS = (-8, -4, -2, 2, 4, 8)  # neighbouring cam_A frames kept in the cache (~88 FPS: +-23-91 ms)
+WIN = [OFFS.index(int(o)) for o in args.window.split(",")] if args.window else []
 cache = os.path.join(args.cache, f"pairs_{os.path.basename(args.manifest)}.npz")
 D = dict(np.load(cache)) if os.path.exists(cache) else {}
-if "frame" in D:
+if "LW" in D:
     print(f"paired joints from {cache}")
 else:
-    D = {k: [] for k in ("Y", "L", "src", "conf", "pw", "flip", "sess", "frame", "person", "left", "ht")}
+    D = {k: [] for k in ("Y", "L", "src", "conf", "pw", "L2", "conf2", "LW", "flip", "sess", "frame", "person",
+                         "left", "ht")}
     for k, r in enumerate(man["list"]):
         s, side = r["session"], r["hand"]
         d = session_dir(s)
@@ -100,12 +115,16 @@ else:
             D["src"].append(g[1] if g else -1)
             D["conf"].append(float(g[2]["confidence"]) if g else np.nan)
             D["pw"].append(float(g[2]["palm_width"]) if g else np.nan)
+            o = get.other(fa) if g and g[1] == 0 else None  # cam_B's view, when cam_A is the primary
+            D["L2"].append(o[0] if o else np.full((21, 3), np.nan))
+            D["conf2"].append(float(o[1]["confidence"]) if o else np.nan)
+            D["LW"].append(np.stack([(lambda q: q[0] if q else np.full((21, 3), np.nan))(get(fa + d)) for d in OFFS]))
             D["flip"].append(fd[i])
             D["sess"].append(s); D["frame"].append(fa); D["person"].append(r["person"]); D["left"].append(side == "left")
             D["ht"].append(i >= n - int(n * 0.2))  # last 20 % in time, as the notebook's checkpoint choice
         print(f"  {k + 1:2d}/{len(man['list'])} {s} {r['person']} {side:<5} {n} frames, "
               f"Ultraleap on {sum(1 for x in D['src'][-n:] if x >= 0)}", flush=True)
-    D = {k: np.array(v) for k, v in D.items()}
+    D = {k: np.array(v, np.float32 if k in ("L2", "LW") else None) for k, v in D.items()}
     os.makedirs(args.cache, exist_ok=True)
     np.savez(cache, **D)
 Y, L = D["Y"].astype(np.float64), D["L"].astype(np.float64)
@@ -118,8 +137,17 @@ print(f"{len(Y)} labelled frames; {flip_ok.sum()} after the flip rule; Ultraleap
 
 
 # ---- 2. inputs from Ultraleap's joints, in the hand's own frame (tools/leap_features.py)
+FEAT_CFG = {"second_view": args.second_view, "window": [OFFS[k] for k in WIN], "scale": args.scale_norm,
+            "pose_only": args.pose_only}
+NET_CFG = {"width": args.width, "dropout": args.dropout, "wd": args.wd, "huber": args.huber}
+
+
 def features(idx):
-    return features_of(L[idx], D["left"][idx], D["src"][idx], D["conf"][idx], D["pw"][idx])
+    return features_of(L[idx], D["left"][idx], D["src"][idx], D["conf"][idx], D["pw"][idx],
+                       P2=D["L2"][idx].astype(np.float64) if args.second_view else None,
+                       conf2=D["conf2"][idx] if args.second_view else None,
+                       PW=D["LW"][idx][:, WIN].astype(np.float64) if WIN else None, scale=args.scale_norm,
+                       pose_only=args.pose_only)
 
 
 def to_local(idx, F):  # label minus Ultraleap, in the hand frame
@@ -144,11 +172,14 @@ if args.save_model:
     trn, val = np.where(keep & ~D["ht"])[0], np.where(keep & D["ht"])[0]
     (Xtr, Ftr), (Xva, Fva) = features(trn), features(val)
     people = sorted(str(p) for p in set(D["person"][keep]))
-    corr, vbest = train_mlp(Xtr, to_local(trn, Ftr).reshape(-1, 63), Xva, to_local(val, Fva).reshape(-1, 63),
-                            args.epochs)
-    corr.meta = {"manifest": man["name"], "people": people, "train_frames": int(len(trn)),
-                 "checkpoint_frames": int(len(val)), "epochs": args.epochs, "checkpoint_val_mm": round(vbest, 2),
-                 "made": time.strftime("%Y-%m-%d"), "coordinates": "cam_A rectified-left (unit) frame, mm"}
+    corrs = [train_mlp(Xtr, to_local(trn, Ftr).reshape(-1, 63), Xva, to_local(val, Fva).reshape(-1, 63),
+                       args.epochs, seed=k, **NET_CFG) for k in range(args.ensemble)]
+    vbest = float(np.mean([b for _, b in corrs]))
+    corr = Correction.ensemble([c for c, _ in corrs], meta={
+        "manifest": man["name"], "people": people, "train_frames": int(len(trn)), "checkpoint_frames": int(len(val)),
+        "epochs": args.epochs, "ensemble": args.ensemble, "net": NET_CFG, "features": FEAT_CFG,
+        "checkpoint_val_mm": round(vbest, 2), "made": time.strftime("%Y-%m-%d"),
+        "coordinates": "cam_A rectified-left (unit) frame, mm"})
     corr.save(args.save_model)
     print(f"trained on {people} ({len(trn)} frames; checkpoint choice {len(val)}, {vbest:.1f} mm) -> {args.save_model}")
     sys.exit(0)
@@ -175,8 +206,8 @@ def ridge(Xtr, Ttr, lam=1.0):
 
 
 def mlp(Xtr, Ttr, Xva, Tva, epochs):
-    corr, best = train_mlp(Xtr, Ttr, Xva, Tva, epochs)
-    return (lambda X: corr.local(X).reshape(len(X), -1)), best
+    corrs = [train_mlp(Xtr, Ttr, Xva, Tva, epochs, seed=k, **NET_CFG) for k in range(args.ensemble)]
+    return (lambda X: np.mean([c.local(X) for c, _ in corrs], 0).reshape(len(X), -1)), np.mean([b for _, b in corrs])
 
 
 # ---- 3. leave one person out
@@ -185,8 +216,9 @@ METHODS = ("ultraleap", "offset", "linear", "mlp")
 PRED = {k: np.full_like(L, np.nan) for k in METHODS}  # each frame predicted by the fold that tests its person
 for test in sorted(set(D["person"])):
     te = np.where(use & (D["person"] == test))[0]
-    trn = np.where(use & (D["person"] != test) & ~D["ht"])[0]
-    val = np.where(use & (D["person"] != test) & D["ht"])[0]
+    clean = ~((D["flip"] >= 0) & (D["flip"] <= args.train_max_flip)) if args.train_max_flip is not None else True
+    trn = np.where(use & clean & (D["person"] != test) & ~D["ht"])[0]
+    val = np.where(use & clean & (D["person"] != test) & D["ht"])[0]
     Xte, Fte = features(te)
     Xtr, Ftr = features(trn)
     Xva, Fva = features(val)
@@ -198,6 +230,11 @@ for test in sorted(set(D["person"])):
     PRED["offset"][te] = to_cam(te, Fte, np.broadcast_to(off, (len(te), 21, 3)))
     PRED["linear"][te] = to_cam(te, Fte, lin(Xte).reshape(-1, 21, 3))
     PRED["mlp"][te] = to_cam(te, Fte, net(Xte).reshape(-1, 21, 3))
+    if args.smooth:  # per session, along time (te is in frame order within each session)
+        from scipy.ndimage import gaussian_filter1d
+        for s_ in dict.fromkeys(D["sess"][te]):
+            k = te[D["sess"][te] == s_]
+            PRED["mlp"][k] = gaussian_filter1d(PRED["mlp"][k], args.smooth, axis=0, mode="nearest")
     RES[test] = {"frames": len(te), "sessions": len(set(D["sess"][te])),
                  "coverage": round(float(use[D["person"] == test].sum() / flip_ok[D["person"] == test].sum()), 3),
                  **{k: scores(te, PRED[k][te]) for k in METHODS}}

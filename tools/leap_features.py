@@ -51,7 +51,18 @@ def leap21(s_dir, meta, side):
                 P = P @ R.T + t
             return P[MANO_TO_LEAP], src, r
         return None
+    def other(fa):
+        """cam_B's own view of the hand (cam_A frame) when cam_A tracks it too, or None: a second opinion."""
+        f = a2b.get(fa)
+        rows_a, rows_b = tr["cam_A"].get(fa), (tr["cam_B"].get(f) if f is not None else None)
+        if not rows_a or not rows_b or rows_a[0]["type"] != side or rows_b[0]["type"] != side:
+            return None
+        J, _, wrist = hand_joints(rows_b[0])
+        P = leap_to_unit(np.vstack([J, wrist]), units["cam_B"], base["cam_B"]) @ R.T + t
+        return P[MANO_TO_LEAP], rows_b[0]
+
     get.frames = sorted(tr["cam_A"].keys() | set(a2b))  # every cam_A frame id with any tracking or a cam_B partner
+    get.other = other
     return get
 
 
@@ -68,17 +79,36 @@ def hand_frame(P, left):
     return np.stack([x, y, n], 1)
 
 
-def features(P, left, src, conf, pw):
-    """Inputs (n, 76) from Ultraleap's joints P (n, 21, 3) cam_A frame, side (bool, left), source (0 cam_A / 1 cam_B),
-    confidence and palm width; and the hand frame F (n, 3, 3) the correction is expressed in."""
+def features(P, left, src, conf, pw, P2=None, conf2=None, PW=None, scale=False, pose_only=False):
+    """Inputs from Ultraleap's joints P (n, 21, 3) cam_A frame, side (bool, left), source (0 cam_A / 1 cam_B),
+    confidence and palm width; and the hand frame F (n, 3, 3) the correction is expressed in. 76 inputs, plus optionally:
+      P2 (n, 21, 3), conf2: cam_B's own view when both cameras track the hand (NaN where not): its joints relative to
+         P's, in P's hand frame, + present flag + its confidence (65)
+      PW (n, K, 21, 3): Ultraleap's joints at K neighbouring frames (NaN where not tracked): each relative to P's, in
+         P's hand frame, + present flag (64 each)
+    scale: hand-size normalisation; F is divided by the hand's size (wrist to middle knuckle / 90 mm), so the inputs
+      and the correction are in units of the hand's size (to_local / to_cam handle the scale).
+    pose_only: leave out the hand's position, orientation and palm width (what could identify a person's sitting)."""
     n = len(P)
     left = np.asarray(left, bool)
     F = hand_frame(P, left)
-    loc = np.einsum("nij,nkj->nki", F, P - P[:, :1])  # joints in the hand frame (mm)
-    return np.concatenate([loc[:, 1:].reshape(n, -1) / 50, P[:, 0] / 300, F.reshape(n, -1),
-                           left[:, None].astype(float), np.asarray(src, float)[:, None],
-                           np.nan_to_num(np.asarray(conf, float))[:, None],
-                           np.nan_to_num(np.asarray(pw, float))[:, None] / 80], 1), F
+    if scale:
+        F = F / (np.linalg.norm(P[:, 4] - P[:, 0], axis=1) / 90)[:, None, None]
+    rel = lambda Q: np.einsum("nij,nkj->nki", F, Q - P[:, :1])  # noqa: E731  (n, 21, 3) in P's hand frame, mm
+    loc = rel(P)
+    parts = [loc[:, 1:].reshape(n, -1) / 50]
+    if not pose_only:
+        parts += [P[:, 0] / 300, F.reshape(n, -1)]
+    parts += [left[:, None].astype(float), np.asarray(src, float)[:, None],
+              np.nan_to_num(np.asarray(conf, float))[:, None]]
+    if not pose_only:
+        parts += [np.nan_to_num(np.asarray(pw, float))[:, None] / 80]
+    for Q, extra in ([(P2, [np.nan_to_num(np.asarray(conf2, float))[:, None]])] if P2 is not None else []) + \
+            ([(PW[:, k], []) for k in range(PW.shape[1])] if PW is not None else []):
+        ok = np.isfinite(Q).all((1, 2))
+        d = np.where(ok[:, None, None], rel(np.nan_to_num(Q)) - loc, 0.0)
+        parts += [np.clip(d.reshape(n, -1) / 20, -5, 5), ok[:, None].astype(float)] + extra
+    return np.concatenate(parts, 1), F
 
 
 def to_local(F, Y, P):
@@ -87,20 +117,29 @@ def to_local(F, Y, P):
 
 
 def to_cam(P, F, d_local):
-    """Ultraleap's joints P plus a correction given in the hand frame: corrected joints, cam_A frame."""
-    return P + np.einsum("nji,nkj->nki", F, d_local)
+    """Ultraleap's joints P plus a correction given in the hand frame: corrected joints, cam_A frame. F may be scaled
+    (rows of length 1/s): its inverse is then F^T / |row|^2."""
+    return P + np.einsum("nji,nkj->nki", F, d_local) / (F[:, :1] ** 2).sum(-1)[:, :, None]
 
 
 class Correction:
-    """The trained network with its input scaling. apply(P, F, X) -> corrected joints (n, 21, 3) mm, cam_A frame."""
+    """The trained network(s) with their input scaling; several = an ensemble, averaged.
+    apply(P, F, X) -> corrected joints (n, 21, 3) mm, cam_A frame. meta["features"] holds the features() options."""
 
-    def __init__(self, net, mx, sx, meta=None):
-        self.net, self.mx, self.sx, self.meta = net, mx, sx, meta or {}
+    def __init__(self, nets, mx, sx, meta=None, width=256):
+        self.nets = nets if isinstance(nets, list) else [nets]
+        self.mx, self.sx, self.meta, self.width = mx, sx, meta or {}, width
+
+    @staticmethod
+    def ensemble(corrs, meta=None):
+        """One Correction averaging several trained on the same inputs (same scaling)."""
+        return Correction([n for c in corrs for n in c.nets], corrs[0].mx, corrs[0].sx, meta, corrs[0].width)
 
     def local(self, X):
         import torch
+        x = torch.tensor((X - self.mx) / self.sx, dtype=torch.float32)
         with torch.no_grad():
-            return self.net(torch.tensor((X - self.mx) / self.sx, dtype=torch.float32)).numpy().reshape(-1, 21, 3)
+            return np.mean([n(x).numpy() for n in self.nets], 0).reshape(-1, 21, 3)
 
     def apply(self, P, F, X):
         return to_cam(P, F, self.local(X))
@@ -109,44 +148,50 @@ class Correction:
         import torch
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         meta = json.loads(json.dumps(self.meta, default=str))  # plain types only: torch.load(weights_only) accepts them
-        torch.save({"model": self.net.state_dict(), "n_in": int(len(self.mx)),
+        torch.save({"models": [n.state_dict() for n in self.nets], "n_in": int(len(self.mx)), "width": self.width,
                     "feat_mean": torch.tensor(self.mx), "feat_std": torch.tensor(self.sx), "meta": meta}, path)
 
     @staticmethod
     def load(path):
         import torch
         c = torch.load(path, map_location="cpu")
-        net = make_mlp(c["n_in"])
-        net.load_state_dict(c["model"])
-        net.eval()
-        return Correction(net, c["feat_mean"].numpy(), c["feat_std"].numpy(), c["meta"])
+        nets = []
+        for sd in c.get("models") or [c["model"]]:  # "model": a single network (files saved before ensembles)
+            net = make_mlp(c["n_in"], c.get("width", 256))
+            net.load_state_dict(sd)
+            net.eval()
+            nets.append(net)
+        return Correction(nets, c["feat_mean"].numpy(), c["feat_std"].numpy(), c["meta"], c.get("width", 256))
 
 
-def make_mlp(n_in):
+def make_mlp(n_in, width=256, dropout=0.1):
     import torch.nn as nn
-    return nn.Sequential(nn.Linear(n_in, 256), nn.GELU(), nn.Dropout(0.1), nn.Linear(256, 256), nn.GELU(),
-                         nn.Dropout(0.1), nn.Linear(256, 63))
+    return nn.Sequential(nn.Linear(n_in, width), nn.GELU(), nn.Dropout(dropout), nn.Linear(width, width), nn.GELU(),
+                         nn.Dropout(dropout), nn.Linear(width, 63))
 
 
-def train_mlp(Xtr, Ttr, Xva, Tva, epochs, meta=None):
+def train_mlp(Xtr, Ttr, Xva, Tva, epochs, meta=None, seed=0, width=256, dropout=0.1, wd=1e-3, huber=0):
     """Train on (Xtr, Ttr) (targets (n, 63), hand frame, mm); keep the epoch best on (Xva, Tva). -> (Correction, best)."""
     import torch
-    torch.manual_seed(0)
+    torch.manual_seed(seed)
     mx, sx = Xtr.mean(0), Xtr.std(0) + 1e-6
     f = lambda X: torch.tensor((X - mx) / sx, dtype=torch.float32)  # noqa: E731
     xt, tt, xv, tv = f(Xtr), torch.tensor(Ttr, dtype=torch.float32), f(Xva), torch.tensor(Tva, dtype=torch.float32)
-    net = make_mlp(xt.shape[1])
-    opt = torch.optim.AdamW(net.parameters(), 1e-3, weight_decay=1e-3)
+    net = make_mlp(xt.shape[1], width, dropout)
+    opt = torch.optim.AdamW(net.parameters(), 1e-3, weight_decay=wd)
     spe = int(np.ceil(len(xt) / 256))
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, 2e-3, total_steps=epochs * spe)
     loss_of = lambda o, t: (o.view(-1, 21, 3) - t.view(-1, 21, 3)).norm(dim=-1).mean()  # noqa: E731
+    def train_loss(o, t):  # mean joint distance, or Huber on it (quadratic below `huber` mm: bad labels pull less)
+        d = (o.view(-1, 21, 3) - t.view(-1, 21, 3)).norm(dim=-1)
+        return (torch.where(d < huber, 0.5 * d ** 2 / huber, d - huber / 2) if huber else d).mean()
     best, state = 1e9, None
     for ep in range(epochs):
         net.train()
         perm = torch.randperm(len(xt))
         for b in range(spe):
             i = perm[b * 256:(b + 1) * 256]
-            loss = loss_of(net(xt[i]), tt[i])
+            loss = train_loss(net(xt[i]), tt[i])
             opt.zero_grad(); loss.backward(); opt.step(); sched.step()
         net.eval()
         with torch.no_grad():
@@ -155,4 +200,4 @@ def train_mlp(Xtr, Ttr, Xva, Tva, epochs, meta=None):
             best, state = v, {k: x.clone() for k, x in net.state_dict().items()}
     net.load_state_dict(state)
     net.eval()
-    return Correction(net, mx, sx, meta), best
+    return Correction(net, mx, sx, meta, width), best

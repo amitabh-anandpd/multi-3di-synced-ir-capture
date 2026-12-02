@@ -68,8 +68,12 @@ for f in get.frames:
 if not fr:
     sys.exit(f"Ultraleap never tracks a {side} hand in {s}")
 P = np.array(P)
-X, F = features(P, np.full(len(P), side == "left"), np.array(src), np.array(conf), np.array(pw))
 corr = Correction.load(args.model)
+cfg = corr.meta.get("features", {})
+if cfg.get("second_view") or cfg.get("window"):
+    sys.exit(f"{args.model} uses features this tool does not build yet ({cfg})")
+X, F = features(P, np.full(len(P), side == "left"), np.array(src), np.array(conf), np.array(pw),
+               scale=cfg.get("scale", False), pose_only=cfg.get("pose_only", False))
 C = corr.apply(P, F, X)
 print(f"{name}: {side} hand, Ultraleap tracks {len(fr)} frames (cam_A {src.count(0)}, cam_B {src.count(1)}); "
       f"model {os.path.basename(args.model)} (trained on {corr.meta.get('people')}, {corr.meta.get('manifest')})")

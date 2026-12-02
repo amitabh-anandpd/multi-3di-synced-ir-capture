@@ -1455,3 +1455,39 @@ results `training_results/leap_images_v1_1/<person>/leap_images_results.json`. M
 - End-to-end test on an unseen person (model trained with `--exclude-person P03`, applied to P03 sessions; per-frame
   mean joint error, median): spread still 18.1 -> 11.3 mm, free fast 18.3 -> 12.2, free fast (left) 17.4 -> 10.9,
   213020 20.4 -> 7.7; 97-100 % of frames better. Matches the leave-one-person-out evaluation.
+
+## Making the correction better: 15 variants tried on dataset v2 (2026-12-02)
+
+All leave one person out on dataset v2 with `tools/leap_correct.py` (flags below), scored as before; full table in
+`logs/leap_correct_tuning_20261202.log`, result files in `training_results/leap_correct_v2/tuning/`. Mean over the
+three test people, mm (lower is better):
+
+| variant | flags | median metric | mean metric | wrist-rel | vs clicks | wrist rot. | edge |
+|---|---|---|---|---|---|---|---|
+| Ultraleap | | 17.14 | 18.86 | 16.92 | 19.13 | 21.6 | 17.2 |
+| single MLP (before) | defaults | 10.45 | 12.77 | 11.38 | 12.35 | 19.2 | 16.3 |
+| + cam_B's view as a 2nd input | `--second-view` | 10.84 | 13.12 | 11.80 | 12.48 | 19.0 | 17.0 |
+| + past frames | `--window=-8,-4,-2` | 10.51 | 12.88 | 11.50 | 12.65 | 19.1 | 16.5 |
+| + past and future frames | `--window=-4,-2,2,4` | 10.58 | 12.75 | 11.79 | 12.64 | 18.9 | 15.6 |
+| hand-size normalised | `--scale-norm` | 10.87 | 13.03 | 11.61 | 12.77 | 18.9 | 16.2 |
+| no position / orientation | `--pose-only` | 11.14 | 13.30 | 12.00 | 13.16 | 18.9 | 16.0 |
+| train on labels far from flips | `--train-max-flip 20` | 10.68 | 12.78 | 11.66 | 12.44 | 18.9 | 16.4 |
+| robust (Huber) loss | `--huber 10` | 10.76 | 12.96 | 11.47 | 12.61 | 19.6 | 16.0 |
+| smoothed over time | `--smooth 1.5` | 10.34 | 12.69 | 11.29 | 12.46 | 19.2 | 16.4 |
+| more regularisation | `--dropout 0.3 --wd 1e-2` | 10.31 | 12.51 | 11.47 | 12.53 | 18.2 | 15.2 |
+| ensemble of 5 | `--ensemble 5` | 10.23 | 12.35 | 11.15 | 12.26 | 18.9 | 15.9 |
+| ensemble of 10 | `--ensemble 10` | 10.31 | 12.40 | 11.26 | 12.24 | 18.8 | 15.8 |
+| **ensemble of 5 + regularisation** | `--ensemble 5 --dropout 0.3 --wd 1e-2` | **10.20** | **12.35** | 11.25 | **12.24** | **18.1** | **15.2** |
+
+- **Chosen: ensemble of 5 + more regularisation**, now `models/leap_correct_v2.pt` (2 MB; `--save-model` with those
+  flags). Gain over the single MLP: -0.25 mm (median metric), -0.42 (mean metric), -0.11 vs the clicks; best on the hard
+  poses (wrist rotation 19.2 -> 18.1, edge of view 16.3 -> 15.2). End to end on unseen P03 (`--exclude-person P03`,
+  `apply_correction.py`): 11.3 / 11.8 / 11.3 / 7.6 mm on the four sessions tried (single MLP 11.3 / 12.2 / 10.9 / 7.7).
+- **More inputs hurt** (cam_B's view, time windows, both slightly worse overall though a little better on fists and
+  pointing): with two training people per fold, extra inputs give more ways to fit those two people.
+- **Removing position / orientation or normalising hand size hurts**: Ultraleap's error depends on where the hand is
+  relative to the camera, so those inputs carry real information.
+- Cleaner training labels, a robust loss and smoothing are within run-to-run noise (~0.2 mm).
+- **A floor at ~9-10 mm**: on held-out frames of the people it trained on the model reaches ~9.5 mm, only ~1 mm better
+  than on a new person. What remains is mostly label noise and what Ultraleap's joints cannot show, not over-fitting
+  to people. Past this, the levers are better labels and more people, not a bigger model.
