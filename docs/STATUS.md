@@ -1505,3 +1505,26 @@ three test people, mm (lower is better):
   (ensemble trained without that person), so what it shows is a fair test.
 - Demo videos (Drive `demo/`, git-ignored locally in `docs/demo/`): P02 right pinches 18.1 -> 10.8 mm, P03 left free
   fast 17.5 -> 11.9 mm, P01 left wrist rotation 24.1 -> 22.2 mm (mean joint error per labelled frame).
+
+## First live test, and what it showed (2026-12-02; live logs git-ignored, on the Drive under demo/live_logs/)
+
+The live demo ran on the camera (cam_A, 77 Hz). P01 (the user) tested pinch, grasping and the right hand; logged with
+`--log` (`logs/live_P01_left_20261202.csv`):
+- **Grasping: Ultraleap loses the hand.** The log has 8 s and 6 s with no hand while holding the object (as in the
+  recordings: cam_A tracked 117 of 508 left-grasp frames). The correction cannot fix a hand that is not tracked.
+- **Pinch: corrected as trained, but it does not look like a pinch.** Where Ultraleap's thumb and index tips nearly
+  touch (10-14 mm) the correction moves them to 24-27 mm apart: exactly what the labels give in a real pinch (24-34 mm),
+  because MANO's tip point is the nail end and a pinch touches at the pads. Offline, pinch error 18.3 -> 11.0 mm.
+  The window now shows the gap with that reference.
+- **Right hand: no frames from cam_A at all.** The protocol had right hands face cam_B, and in training cam_A tracked a
+  right hand in an open, spread or point still or a wrist rotation zero times. Live mode now uses both cameras exactly
+  as the recordings did (cam_A, else cam_B through `rig.json`); the cam_B path gives the same joints as the training
+  code (0.0 mm, checked offline).
+- **Mirror augmentation tried for the right-hand gap** (`leap_correct.py --mirror-aug`: every frame also mirrored
+  through the device's centre plane, as the other hand; `training_results/leap_correct_v2/tuning/mir.json`,
+  `leftmir.json`). Trained on left hands only, mirroring takes real right hands from 17.1 to 14.7 mm (real right data:
+  11.2), so it partly transfers; with all the real data it slightly hurts (10.45 -> 10.80 mm, clicks 12.35 -> 12.81).
+  Not adopted; the two-camera live mode covers the gap with real data.
+- **Third live test, with the fallback** (`logs/live_P01_right3_20261202.csv`, right hand, 90 s): corrected in **95 %** of
+  the hand frames (was 74 %), a corrected hand on screen **98 %** of the time (was 82 %); latency low (user). The
+  remaining delay is Ultraleap locking on to a new hand.

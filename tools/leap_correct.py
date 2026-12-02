@@ -64,6 +64,8 @@ ap.add_argument("--dropout", type=float, default=0.1)
 ap.add_argument("--wd", type=float, default=1e-3)
 ap.add_argument("--train-max-flip", type=float, default=None, help="train (not test) only on frames further than this from a palm/back flip (labels near one are worse)")
 ap.add_argument("--huber", type=float, default=0, help="robust loss: Huber on each joint distance, this many mm")
+ap.add_argument("--train-hand", choices=["left", "right"], help="train on this hand only (tests whether --mirror-aug " "transfers to the other hand)")
+ap.add_argument("--mirror-aug", action="store_true", help="also train on every frame mirrored left-right about cam_A's centre (a left hand seen by cam_A becomes a right hand seen by cam_A): covers poses one hand was never recorded in from cam_A")
 ap.add_argument("--smooth", type=float, default=0, help="smooth the corrected joints over time (Gaussian sigma, in labelled frames; recordings only, not live)")
 args = ap.parse_args()
 man = json.load(open(args.manifest))
@@ -140,6 +142,7 @@ print(f"{len(Y)} labelled frames; {flip_ok.sum()} after the flip rule; Ultraleap
 FEAT_CFG = {"second_view": args.second_view, "window": [OFFS[k] for k in WIN], "scale": args.scale_norm,
             "pose_only": args.pose_only}
 NET_CFG = {"width": args.width, "dropout": args.dropout, "wd": args.wd, "huber": args.huber}
+FEAT_CFG["mirror_aug"] = args.mirror_aug  # a training option, recorded with the model
 
 
 def features(idx):
@@ -158,6 +161,32 @@ def to_cam(idx, F, d_local):  # corrected joints, camera frame
     return to_cam_of(L[idx], F, d_local)
 
 
+_m0 = json.load(open(f"{session_dir(man['list'][0]['session'])}/session.json"))
+MIR_R1 = Unit(_m0["cameras"]["cam_A"]).R1
+MIR_B = _m0["calibration"]["cam_A"]["right"]["extrinsic"][0][3] - _m0["calibration"]["cam_A"]["left"]["extrinsic"][0][3]
+
+
+def mirror(P):
+    """Points (..., 3) in cam_A's frame mirrored through Ultraleap's own x = 0 plane (the device's centre): into
+    Ultraleap's axes (depth.leap_to_unit backwards), x -> -x, and back."""
+    Q = P @ MIR_R1  # unit -> (-x + b/2, z, y) of Ultraleap
+    Q = Q * np.array([-1.0, 1, 1]) + np.array([MIR_B, 0, 0])  # x_leap -> -x_leap
+    return Q @ MIR_R1.T
+
+
+def train_set(idx):
+    """MLP inputs and targets (n, 63); with --mirror-aug every frame also mirrored, as the other hand."""
+    X, F = features(idx)
+    T = to_local(idx, F).reshape(-1, 63)
+    if not args.mirror_aug:
+        return X, T
+    assert not (args.second_view or WIN), "--mirror-aug with --second-view / --window is not implemented"
+    Lm, Ym = mirror(L[idx]), mirror(Y[idx])
+    Xm, Fm = features_of(Lm, ~D["left"][idx], D["src"][idx], D["conf"][idx], D["pw"][idx], scale=args.scale_norm,
+                         pose_only=args.pose_only)
+    return np.concatenate([X, Xm]), np.concatenate([T, to_local_of(Fm, Ym, Lm).reshape(-1, 63)])
+
+
 if args.export:
     i = np.where(has)[0]
     Xf, Fi = features(i)
@@ -170,9 +199,9 @@ if args.export:
 if args.save_model:
     keep = use & (D["person"] != args.exclude_person)
     trn, val = np.where(keep & ~D["ht"])[0], np.where(keep & D["ht"])[0]
-    (Xtr, Ftr), (Xva, Fva) = features(trn), features(val)
+    (Xtr, Ttr), (Xva, Tva) = train_set(trn), train_set(val)
     people = sorted(str(p) for p in set(D["person"][keep]))
-    corrs = [train_mlp(Xtr, to_local(trn, Ftr).reshape(-1, 63), Xva, to_local(val, Fva).reshape(-1, 63),
+    corrs = [train_mlp(Xtr, Ttr, Xva, Tva,
                        args.epochs, seed=k, **NET_CFG) for k in range(args.ensemble)]
     vbest = float(np.mean([b for _, b in corrs]))
     corr = Correction.ensemble([c for c, _ in corrs], meta={
@@ -217,6 +246,8 @@ PRED = {k: np.full_like(L, np.nan) for k in METHODS}  # each frame predicted by 
 for test in sorted(set(D["person"])):
     te = np.where(use & (D["person"] == test))[0]
     clean = ~((D["flip"] >= 0) & (D["flip"] <= args.train_max_flip)) if args.train_max_flip is not None else True
+    if args.train_hand:
+        clean = clean & (D["left"] == (args.train_hand == "left"))
     trn = np.where(use & clean & (D["person"] != test) & ~D["ht"])[0]
     val = np.where(use & clean & (D["person"] != test) & D["ht"])[0]
     Xte, Fte = features(te)
@@ -225,7 +256,7 @@ for test in sorted(set(D["person"])):
     Ttr, Tva = to_local(trn, Ftr), to_local(val, Fva)
     off = np.concatenate([Ttr, Tva]).mean(0)
     lin = ridge(np.concatenate([Xtr, Xva]), np.concatenate([Ttr, Tva]).reshape(-1, 63), lam=10.0)
-    net, vbest = mlp(Xtr, Ttr.reshape(-1, 63), Xva, Tva.reshape(-1, 63), args.epochs)
+    net, vbest = mlp(*train_set(trn), *train_set(val), args.epochs)
     PRED["ultraleap"][te] = L[te]
     PRED["offset"][te] = to_cam(te, Fte, np.broadcast_to(off, (len(te), 21, 3)))
     PRED["linear"][te] = to_cam(te, Fte, lin(Xte).reshape(-1, 21, 3))
@@ -264,6 +295,8 @@ groups = {
     "pose": np.array([pose_of[s] for s in D["sess"][ui]]),
     "hand": np.where(D["left"][ui], "left", "right"),
     "tracked by": np.where(D["src"][ui] == 0, "cam_A (own)", "cam_B (moved over)"),
+    "hand / camera": np.char.add(np.where(D["left"][ui], "left / ", "right / "),
+                                 np.where(D["src"][ui] == 0, "cam_A", "cam_B")),
     "Ultraleap error": np.select([e_u < 15, e_u < 25, e_u < 40], ["< 15 mm", "15-25 mm", "25-40 mm"], ">= 40 mm"),
 }
 BREAK = {}
