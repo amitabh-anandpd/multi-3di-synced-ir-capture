@@ -237,5 +237,141 @@
     "tip": 17.22
    }
   }
+ },
+ "where_it_helps": {
+  "pose": {
+   "free fast": {
+    "frames": 6543,
+    "ultraleap_mm": 17.05,
+    "mlp_mm": 11.01,
+    "better_frac": 0.985
+   },
+   "pinches each finger": {
+    "frames": 4482,
+    "ultraleap_mm": 18.77,
+    "mlp_mm": 12.85,
+    "better_frac": 0.964
+   },
+   "finger counting": {
+    "frames": 4457,
+    "ultraleap_mm": 18.4,
+    "mlp_mm": 12.68,
+    "better_frac": 0.972
+   },
+   "free slow": {
+    "frames": 4264,
+    "ultraleap_mm": 17.27,
+    "mlp_mm": 11.34,
+    "better_frac": 0.95
+   },
+   "open close slow": {
+    "frames": 4239,
+    "ultraleap_mm": 18.62,
+    "mlp_mm": 12.07,
+    "better_frac": 0.95
+   },
+   "edge of view": {
+    "frames": 1427,
+    "ultraleap_mm": 18.35,
+    "mlp_mm": 19.4,
+    "better_frac": 0.643
+   },
+   "pinch still": {
+    "frames": 1397,
+    "ultraleap_mm": 18.34,
+    "mlp_mm": 10.96,
+    "better_frac": 0.993
+   },
+   "fist still": {
+    "frames": 1353,
+    "ultraleap_mm": 21.74,
+    "mlp_mm": 16.02,
+    "better_frac": 0.979
+   },
+   "point still": {
+    "frames": 1292,
+    "ultraleap_mm": 18.95,
+    "mlp_mm": 15.48,
+    "better_frac": 0.972
+   },
+   "wrist rotation": {
+    "frames": 1272,
+    "ultraleap_mm": 21.01,
+    "mlp_mm": 18.02,
+    "better_frac": 0.823
+   },
+   "open still": {
+    "frames": 881,
+    "ultraleap_mm": 20.0,
+    "mlp_mm": 10.0,
+    "better_frac": 1.0
+   },
+   "spread still": {
+    "frames": 721,
+    "ultraleap_mm": 20.07,
+    "mlp_mm": 10.71,
+    "better_frac": 1.0
+   },
+   "grasping object": {
+    "frames": 262,
+    "ultraleap_mm": 23.59,
+    "mlp_mm": 17.68,
+    "better_frac": 0.882
+   }
+  },
+  "hand": {
+   "right": {
+    "frames": 17563,
+    "ultraleap_mm": 17.91,
+    "mlp_mm": 12.9,
+    "better_frac": 0.935
+   },
+   "left": {
+    "frames": 15027,
+    "ultraleap_mm": 19.09,
+    "mlp_mm": 11.81,
+    "better_frac": 0.967
+   }
+  },
+  "tracked by": {
+   "cam_A (own)": {
+    "frames": 26115,
+    "ultraleap_mm": 18.2,
+    "mlp_mm": 11.53,
+    "better_frac": 0.971
+   },
+   "cam_B (moved over)": {
+    "frames": 6475,
+    "ultraleap_mm": 19.18,
+    "mlp_mm": 16.08,
+    "better_frac": 0.863
+   }
+  },
+  "Ultraleap error": {
+   "15-25 mm": {
+    "frames": 26708,
+    "ultraleap_mm": 18.76,
+    "mlp_mm": 12.56,
+    "better_frac": 0.958
+   },
+   "< 15 mm": {
+    "frames": 4210,
+    "ultraleap_mm": 13.87,
+    "mlp_mm": 9.8,
+    "better_frac": 0.908
+   },
+   "25-40 mm": {
+    "frames": 1407,
+    "ultraleap_mm": 26.55,
+    "mlp_mm": 21.43,
+    "better_frac": 0.902
+   },
+   ">= 40 mm": {
+    "frames": 265,
+    "ultraleap_mm": 54.5,
+    "mlp_mm": 42.78,
+    "better_frac": 0.947
+   }
+  }
  }
 }

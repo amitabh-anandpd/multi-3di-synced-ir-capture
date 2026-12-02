@@ -282,7 +282,7 @@ for k in ("ultraleap", "offset", "linear", "mlp"):
 ui = np.where(use)[0]
 e_u = np.linalg.norm(PRED["ultraleap"][ui] - Y[ui], axis=-1).mean(1)
 e_m = np.linalg.norm(PRED["mlp"][ui] - Y[ui], axis=-1).mean(1)
-pose_of = {r["session"]: r["pose"] for r in man["list"]}
+pose_of = {r["session"]: r["pose"].removeprefix("N9 ") for r in man["list"]}  # P01's older notes carry "N9 "
 groups = {
     "pose": np.array([pose_of[s] for s in D["sess"][ui]]),
     "hand": np.where(D["left"][ui], "left", "right"),

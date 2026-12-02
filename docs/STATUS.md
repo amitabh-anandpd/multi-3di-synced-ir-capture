@@ -1365,3 +1365,54 @@ person). 3D error to the clicks, median over clicked joints, mm (mean per moment
   the arm in the image) from MANO's and Ultraleap's.
 - Not fully separate: hand shapes (betas) were fitted from triangulated clicks, so the labels' 10.6 mm may be a little
   optimistic; the comparison between Ultraleap and its correction is unaffected.
+
+**Where the correction helps** (`leap_correct.py`, same run; every frame corrected by the fold that never trained on
+its person; per-frame mean joint error, median over frames, mm):
+
+| group | frames | Ultraleap | + MLP | frames better |
+|---|---|---|---|---|
+| open / spread still | 1,602 | 20.0 / 20.1 | **10.0 / 10.7** | 100 % |
+| pinch still | 1,397 | 18.3 | **11.0** | 99 % |
+| free fast | 6,543 | 17.1 | **11.0** | 98 % |
+| free slow | 4,264 | 17.3 | **11.3** | 95 % |
+| open close slow | 4,239 | 18.6 | **12.1** | 95 % |
+| finger counting | 4,457 | 18.4 | **12.7** | 97 % |
+| pinches each finger | 4,482 | 18.8 | **12.8** | 96 % |
+| point still | 1,292 | 18.9 | **15.5** | 97 % |
+| fist still | 1,353 | 21.7 | **16.0** | 98 % |
+| grasping object | 262 | 23.6 | **17.7** | 88 % |
+| wrist rotation | 1,272 | 21.0 | **18.0** | 82 % |
+| edge of view | 1,427 | **18.4** | 19.4 | 64 % |
+| tracked by cam_A itself / by cam_B, moved over | 26,115 / 6,475 | 18.2 / 19.2 | **11.5 / 16.1** | 97 / 86 % |
+| left / right hand | 15,027 / 17,563 | 19.1 / 17.9 | **11.8 / 12.9** | 97 / 94 % |
+
+- Largest gains on open hands and ordinary motion, including fast motion (17.1 -> 11.0 mm).
+- Smallest where the hand is self-occluded or turned: fist, grasping, wrist rotation, pointing; and on frames that
+  only cam_B tracked (the hand seen from the other side). The correction only sees Ultraleap's joints, so it cannot
+  fix a pose Ultraleap got wrong; this is where the images should help (Ada job 112145).
+- **Edge of view is the one pose where it is worse** (19.4 vs 18.4 mm; 64 % of frames better): those frames are
+  rare in training and the hand is partly outside the image, so Ultraleap's errors there are not the usual bias.
+  A deployed correction should fall back to raw Ultraleap near the edge of the view.
+
+## Dataset v2 frozen: v1.1 + P01's missing poses (2026-12-02)
+
+`dataset_v2.json`: **71 sessions, 39,695 labelled frames** = dataset v1.1 + P01's 10 sessions of 2026-12-01 (open and
+spread still, wrist rotation, grasping an object, edge of view; both hands; 4,424 frames). Same camera layout (cam_B
+at (217, -38, 167) mm), fitted with P01's existing shapes, flip_dist present, surface 2.0-3.3 mm. The 10 zips on the
+Drive match `drive_upload/` (rclone check, `logs/rclone_check_v2_p01_zips.log`). Per person: P01 25 sessions / 13,375
+frames, P02 24 / 13,468, P03 22 / 12,852. v1.1 stays frozen for the results above.
+
+Ultraleap + correction on v2 (`tools/leap_correct.py --manifest dataset_v2.json`, `logs/leap_correct_v2_20261202.log`,
+`training_results/leap_correct_v2/results.json`), median mm per test session:
+
+| test person | Ultraleap | + MLP (v1.1) | **+ MLP (v2)** | vs clicked joints: v1.1 -> v2 |
+|---|---|---|---|---|
+| P01 | 16.5 | 11.3 | **11.3** | 12.9 -> 12.9 |
+| P02 | 16.7 | 9.7 | **9.2** | 13.2 -> 13.1 |
+| P03 | 18.2 | 11.2 | **10.8** | 12.7 -> **10.7** |
+| mean | 17.1 | 10.7 | **10.4** | 13.0 -> **12.3** |
+
+- More P01 data helps the people tested against it (P02 -0.5, P03 -0.4 mm; P03 vs the clicks -2.0 mm).
+- P01's own row now includes the 10 harder sessions in its test set, so v1.1 and v2 P01 numbers are not the same test.
+- **Edge of view flips from worse to better** than Ultraleap (19.4 -> 16.3 mm vs 17.2): the training people now
+  include edge-of-view takes. Grasping is still the weakest (17.9 vs 20.6 mm, only 52 % of frames better).
