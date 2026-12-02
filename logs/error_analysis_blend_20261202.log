@@ -1,0 +1,51 @@
+35936 held-out frames; per-frame mean joint error: Ultraleap 18.4, model 11.7 mm (median over frames)
+
+by joint (median over frames, mm):  Ultraleap -> model   (share of the model's total error)
+  thumb_tip    29.7 ->  17.8   ( 7.6%)
+  index_tip    25.3 ->  16.4   ( 7.2%)
+  ring_tip     25.5 ->  16.3   ( 7.1%)
+  pinky_tip    24.0 ->  16.0   ( 6.9%)
+  middle_tip   23.1 ->  13.7   ( 6.2%)
+  ring3        17.4 ->  11.2   ( 5.0%)
+  index3       19.0 ->  11.1   ( 4.9%)
+  thumb3       13.7 ->  11.1   ( 4.8%)
+  middle3      16.5 ->  10.0   ( 4.6%)
+  pinky3       17.9 ->  10.6   ( 4.5%)
+  index1       18.1 ->  10.3   ( 4.4%)
+  thumb2       12.0 ->  10.1   ( 4.3%)
+  index2       17.7 ->   9.8   ( 4.2%)
+  ring2        15.9 ->  10.0   ( 4.1%)
+  middle2      15.2 ->   9.2   ( 4.0%)
+  pinky2       14.5 ->   9.0   ( 3.8%)
+  middle1      16.8 ->   9.0   ( 3.8%)
+  pinky1       14.3 ->   7.5   ( 3.4%)
+  thumb1       17.4 ->   7.7   ( 3.4%)
+  ring1        13.0 ->   7.6   ( 3.2%)
+  wrist         8.3 ->   5.6   ( 2.4%)
+
+by Ultraleap confidence (quartiles):          frames  Ultraleap   model   gain
+  < 0.34                   8984       19.8    14.4    5.4
+  0.34-0.46                8983       18.9    12.1    6.8
+  0.46-0.55                8985       18.2    11.1    7.1
+  >= 0.55                  8984       17.3    10.3    7.0
+
+by distance of the wrist from cam_A:          frames  Ultraleap   model   gain
+  < 200 mm                 4501       18.8    13.6    5.2
+  200-250 mm              22638       18.3    11.4    6.9
+  250-300 mm               6120       18.9    11.0    7.9
+  >= 300 mm                2677       17.7    12.5    5.2
+
+by tracking camera / hand:          frames  Ultraleap   model   gain
+  cam_A / left            16474       19.0    10.9    8.0
+  cam_A / right           11796       17.0    10.8    6.3
+  cam_B / right            7663       19.2    15.6    3.6
+
+by person:          frames  Ultraleap   model   gain
+  P01                     11726       17.6    11.9    5.7
+  P02                     12023       18.6    11.4    7.2
+  P03                     12187       19.0    11.9    7.1
+
+what is left, per person: mean residual per joint (a bias a correction could still remove) vs all of it
+  P01: Ultraleap bias   8.7 of  18.6 mm  ->  model bias  2.3 of  13.4 mm
+  P02: Ultraleap bias  10.0 of  19.2 mm  ->  model bias  3.1 of  12.4 mm
+  P03: Ultraleap bias  10.3 of  19.6 mm  ->  model bias  3.6 of  13.2 mm

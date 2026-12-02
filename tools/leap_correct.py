@@ -370,7 +370,8 @@ os.makedirs(os.path.dirname(args.out), exist_ok=True)
 if args.save_pred:
     ok_ = np.isfinite(PRED["mlp"]).all((1, 2))
     np.savez_compressed(args.save_pred, rows=np.where(ok_)[0], ultraleap=PRED["ultraleap"][ok_].astype(np.float32),
-                        mlp=PRED["mlp"][ok_].astype(np.float32), label=Y[ok_].astype(np.float32),
+                        mlp=PRED["mlp"][ok_].astype(np.float32), linear=PRED["linear"][ok_].astype(np.float32),
+                        offset=PRED["offset"][ok_].astype(np.float32), label=Y[ok_].astype(np.float32),
                         sess=D["sess"][ok_], frame=D["frame"][ok_], person=D["person"][ok_], use=use[ok_])
     print(f"wrote {args.save_pred}")
 json.dump({"manifest": man["name"], "max_flip": args.max_flip, "epochs": args.epochs, "results": RES,

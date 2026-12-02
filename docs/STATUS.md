@@ -1602,3 +1602,35 @@ Scored like the shipped model (`leap_correct.py --external`; `training_results/c
   correction wherever the recording has a fused cloud (`tools/apply_correction.py`, default; models
   `models/leap_correct_v2.pt` + `models/cloud_correct_v2.pt`, the latter trained on all three people on Ada, job
   112559). Live stays joints-only (the cloud needs stereo depth and fusion every frame).
+
+## Combining the models better? And where the remaining error is (2026-12-02)
+
+**Blend search** (`tools/blend_search.py`, `logs/blend_search_20261202.log`, `training_results/blend/`): every weight
+used for a test person is chosen on the other two people's held-out predictions only. Candidates: one cloud weight,
+one per joint, one per hand-curl tercile (curl from Ultraleap's own joints, known live), joints + cloud + linear
+model, and the best of these smoothed over time. All within 0.05 mm of the plain average on the mean error; scored
+fully (`--external`):
+
+| combination | median metric | vs clicks |
+|---|---|---|
+| **50/50 average (kept)** | 9.98 | **12.14** |
+| joints + cloud + linear (weights ~0.2 / 0.5-0.7 / 0.2) | 9.96 | 12.18 |
+| cloud weight by hand curl (0.35-0.55 open ... 0.70-0.90 curled) | 10.02 | 12.31 |
+
+The plain average stays: the three-model mix ties (better on the labels by 0.02, worse on the clicks by 0.04) with an
+extra model and tuned weights. The chosen weights agree with the earlier finding (the cloud matters more for curled
+hands) but the gain is hundredths of a millimetre.
+
+**Error analysis of the final blend** (`tools/error_analysis.py`, `logs/error_analysis_blend_20261202.log`; every
+frame from a model that never saw its person; per-frame mean joint error, median):
+- **Bias vs scatter.** Ultraleap's error is about half a steady per-joint bias (8.7-10.3 of 18.6-19.6 mm, per
+  person, in the hand frame); the model leaves 2.3-3.6 mm of bias in 12.4-13.4 mm. Most of what is left is scatter,
+  and the leftover bias differs per person (hand shape): only seeing more people, or a short per-user calibration, can
+  remove it.
+- **Fingertips are 35 % of the remaining error** (thumb tip 29.7 -> 17.8 mm, index tip 25.3 -> 16.4); wrist 5.6 mm.
+- **Ultraleap's confidence predicts the model's error**: lowest quarter (< 0.34) 14.4 mm, highest (>= 0.55) 10.3 mm.
+  A free reliability signal live.
+- **Distance from cam_A**: best at 250-300 mm (11.0), worse closer than 200 mm (13.6) and beyond 300 mm (12.5); 63 % of
+  the frames are at 200-250 mm. The protocol should cover near and far.
+- **Frames tracked only by cam_B** (right hands, moved over through the rig) are the weakest: 15.6 mm, gain 3.6
+  (cam_A left 10.9, cam_A right 10.8).

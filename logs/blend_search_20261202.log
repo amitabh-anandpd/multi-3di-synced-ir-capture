@@ -1,0 +1,23 @@
+35936 frames common to the three prediction files; people [np.str_('P01'), np.str_('P02'), np.str_('P03')]
+
+per test person: choices made on the other two people
+  P01: w_global 0.55, w_curl [0.45, 0.55, 0.75] (cuts [1.44, 1.56]), three {'joints': np.float64(0.2), 'cloud': np.float64(0.5), 'linear': np.float64(0.3)}, w_joint min/median/max 0.25/0.55/1.00
+  P02: w_global 0.7, w_curl [0.55, 0.65, 0.9] (cuts [1.37, 1.57]), three {'joints': np.float64(0.1), 'cloud': np.float64(0.7), 'linear': np.float64(0.2)}, w_joint min/median/max 0.30/0.70/0.95
+  P03: w_global 0.5, w_curl [0.35, 0.5, 0.7] (cuts [1.31, 1.56]), three {'joints': np.float64(0.3), 'cloud': np.float64(0.5), 'linear': np.float64(0.2)}, w_joint min/median/max 0.30/0.55/0.75
+  P01: best on the other two = three, smoothing sigma 1
+  P02: best on the other two = three, smoothing sigma 1
+  P03: best on the other two = avg, smoothing sigma 0.5
+
+mean per-frame mean joint error (mm), all three people, each person scored with choices made without them:
+  Ultraleap    19.13
+  joints       13.31   P01 13.72  P02 12.60  P03 13.62
+  cloud        13.15   P01 13.50  P02 12.76  P03 13.20
+  linear       14.22   P01 15.09  P02 13.49  P03 14.10
+  avg          13.01   P01 13.43  P02 12.44  P03 13.16
+  w_global     13.03   P01 13.42  P02 12.51  P03 13.16
+  w_joint      13.05   P01 13.43  P02 12.54  P03 13.18
+  w_curl       13.00   P01 13.40  P02 12.48  P03 13.13
+  three        12.96   P01 13.47  P02 12.41  P03 13.00
+  best_smooth  12.98   P01 13.43  P02 12.46  P03 13.07
+
+wrote training_results/blend/<candidate>/pred_<person>.npz and choices.json
