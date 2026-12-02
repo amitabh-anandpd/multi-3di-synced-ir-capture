@@ -1344,4 +1344,24 @@ manifest; model metric = per-frame mean over joints, per-session mean, as the im
   not 17.4.
 - Caveats: (1) output only where Ultraleap tracks the hand (93 %); (2) the labels are not fully independent of
   Ultraleap: each MANO fit starts from its joints and keeps a weak pull to them (w_joint 0.02, fit_mano.py), which
-  favours any Ultraleap-based method; an independent check is the hand-clicked 3D joints (tools/eval_clicks.py).
+  favours any Ultraleap-based method. The check below does not depend on it.
+
+**Independent check against the hand-clicked joints** (same script; 74 moments clicked in both cameras and
+triangulated, P01 21 / P02 34 / P03 19, 1,212 joints; each frame corrected by the fold that never trained on its
+person). 3D error to the clicks, median over clicked joints, mm (mean per moment in brackets):
+
+| | P01 | P02 | P03 | all |
+|---|---|---|---|---|
+| MANO label (reference) | 10.8 (12.7) | 9.3 (13.1) | 12.1 (13.8) | 10.6 (13.1) |
+| Ultraleap | 19.2 (21.0) | 19.1 (22.2) | 19.2 (21.0) | 19.1 (21.6) |
+| + mean offset | 14.8 (17.7) | 15.7 (19.4) | 14.8 (16.4) | 15.2 (18.1) |
+| + linear | 12.6 (14.9) | 14.0 (17.4) | 13.4 (14.2) | 13.4 (15.9) |
+| **+ MLP** | **12.9 (15.1)** | **13.2 (16.7)** | **12.7 (14.9)** | **13.0 (15.8)** |
+
+- The win holds against clicks that never saw Ultraleap: **19.1 -> 13.0 mm (-32 %), every person**, within ~2.4 mm of
+  the labels the correction was trained on.
+- By joint type the gain is in the fingers: tips 31.3 -> 17.2 mm, end joints 20.3 -> 12.2, knuckles 17.6 -> 12.1. The
+  wrist stays ~20 mm for every method, labels included: the clicked wrist is a different landmark (where the hand meets
+  the arm in the image) from MANO's and Ultraleap's.
+- Not fully separate: hand shapes (betas) were fitted from triangulated clicks, so the labels' 10.6 mm may be a little
+  optimistic; the comparison between Ultraleap and its correction is unaffected.

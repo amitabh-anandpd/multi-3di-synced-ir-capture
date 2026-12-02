@@ -90,5 +90,152 @@
     "model_metric_wrist_rel": 13.21
    }
   }
+ },
+ "clicks_3d": {
+  "label (MANO)": {
+   "P01": {
+    "median_mm": 10.82,
+    "mean_per_moment_mm": 12.74,
+    "moments": 21
+   },
+   "P02": {
+    "median_mm": 9.28,
+    "mean_per_moment_mm": 13.06,
+    "moments": 34
+   },
+   "P03": {
+    "median_mm": 12.08,
+    "mean_per_moment_mm": 13.78,
+    "moments": 19
+   },
+   "all": {
+    "median_mm": 10.56,
+    "mean_per_moment_mm": 13.15,
+    "moments": 74
+   },
+   "by_joint_type": {
+    "wrist": 20.55,
+    "knuckle": 11.21,
+    "middle joint": 10.67,
+    "end joint": 9.0,
+    "tip": 9.35
+   }
+  },
+  "ultraleap": {
+   "P01": {
+    "median_mm": 19.24,
+    "mean_per_moment_mm": 20.99,
+    "moments": 21
+   },
+   "P02": {
+    "median_mm": 19.1,
+    "mean_per_moment_mm": 22.19,
+    "moments": 34
+   },
+   "P03": {
+    "median_mm": 19.16,
+    "mean_per_moment_mm": 21.03,
+    "moments": 19
+   },
+   "all": {
+    "median_mm": 19.13,
+    "mean_per_moment_mm": 21.55,
+    "moments": 74
+   },
+   "by_joint_type": {
+    "wrist": 19.63,
+    "knuckle": 17.57,
+    "middle joint": 16.28,
+    "end joint": 20.3,
+    "tip": 31.33
+   }
+  },
+  "offset": {
+   "P01": {
+    "median_mm": 14.85,
+    "mean_per_moment_mm": 17.74,
+    "moments": 21
+   },
+   "P02": {
+    "median_mm": 15.7,
+    "mean_per_moment_mm": 19.35,
+    "moments": 34
+   },
+   "P03": {
+    "median_mm": 14.76,
+    "mean_per_moment_mm": 16.39,
+    "moments": 19
+   },
+   "all": {
+    "median_mm": 15.23,
+    "mean_per_moment_mm": 18.14,
+    "moments": 74
+   },
+   "by_joint_type": {
+    "wrist": 20.34,
+    "knuckle": 13.38,
+    "middle joint": 12.54,
+    "end joint": 14.29,
+    "tip": 24.86
+   }
+  },
+  "linear": {
+   "P01": {
+    "median_mm": 12.64,
+    "mean_per_moment_mm": 14.91,
+    "moments": 21
+   },
+   "P02": {
+    "median_mm": 13.97,
+    "mean_per_moment_mm": 17.41,
+    "moments": 34
+   },
+   "P03": {
+    "median_mm": 13.44,
+    "mean_per_moment_mm": 14.22,
+    "moments": 19
+   },
+   "all": {
+    "median_mm": 13.42,
+    "mean_per_moment_mm": 15.88,
+    "moments": 74
+   },
+   "by_joint_type": {
+    "wrist": 19.71,
+    "knuckle": 11.72,
+    "middle joint": 12.13,
+    "end joint": 12.55,
+    "tip": 17.46
+   }
+  },
+  "mlp": {
+   "P01": {
+    "median_mm": 12.88,
+    "mean_per_moment_mm": 15.12,
+    "moments": 21
+   },
+   "P02": {
+    "median_mm": 13.19,
+    "mean_per_moment_mm": 16.69,
+    "moments": 34
+   },
+   "P03": {
+    "median_mm": 12.7,
+    "mean_per_moment_mm": 14.89,
+    "moments": 19
+   },
+   "all": {
+    "median_mm": 12.99,
+    "mean_per_moment_mm": 15.78,
+    "moments": 74
+   },
+   "by_joint_type": {
+    "wrist": 19.67,
+    "knuckle": 12.12,
+    "middle joint": 11.43,
+    "end joint": 12.2,
+    "tip": 17.22
+   }
+  }
  }
 }

@@ -18,6 +18,8 @@ Scores per test person, both ways the project uses (lower is better):
                      (tools/evaluate.py; the leapc_vs_label_mm in the manifest)
   model metric       per frame mean over joints, per session mean over frames, median over sessions
                      (train_kaggle_v1.ipynb; the image model's 32.7 mm is this one)
+Independent check: 3D error to the hand-clicked joints (labels/joints/, triangulated from moments clicked in both
+cameras), which never saw Ultraleap; each frame corrected by the fold that never trained on its person.
 Frames are those of the image model's test set: MANO-fitted, not next to a palm/back flip (MAX_FLIP 1), Ultraleap
 tracking the right hand side. Sessions not in sessions/ are read from drive_upload/<session>.zip (small files only).
 """
@@ -60,6 +62,14 @@ def session_dir(s):
         with zipfile.ZipFile(os.path.join(ROOT, "drive_upload", f"{s}.zip")) as z:
             for p in SMALL:
                 z.extract(f"{s}/{p}", args.cache)
+    rf = os.path.join(d, "fused", "refine.json")  # the cam_B -> cam_A refinement fusion used (only the clicks need it)
+    arc = os.path.join(ROOT, "raw_archive", "P01", "P01_raw_sessions.zip")
+    if not os.path.exists(rf) and os.path.exists(arc):
+        with zipfile.ZipFile(arc) as z:
+            name = f"archive 1/{s}/fused/refine.json"
+            if name in z.namelist():
+                os.makedirs(os.path.dirname(rf), exist_ok=True)
+                open(rf, "wb").write(z.read(name))
     return d
 
 
@@ -94,11 +104,11 @@ def leap21(s_dir, meta, side):
 
 # ---- 1. pair Ultraleap's joints with the labels, frame by frame
 cache = os.path.join(args.cache, f"pairs_{os.path.basename(args.manifest)}.npz")
-if os.path.exists(cache):
-    D = dict(np.load(cache))
+D = dict(np.load(cache)) if os.path.exists(cache) else {}
+if "frame" in D:
     print(f"paired joints from {cache}")
 else:
-    D = {k: [] for k in ("Y", "L", "src", "conf", "pw", "flip", "sess", "person", "left", "ht")}
+    D = {k: [] for k in ("Y", "L", "src", "conf", "pw", "flip", "sess", "frame", "person", "left", "ht")}
     for k, r in enumerate(man["list"]):
         s, side = r["session"], r["hand"]
         d = session_dir(s)
@@ -115,7 +125,7 @@ else:
             D["conf"].append(float(g[2]["confidence"]) if g else np.nan)
             D["pw"].append(float(g[2]["palm_width"]) if g else np.nan)
             D["flip"].append(fd[i])
-            D["sess"].append(s); D["person"].append(r["person"]); D["left"].append(side == "left")
+            D["sess"].append(s); D["frame"].append(fa); D["person"].append(r["person"]); D["left"].append(side == "left")
             D["ht"].append(i >= n - int(n * 0.2))  # last 20 % in time, as the notebook's checkpoint choice
         print(f"  {k + 1:2d}/{len(man['list'])} {s} {r['person']} {side:<5} {n} frames, "
               f"Ultraleap on {sum(1 for x in D['src'][-n:] if x >= 0)}", flush=True)
@@ -219,6 +229,8 @@ def mlp(Xtr, Ttr, Xva, Tva, epochs):
 
 # ---- 3. leave one person out
 RES = {}
+METHODS = ("ultraleap", "offset", "linear", "mlp")
+PRED = {k: np.full_like(L, np.nan) for k in METHODS}  # each frame predicted by the fold that tests its person
 for test in sorted(set(D["person"])):
     te = np.where(use & (D["person"] == test))[0]
     trn = np.where(use & (D["person"] != test) & ~D["ht"])[0]
@@ -230,12 +242,13 @@ for test in sorted(set(D["person"])):
     off = np.concatenate([Ttr, Tva]).mean(0)
     lin = ridge(np.concatenate([Xtr, Xva]), np.concatenate([Ttr, Tva]).reshape(-1, 63), lam=10.0)
     net, vbest = mlp(Xtr, Ttr.reshape(-1, 63), Xva, Tva.reshape(-1, 63), args.epochs)
+    PRED["ultraleap"][te] = L[te]
+    PRED["offset"][te] = to_cam(te, Fte, np.broadcast_to(off, (len(te), 21, 3)))
+    PRED["linear"][te] = to_cam(te, Fte, lin(Xte).reshape(-1, 21, 3))
+    PRED["mlp"][te] = to_cam(te, Fte, net(Xte).reshape(-1, 21, 3))
     RES[test] = {"frames": len(te), "sessions": len(set(D["sess"][te])),
                  "coverage": round(float(use[D["person"] == test].sum() / flip_ok[D["person"] == test].sum()), 3),
-                 "ultraleap": scores(te, L[te]),
-                 "offset": scores(te, to_cam(te, Fte, np.broadcast_to(off, (len(te), 21, 3)))),
-                 "linear": scores(te, to_cam(te, Fte, lin(Xte).reshape(-1, 21, 3))),
-                 "mlp": scores(te, to_cam(te, Fte, net(Xte).reshape(-1, 21, 3)))}
+                 **{k: scores(te, PRED[k][te]) for k in METHODS}}
     print(f"\nTEST PERSON {test}: {len(te)} frames, {RES[test]['sessions']} sessions, Ultraleap tracks "
           f"{RES[test]['coverage']:.1%} of frames; trained on {len(trn)}, checkpoint choice {len(val)} "
           f"(mlp val {vbest:.1f} mm)")
@@ -251,7 +264,55 @@ for k in ("ultraleap", "offset", "linear", "mlp"):
     m = {c: np.mean([RES[p][k][c] for p in RES]) for c in RES[next(iter(RES))][k]}
     print(f"  {k:<10}{m['ultraleap_metric']:>18.1f}{m['ultraleap_metric_wrist_rel']:>11.1f}"
           f"{m['model_metric']:>15.1f}{m['model_metric_wrist_rel']:>11.1f}")
+
+# ---- 4. an independent check: the hand-clicked joints (tools/click_joints.py), triangulated from moments clicked in
+# both cameras (clicks3d.triangulate; rays meeting within 15 mm). The clicks never saw Ultraleap or the training.
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from clicks3d import clicked_pairs, triangulate  # noqa: E402
+
+TYPES = {"wrist": [0], "knuckle": [1, 4, 7, 10, 13], "middle joint": [2, 5, 8, 11, 14],
+         "end joint": [3, 6, 9, 12, 15], "tip": [16, 17, 18, 19, 20]}
+idx_of = {(s, int(f)): i for i, (s, f) in enumerate(zip(D["sess"], D["frame"]))}
+in_set = {r["session"] for r in man["list"]}
+CL = []  # (index into D, triangulated clicks (21, 3))
+for (sess, fa), cc in sorted(clicked_pairs(lambda s: s in in_set).items()):
+    i = idx_of.get((sess, int(fa)))
+    if len(cc) < 2 or i is None or not use[i]:
+        continue
+    d = session_dir(sess)
+    meta = json.load(open(f"{d}/session.json"))
+    X = triangulate(d, cc["cam_A"], cc["cam_B"], Unit(meta["cameras"]["cam_A"]), Unit(meta["cameras"]["cam_B"]))
+    if np.isfinite(X).all(1).sum() >= 10:
+        CL.append((i, X))
+CLICKS = {}
+if CL:
+    ci = np.array([c[0] for c in CL])
+    CX = np.stack([c[1] for c in CL])
+    who = D["person"][ci]
+    print(f"\nINDEPENDENT CHECK: {len(CL)} moments clicked in both cameras (P01 {np.sum(who == 'P01')}, P02 "
+          f"{np.sum(who == 'P02')}, P03 {np.sum(who == 'P03')}), {np.isfinite(CX).all(-1).sum()} joints triangulated.")
+    print("Each method's 3D error to the clicks, mm: median over clicked joints (mean per moment in brackets); "
+          "corrections from the fold that never trained on that person")
+    print(f"  {'':<12}" + "".join(f"{p:>16}" for p in ("P01", "P02", "P03", "all")))
+    for k in ("label (MANO)",) + METHODS:
+        P = Y[ci] if k == "label (MANO)" else PRED[k][ci]
+        e = np.linalg.norm(P - CX, axis=-1)  # (m, 21), NaN where a joint was not triangulated
+        row, CLICKS[k] = "", {}
+        for p in ("P01", "P02", "P03", "all"):
+            m = (who == p) if p != "all" else np.ones(len(ci), bool)
+            v = e[m][np.isfinite(e[m])]
+            pm = np.nanmean(e[m], 1)
+            CLICKS[k][p] = {"median_mm": round(float(np.median(v)), 2), "mean_per_moment_mm": round(float(pm.mean()), 2),
+                            "moments": int(m.sum())}
+            row += f"{np.median(v):>8.1f} ({pm.mean():4.1f})"
+        CLICKS[k]["by_joint_type"] = {t: round(float(np.nanmedian(e[:, j])), 2) for t, j in TYPES.items()}
+        print(f"  {k:<12}{row}")
+    print("  by joint type, all people (median mm):")
+    print(f"  {'':<12}" + "".join(f"{t:>14}" for t in TYPES))
+    for k in CLICKS:
+        print(f"  {k:<12}" + "".join(f"{CLICKS[k]['by_joint_type'][t]:>14.1f}" for t in TYPES))
+
 os.makedirs(os.path.dirname(args.out), exist_ok=True)
-json.dump({"manifest": man["name"], "max_flip": args.max_flip, "epochs": args.epochs, "results": RES},
-          open(args.out, "w"), indent=1)
+json.dump({"manifest": man["name"], "max_flip": args.max_flip, "epochs": args.epochs, "results": RES,
+           "clicks_3d": CLICKS}, open(args.out, "w"), indent=1)
 print(f"\nwrote {args.out}; {time.time() - T0:.0f} s")
