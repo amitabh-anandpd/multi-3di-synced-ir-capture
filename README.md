@@ -12,14 +12,38 @@ Each 3Di is itself a stereo pair, so four images are captured per frame (2 camer
 
 | | |
 |---|---|
-| Dataset | 22 sessions, 12,428 labelled frame pairs, 3.6 GB of zips |
-| People | 1 (P01), both hands — the goal is ≥ 5 |
-| MANO surface vs the fused cloud | 2.45 mm median (2.1 mm still, 2.7 mm fast motion) |
-| MANO vs 99 hand-clicked frames | 10.9 mm median, against Ultraleap's 14.2 mm on the same joints |
-| Finger lengths vs clicked lengths | within 3.5 mm, except the thumb (7.9 mm short) |
+| Dataset v1.1 (`dataset_v1_1.json`) | 3 people (P01–P03), both hands, 61 sessions, 35,271 labelled frames, 10.6 GB of zips |
+| MANO surface vs the fused cloud | 2.36 mm median per session |
+| MANO labels vs hand-clicked joints (3D, 74 moments) | 10.6 mm median, against Ultraleap's 19.1 mm on the same joints |
+| **Ultraleap + learned correction, on people never trained on** | **10.7 mm vs Ultraleap's 17.2 mm** (against the labels); **13.0 mm vs 19.1 mm** (against the clicked joints); better for every test person |
+| Image-only model (ResNet-18 on the 4 IR views), people never trained on | 32.7 mm vs Ultraleap's 18.9 mm on the same metric: not there yet |
 
-Phases 1 (capture and sync) and 2 (hand reconstruction) are complete. Phase 3 (the dataset and a model
-trained on it) is in progress: the tooling and the accuracy work are done, more people still need recording.
+Phases 1 (capture and sync) and 2 (hand reconstruction) are complete. Phase 3 (the dataset and a model trained
+on it) has its first result that beats Ultraleap's own tracking on people the model has never seen.
+
+### The main result: correcting Ultraleap's tracking
+
+[`tools/leap_correct.py`](tools/leap_correct.py) takes only what Ultraleap outputs at run time (its 21 joints,
+expressed in the hand's own frame, plus left/right, confidence and palm width) and a small network predicts a
+correction for each joint. It is trained on two people and tested on the third, for each of the three (leave one
+person out); no images, about 3 minutes on a CPU.
+
+| test person | Ultraleap | + correction | Ultraleap vs clicked joints | + correction vs clicked joints |
+|---|---|---|---|---|
+| P01 | 16.6 | **11.3** | 19.2 | **12.9** |
+| P02 | 16.7 | **9.7** | 19.1 | **13.2** |
+| P03 | 18.2 | **11.2** | 19.2 | **12.7** |
+| mean | 17.2 | **10.7** | 19.1 | **13.0** |
+
+Millimetres; median per test session against the MANO labels (as in `dataset_v1_1.json`), and median 3D distance
+to joints clicked by hand in both cameras and triangulated. The gain is largest at the fingertips (31 → 17 mm
+against the clicks). About 3 mm of it is a constant shift (Ultraleap's joints sit inside the bones, MANO's are
+regressed from the surface); the rest depends on the pose.
+
+Limits: the correction needs Ultraleap to be tracking the hand (93 % of frames). The MANO fits start from
+Ultraleap's joints and keep a weak pull towards them, so the labels are not fully independent of Ultraleap; the
+clicked joints are, and the result holds against them. Three people is few: more people is the most direct way
+to make both models generalise. Details: [STATUS.md](docs/STATUS.md), last two sections.
 
 ## Read next
 
@@ -31,7 +55,8 @@ trained on it) is in progress: the tooling and the accuracy work are done, more 
   train on the data, with the model improvements ranked by value for the time.
 - **[RELATED_WORK.md](docs/RELATED_WORK.md)** — the papers this builds on (Ultraleap accuracy, MPJPE protocol, root-relative
   targets, hand-object occlusion, stereo/IR datasets) and what each means for this project.
-- **`dataset_v1.json`** — the frozen dataset used for training: 3 people, 68 sessions, 38,748 labelled frames.
+- **`dataset_v1_1.json`** — the frozen dataset used for training: 3 people, 61 sessions, 35,271 labelled frames, one
+  camera layout. `dataset_v1.json` (68 sessions, including 7 in an earlier layout) is kept for its baseline.
 - **`dataset.json`** — one row per session: person, hand, poses, rig, FPS, frame count, surface error,
   packed zip. Read this for training splits rather than scanning folders.
 
@@ -40,9 +65,10 @@ trained on it) is in progress: the tooling and the accuracy work are done, more 
 | Where | What |
 |---|---|
 | top level `*.py` | the pipeline, one script per step (capture, pair, fuse, fit, process, finish); they import each other, so they stay together |
-| `tools/` | checks and helpers: rig check, clicking, evaluation, packing for the Drive, pruning |
-| `*.ipynb` | Kaggle notebooks: `fit_kaggle` (MANO fit), `train_kaggle_v1` (leave-one-person-out training), `train_kaggle` (original), `inspect_drive` |
-| `dataset_v1.json`, `dataset.json` | the frozen training set, and the record of every session |
+| `tools/` | checks and helpers: rig check, clicking, evaluation, packing for the Drive, pruning; `leap_correct.py` (the Ultraleap correction); `run_notebook.py` + `ada_train.sbatch` (training on the Ada cluster) |
+| `*.ipynb` | Kaggle notebooks: `fit_kaggle` (MANO fit), `train_kaggle_v1` (leave-one-person-out image model, also run on Ada), `train_kaggle` (original), `inspect_drive` |
+| `dataset_v1_1.json`, `dataset_v1.json`, `dataset.json` | the frozen training sets, and the record of every session |
+| `training_results/` | results of each training run (`results.json`; the image model's checkpoints are on the Drive) |
 | `shapes/` | one MANO hand shape per person and hand (`P02_left.json`, ...) |
 | `units/` | each camera's stereo calibration |
 | `rig.json`, `config.json` | the current camera rig, and the camera names |
@@ -59,7 +85,11 @@ python process.py --latest 6                                # pair, fuse, pack -
 #   then fit on a Kaggle GPU with fit_kaggle.ipynb, download params.zip into fit_inputs/
 python finish.py                                            # smooth, evaluate, pack -> drive_upload/<session>.zip
 python dataset.py                                           # the table of every session in the dataset
+python tools/leap_correct.py                                # Ultraleap + correction, leave one person out (CPU)
 ```
+
+The image model trains with `train_kaggle_v1.ipynb`, on Kaggle or on the Ada cluster (`sbatch tools/ada_train.sbatch`;
+see [RECORD.md](docs/RECORD.md)).
 
 Fitting MANO costs about 1 s per frame on the CPU, so it runs batched on Kaggle (`fit_batch.py`,
 `fit_kaggle.ipynb`). Everything else runs locally on Windows.
