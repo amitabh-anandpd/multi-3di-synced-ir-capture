@@ -52,6 +52,8 @@ to make both models generalise. Details: [STATUS.md](docs/STATUS.md), last two s
 
 ## Read next
 
+- **[REPORT.md](docs/REPORT.md)** — the project report: setup, pipeline, label quality, models, what worked and what
+  did not, limits and next steps, in one place.
 - **[HANDOFF.md](docs/HANDOFF.md)** — start here to run anything. Setup, the files that are not in git, every
   command in order, and the known failure modes.
 - **[PLAN.md](docs/PLAN.md)** — the milestones (M, N, P) with their exit criteria, and what each phase still owes.
