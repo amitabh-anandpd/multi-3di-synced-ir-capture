@@ -1,0 +1,8 @@
+DELETING: 616 files, 33.07 GB across 26 of 26 P03 sessions
+keeping: fused/hands.npz, tracking.csv, groups.json, session.json, rig.json, mano/
+freed 33.07 GB; P03's sessions keep fused/hands.npz, tracking.csv, groups.json, session.json, rig.json, mano/
+exit 0
+DELETING: 190 files, 11.56 GB across 10 of 34 P01 sessions
+keeping: fused/hands.npz, tracking.csv, groups.json, session.json, rig.json, mano/
+freed 11.56 GB; P01's sessions keep fused/hands.npz, tracking.csv, groups.json, session.json, rig.json, mano/
+exit 0
