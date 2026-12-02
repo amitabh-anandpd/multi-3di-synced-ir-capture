@@ -1,0 +1,225 @@
+job 111566 on gnode067, NVIDIA GeForce RTX 2080 Ti, 11264 MiB
+code: 185617a train_kaggle_v1: copy sessions with rclone signed in to Drive (read-only), no public-download limit
+
+===== cell 1/10: DRIVE_URL = "https://drive.google.com/drive/folders/19yETUSzehXSXpiADBFPc1n9XN8-x41jp"  [06:49:46]
+  set MANIFEST_URL = 'dataset_v1_1.json'
+  set RESUME = True
+
+===== cell 2/10: import collections, csv, glob, html, io, json, math, os, re, shutil, subprocess, sys, time  [06:49:46]
+Drive folders: ['checkpoints', 'dataset', 'fit_inputs', 'labels', 'old_tests', 'raw_archive', 'sessions', 'dataset_v1.json', 'dataset_v1_1.json', 'README.txt']
+9327 files listed in 2.4 min
+
+===== cell 3/10: NEED = ["session.json", "groups.json", "cam_A/frames.bin", "cam_A/frames.csv", "cam_B/fram  [06:52:11]
+two_cam: 0 complete sessions + 78 zips;  single_cam: 2601 complete frames
+-> using two_cam
+
+===== cell 4/10: RCLONE = "https://downloads.rclone.org/v1.68.2/rclone-v1.68.2-linux-amd64.zip"  [06:52:11]
+0 of the 61 manifest sessions found in /scratch/sangameshwar/hand_111566/input (no download needed)
+rclone (signed in, read-only): copying 61 zips from Drive ...
+2026/12/02 06:53:24 NOTICE:     1.687 GiB / 8.884 GiB, 19%, 21.387 MiB/s, ETA 5m44s (xfr#12/61)
+2026/12/02 06:54:24 NOTICE:     1.815 GiB / 9.875 GiB, 18%, 3.490 MiB/s, ETA 39m24s (xfr#12/61)
+2026/12/02 06:55:24 NOTICE:     1.992 GiB / 9.875 GiB, 20%, 2.456 MiB/s, ETA 54m46s (xfr#12/61)
+2026/12/02 06:56:24 NOTICE:     2.218 GiB / 9.875 GiB, 22%, 5.513 MiB/s, ETA 23m42s (xfr#12/61)
+2026/12/02 06:57:24 NOTICE:     2.353 GiB / 9.875 GiB, 24%, 2.577 MiB/s, ETA 49m48s (xfr#12/61)
+2026/12/02 06:58:24 NOTICE:     2.595 GiB / 9.875 GiB, 26%, 2.743 MiB/s, ETA 45m17s (xfr#15/61)
+2026/12/02 06:59:24 NOTICE:     2.963 GiB / 9.875 GiB, 30%, 7.182 MiB/s, ETA 16m25s (xfr#17/61)
+2026/12/02 07:00:24 NOTICE:     3.095 GiB / 9.875 GiB, 31%, 2.599 MiB/s, ETA 44m30s (xfr#17/61)
+2026/12/02 07:01:24 NOTICE:     3.357 GiB / 9.875 GiB, 34%, 3.270 MiB/s, ETA 34m (xfr#17/61)
+2026/12/02 07:02:24 NOTICE:     5.175 GiB / 9.045 GiB, 57%, 27.399 MiB/s, ETA 2m24s (xfr#33/61)
+2026/12/02 07:03:24 NOTICE:     5.368 GiB / 9.208 GiB, 58%, 5.261 MiB/s, ETA 12m27s (xfr#35/61)
+2026/12/02 07:04:24 NOTICE:     7.692 GiB / 8.954 GiB, 86%, 34.169 MiB/s, ETA 37s (xfr#48/61)
+2026/12/02 07:05:24 NOTICE:     9.812 GiB / 9.875 GiB, 99%, 23.882 MiB/s, ETA 2s
+2026/12/02 07:05:33 NOTICE:     9.875 GiB / 9.875 GiB, 100%, 17.146 MiB/s, ETA 0s
+rclone: 61 of 61 sessions copied and unpacked, 17.2 min
+downloading 0 session folders + 0 zips from Google Drive
+61 complete sessions: ['2026-11-11_232548', '2026-11-11_232631', '2026-11-11_232713', '2026-11-11_232838', '2026-11-11_232944', '2026-11-12_103347', '2026-11-12_103432', '2026-11-12_103509', '2026-11-12_103540', '2026-11-12_103619', '2026-11-12_103645', '2026-11-12_103737', '2026-11-12_103822', '2026-11-12_103949', '2026-11-12_104028', '2026-11-18_225543', '2026-11-18_225905', '2026-11-18_225942', '2026-11-18_230057', '2026-11-18_230240', '2026-11-18_230412', '2026-11-18_230522', '2026-11-18_231151', '2026-11-18_231235', '2026-11-18_231331', '2026-11-18_231533', '2026-11-18_231629', '2026-11-18_231702', '2026-11-18_232040', '2026-11-18_232110', '2026-11-18_232235', '2026-11-18_232323', '2026-11-18_232413', '2026-11-18_232512', '2026-11-18_232605', '2026-11-18_232701', '2026-11-18_232747', '2026-11-18_232832', '2026-11-20_002722', '2026-11-30_213020', '2026-11-30_213056', '2026-11-30_213128', '2026-11-30_213232', '2026-11-30_213344', '2026-11-30_213438', '2026-11-30_213541', '2026-11-30_214027', '2026-11-30_214241', '2026-11-30_214330', '2026-11-30_214459', '2026-11-30_214535', '2026-11-30_214556', '2026-11-30_214627', '2026-11-30_214654', '2026-11-30_214736', '2026-11-30_214826', '2026-11-30_214933', '2026-11-30_215016', '2026-11-30_215106', '2026-11-30_215201', '2026-11-30_215252']
+download 17.2 min
+
+===== cell 5/10: import cv2  [07:09:26]
+dataset v1.1: 61 sessions in the manifest, 61 found on the Drive, 0 other sessions ignored
+allocating 9.2 GB for up to 35271 frames at IMG 256
+35008 frames, 4 images each (9.18 GB), 61 sessions; 2.7 min
+263 frames next to a palm/back flip dropped (MAX_FLIP 1); frames per person: {'P01': 8951, 'P02': 13257, 'P03': 12800}
+split P01: train 20864 frames, checkpoint-choice 5193 (training people), test 8951 (15 sessions, never used before the end)
+
+===== cell 6/10: if USE_MANO:  [07:12:07]
+MANO skipped (USE_MANO = False)
+
+===== cell 7/10: import torch, torch.nn as nn, torchvision  [07:12:07]
+images 9.2 GB -> RAM (each batch copied to the GPU), GPU free 11.2 GB
+cuda, 1 GPU(s); floor to beat (always predict the mean hand): 52.2 mm
+
+===== cell 8/10: net, opt, scaler = make()  [07:12:17]
+train_kaggle_v1.ipynb[code cell 7]:56: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+57 ms/step, 326 steps/epoch, eval 1.5 s
+ESTIMATED TRAINING TIME: 10.1 min per test person and model, 60 min for 2 model(s) x 3 people (30 epochs each; elapsed so far 22.6 min)
+
+===== cell 9/10: def train_fold():  [07:12:23]
+RESUME: kept from the earlier run: {'absolute': ['P01', 'P02', 'P03'], 'wrist-relative + augment': ['P01']}
+
+MODEL absolute  |  TEST PERSON P01: done in the earlier run, kept
+
+MODEL absolute  |  TEST PERSON P02: done in the earlier run, kept
+
+MODEL absolute  |  TEST PERSON P03: done in the earlier run, kept
+
+MODEL wrist-relative + augment  |  TEST PERSON P01: done in the earlier run, kept
+
+====================================================================================================
+MODEL wrist-relative + augment  |  TEST PERSON P02  (IMG 256, 30 epochs)
+====================================================================================================
+split P02: train 17416 frames, checkpoint-choice 4335 (training people), test 13257 (24 sessions, never used before the end)
+/home2/sangameshwar/miniconda3/lib/python3.9/site-packages/torch/optim/lr_scheduler.py:227: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+epoch   1/30  train   74.8 mm  val(training people)   45.1 mm  wrist-relative  39.0 mm *  ~8.9 min left
+epoch   2/30  train   39.2 mm  val(training people)   30.7 mm  wrist-relative  25.5 mm *  ~8.5 min left
+epoch   3/30  train   29.2 mm  val(training people)   25.4 mm  wrist-relative  20.4 mm *  ~8.2 min left
+epoch   4/30  train   25.4 mm  val(training people)   22.0 mm  wrist-relative  17.1 mm *  ~7.9 min left
+epoch   5/30  train   22.6 mm  val(training people)   20.2 mm  wrist-relative  17.5 mm *  ~7.6 min left
+epoch   6/30  train   21.1 mm  val(training people)   18.3 mm  wrist-relative  14.6 mm *  ~7.3 min left
+epoch   7/30  train   19.9 mm  val(training people)   17.2 mm  wrist-relative  14.8 mm *  ~7.0 min left
+epoch   8/30  train   18.8 mm  val(training people)   16.0 mm  wrist-relative  14.3 mm *  ~6.7 min left
+epoch   9/30  train   17.9 mm  val(training people)   19.5 mm  wrist-relative  14.0 mm    ~6.4 min left
+epoch  10/30  train   17.0 mm  val(training people)   15.5 mm  wrist-relative  13.6 mm *  ~6.1 min left
+epoch  11/30  train   15.9 mm  val(training people)   15.4 mm  wrist-relative  13.2 mm *  ~5.8 min left
+epoch  12/30  train   14.8 mm  val(training people)   15.9 mm  wrist-relative  15.5 mm    ~5.5 min left
+epoch  13/30  train   14.2 mm  val(training people)   14.9 mm  wrist-relative  13.3 mm *  ~5.2 min left
+epoch  14/30  train   13.3 mm  val(training people)   14.5 mm  wrist-relative  14.5 mm *  ~4.9 min left
+epoch  15/30  train   13.0 mm  val(training people)   14.5 mm  wrist-relative  13.4 mm *  ~4.6 min left
+epoch  16/30  train   12.3 mm  val(training people)   14.2 mm  wrist-relative  12.9 mm *  ~4.3 min left
+epoch  17/30  train   11.6 mm  val(training people)   13.7 mm  wrist-relative  13.1 mm *  ~4.0 min left
+epoch  18/30  train   11.2 mm  val(training people)   14.0 mm  wrist-relative  13.2 mm    ~3.6 min left
+epoch  19/30  train   10.6 mm  val(training people)   13.4 mm  wrist-relative  13.0 mm *  ~3.3 min left
+epoch  20/30  train   10.3 mm  val(training people)   13.3 mm  wrist-relative  12.4 mm *  ~3.0 min left
+epoch  21/30  train    9.8 mm  val(training people)   13.1 mm  wrist-relative  12.6 mm *  ~2.7 min left
+epoch  22/30  train    9.3 mm  val(training people)   13.3 mm  wrist-relative  12.8 mm    ~2.4 min left
+epoch  23/30  train    8.8 mm  val(training people)   12.7 mm  wrist-relative  12.2 mm *  ~2.1 min left
+epoch  24/30  train    8.4 mm  val(training people)   12.8 mm  wrist-relative  12.3 mm    ~1.8 min left
+epoch  25/30  train    7.9 mm  val(training people)   12.9 mm  wrist-relative  12.2 mm    ~1.5 min left
+epoch  26/30  train    7.6 mm  val(training people)   12.7 mm  wrist-relative  12.1 mm *  ~1.2 min left
+epoch  27/30  train    7.4 mm  val(training people)   12.7 mm  wrist-relative  12.2 mm *  ~0.9 min left
+epoch  28/30  train    7.1 mm  val(training people)   12.7 mm  wrist-relative  12.1 mm *  ~0.6 min left
+epoch  29/30  train    7.0 mm  val(training people)   12.8 mm  wrist-relative  12.4 mm    ~0.3 min left
+epoch  30/30  train    6.9 mm  val(training people)   12.7 mm  wrist-relative  12.2 mm *  ~0.0 min left
+training 9.1 min, best val 12.7 mm, whole run 31.7 min
+session                      frames  joints mm  wrist-rel mm   LeapC: raw / centred mm
+2026-11-18_225543               289       21.8          19.7        18.6 /  1.3
+2026-11-18_225905               272       29.6          27.6        20.4 /  1.1
+2026-11-18_225942               282       27.0          25.7        20.1 /  5.9
+2026-11-18_230057               282       39.9          38.8        16.5 /  4.5
+2026-11-18_230240               714       29.7          30.2        16.4 /  7.9
+2026-11-18_230412               815       29.8          27.0        17.8 /  7.4
+2026-11-18_230522               798       32.1          30.5        20.0 /  6.9
+2026-11-18_231151               826       28.3          24.5        17.1 /  7.8
+2026-11-18_231235              1076       28.5          27.4        16.0 /  8.0
+2026-11-18_231331               552       93.0         110.3        21.1 / 22.7
+2026-11-18_231533               403       34.7          30.4        17.9 /  2.3
+2026-11-18_231629               248       13.7          13.7        14.8 /  1.6
+2026-11-18_231702               227       18.3          23.7        16.1 /  5.7
+2026-11-18_232040               239       13.2          13.5        17.4 /  2.5
+2026-11-18_232110               375       27.8          32.6        16.0 /  6.2
+2026-11-18_232235               773       22.5          24.0        15.5 / 10.8
+2026-11-18_232323               763       35.1          26.3        16.2 /  7.7
+2026-11-18_232413               753       35.1          37.9        16.2 /  6.6
+2026-11-18_232512               721       27.2          28.9        19.6 / 13.7
+2026-11-18_232605               126       65.7          49.8        20.5 / 17.9
+2026-11-18_232701               686       34.9          31.6        16.2 / 10.2
+2026-11-18_232747              1246       31.5          26.1        16.6 /  9.2
+2026-11-18_232832               532       92.8          79.2        17.9 / 15.5
+2026-11-20_002722               259       35.1          41.1        15.1 /  3.6
+all                           13257       35.1          33.8   (mean-hand floor 67.2 mm)
+
+per joint, mm: {'wrist': 29.7, 'index1': 31.2, 'index2': 31.9, 'index3': 35.9, 'middle1': 27.6, 'middle2': 25.0, 'middle3': 27.0, 'pinky1': 34.9, 'pinky2': 36.7, 'pinky3': 39.7, 'ring1': 29.0, 'ring2': 29.2, 'ring3': 33.3, 'thumb1': 30.5, 'thumb2': 36.4, 'thumb3': 39.7, 'thumb_tip': 53.2, 'index_tip': 43.9, 'middle_tip': 33.8, 'ring_tip': 41.0, 'pinky_tip': 46.9}
+
+median over 24 test sessions: model 29.8 mm vs Ultraleap 16.9 mm (absolute); model wrist-relative 28.2 mm vs Ultraleap offset-removed 7.1 mm
+
+====================================================================================================
+MODEL wrist-relative + augment  |  TEST PERSON P03  (IMG 256, 30 epochs)
+====================================================================================================
+split P03: train 17784 frames, checkpoint-choice 4424 (training people), test 12800 (22 sessions, never used before the end)
+epoch   1/30  train   72.4 mm  val(training people)   49.6 mm  wrist-relative  43.4 mm *  ~9.1 min left
+epoch   2/30  train   38.5 mm  val(training people)   31.7 mm  wrist-relative  29.0 mm *  ~8.7 min left
+epoch   3/30  train   28.7 mm  val(training people)   23.8 mm  wrist-relative  21.0 mm *  ~8.4 min left
+epoch   4/30  train   24.9 mm  val(training people)   19.9 mm  wrist-relative  17.6 mm *  ~8.1 min left
+epoch   5/30  train   22.3 mm  val(training people)   19.2 mm  wrist-relative  16.3 mm *  ~7.8 min left
+epoch   6/30  train   20.8 mm  val(training people)   20.1 mm  wrist-relative  15.9 mm    ~7.4 min left
+epoch   7/30  train   19.6 mm  val(training people)   16.1 mm  wrist-relative  14.6 mm *  ~7.1 min left
+epoch   8/30  train   18.4 mm  val(training people)   15.7 mm  wrist-relative  14.0 mm *  ~6.8 min left
+epoch   9/30  train   17.5 mm  val(training people)   14.7 mm  wrist-relative  14.3 mm *  ~6.5 min left
+epoch  10/30  train   16.2 mm  val(training people)   15.9 mm  wrist-relative  14.0 mm    ~6.2 min left
+epoch  11/30  train   15.6 mm  val(training people)   14.3 mm  wrist-relative  13.3 mm *  ~5.9 min left
+epoch  12/30  train   14.8 mm  val(training people)   16.6 mm  wrist-relative  14.6 mm    ~5.6 min left
+epoch  13/30  train   14.0 mm  val(training people)   12.9 mm  wrist-relative  12.5 mm *  ~5.2 min left
+epoch  14/30  train   13.3 mm  val(training people)   13.1 mm  wrist-relative  12.6 mm    ~4.9 min left
+epoch  15/30  train   12.8 mm  val(training people)   13.8 mm  wrist-relative  13.6 mm    ~4.6 min left
+epoch  16/30  train   12.2 mm  val(training people)   12.9 mm  wrist-relative  12.3 mm    ~4.3 min left
+epoch  17/30  train   11.8 mm  val(training people)   12.7 mm  wrist-relative  12.5 mm *  ~4.0 min left
+epoch  18/30  train   11.0 mm  val(training people)   13.1 mm  wrist-relative  12.3 mm    ~3.7 min left
+epoch  19/30  train   10.6 mm  val(training people)   12.8 mm  wrist-relative  12.7 mm    ~3.4 min left
+epoch  20/30  train    9.8 mm  val(training people)   12.5 mm  wrist-relative  12.0 mm *  ~3.1 min left
+epoch  21/30  train    9.5 mm  val(training people)   12.4 mm  wrist-relative  12.1 mm *  ~2.8 min left
+epoch  22/30  train    9.1 mm  val(training people)   12.1 mm  wrist-relative  12.0 mm *  ~2.5 min left
+epoch  23/30  train    8.6 mm  val(training people)   13.0 mm  wrist-relative  12.6 mm    ~2.2 min left
+epoch  24/30  train    8.1 mm  val(training people)   12.2 mm  wrist-relative  11.9 mm    ~1.8 min left
+epoch  25/30  train    7.8 mm  val(training people)   12.0 mm  wrist-relative  11.8 mm *  ~1.5 min left
+epoch  26/30  train    7.5 mm  val(training people)   12.0 mm  wrist-relative  11.7 mm    ~1.2 min left
+epoch  27/30  train    7.3 mm  val(training people)   12.0 mm  wrist-relative  11.7 mm *  ~0.9 min left
+epoch  28/30  train    7.0 mm  val(training people)   11.9 mm  wrist-relative  11.7 mm *  ~0.6 min left
+epoch  29/30  train    6.8 mm  val(training people)   11.9 mm  wrist-relative  11.7 mm    ~0.3 min left
+epoch  30/30  train    6.8 mm  val(training people)   11.9 mm  wrist-relative  11.7 mm    ~0.0 min left
+training 9.2 min, best val 11.9 mm, whole run 41.1 min
+session                      frames  joints mm  wrist-rel mm   LeapC: raw / centred mm
+2026-11-30_213020               280       21.9          25.8        20.2 /  2.2
+2026-11-30_213056               281       36.6          37.1        23.7 /  4.1
+2026-11-30_213128               281       32.6          35.8        18.5 /  1.5
+2026-11-30_213232               284       36.3          39.0        21.2 /  2.9
+2026-11-30_213344               870       29.8          36.0        19.1 /  5.9
+2026-11-30_213438               819       30.9          43.3        16.6 / 11.4
+2026-11-30_213541               819       39.8          50.8        18.2 /  8.1
+2026-11-30_214027               766       66.8          51.3        17.3 /  7.4
+2026-11-30_214241              1300       45.7          49.5        16.9 /  8.8
+2026-11-30_214330               633       93.0          63.1        15.2 / 14.8
+2026-11-30_214459               286       22.6          18.2        21.3 /  1.3
+2026-11-30_214535               276       57.9          55.3        19.1 /  7.2
+2026-11-30_214556               287       18.9          16.5        16.2 /  1.4
+2026-11-30_214627               156       29.3          17.9        15.1 /  3.2
+2026-11-30_214654               277       46.0          37.8        18.2 /  4.8
+2026-11-30_214736               788       28.2          22.0        17.9 /  9.1
+2026-11-30_214826               689       36.0          27.2        18.4 / 13.0
+2026-11-30_214933               812       21.8          24.6        15.9 /  9.3
+2026-11-30_215016               551       63.8          55.8        18.6 / 16.5
+2026-11-30_215106               317       41.2          42.2        21.7 /  9.5
+2026-11-30_215201               826       28.3          23.2        16.1 /  9.8
+2026-11-30_215252              1202       35.7          30.6        17.7 /  9.2
+all                           12800       40.1          37.9   (mean-hand floor 73.4 mm)
+
+per joint, mm: {'wrist': 38.0, 'index1': 37.8, 'index2': 36.3, 'index3': 39.1, 'middle1': 35.0, 'middle2': 30.1, 'middle3': 30.7, 'pinky1': 42.6, 'pinky2': 42.4, 'pinky3': 41.4, 'ring1': 36.8, 'ring2': 34.9, 'ring3': 34.8, 'thumb1': 34.7, 'thumb2': 43.2, 'thumb3': 49.5, 'thumb_tip': 64.6, 'index_tip': 46.2, 'middle_tip': 35.5, 'ring_tip': 40.8, 'pinky_tip': 48.2}
+
+median over 22 test sessions: model 35.9 mm vs Ultraleap 18.2 mm (absolute); model wrist-relative 36.6 mm vs Ultraleap offset-removed 7.7 mm
+
+===== cell 10/10: man_name = MANIFEST_URL.rsplit("/", 1)[-1]  [07:30:58]
+SUMMARY: dataset_v1_1.json, leave one person out; MAX_FLIP 1, IMG 256, EPOCHS 30
+
+model: absolute
+test person   model mm  Ultraleap mm  model wrist-rel  mean-hand floor   goal
+P01               39.1          17.0             38.3             52.2   not yet
+P02               34.3          16.9             42.7             67.2   not yet
+P03               36.3          18.2             41.4             73.4   not yet
+mean              36.6          17.4             40.8   -> 0 of 3 test people beaten
+
+model: wrist-relative + augment
+test person   model mm  Ultraleap mm  model wrist-rel  mean-hand floor   goal
+P01               32.3          17.0             23.5             52.2   not yet
+P02               29.8          16.9             28.2             67.2   not yet
+P03               35.9          18.2             36.6             73.4   not yet
+mean              32.7          17.4             29.4   -> 0 of 3 test people beaten
+
+COMPARISON (median mm per test session; lower is better)
+test person                     absolute    wrist-relative + augment   Ultraleap
+P01                                 39.1                        32.3        17.0
+P02                                 34.3                        29.8        16.9
+P03                                 36.3                        35.9        18.2
+
+saved /home2/sangameshwar/multi-3di-synced-ir-capture/training_results/v1_1_ada_111524/results.json and best_<model>_<person>.pt (Output tab)
+
+done [07:30:58]

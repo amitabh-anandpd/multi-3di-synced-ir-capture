@@ -3,6 +3,7 @@
 #
 #   cd ~/multi-3di-synced-ir-capture && sbatch tools/ada_train.sbatch
 #   extra settings:  sbatch tools/ada_train.sbatch --set EPOCHS=1
+#   finish a stopped run:  OUT_DIR=$PWD/training_results/v1_1_ada_<job> sbatch tools/ada_train.sbatch --set RESUME=True
 #
 # Data: the 61 zips are copied from the shared Drive with rclone, read-only, using the token in
 # ~/.config/hand_drive_ro_token, and the Google client that issued it in ~/.config/hand_drive_ro_client (line 1 id,
@@ -15,6 +16,7 @@
 #SBATCH --cpus-per-task=10
 #SBATCH --mem=60G
 #SBATCH --time=12:00:00
+#SBATCH --exclude=gnode011,gnode066,gnode069   # 2026-12-02: CUDA unknown error on these (011/066 at start, 069 mid-run)
 #SBATCH --output=logs/ada_train_%j.log
 
 set -euo pipefail
@@ -24,7 +26,7 @@ conda activate base
 
 export WORK_DIR="/scratch/$USER/hand_${SLURM_JOB_ID:-local}"
 export INPUT_DIR="$WORK_DIR/input"
-export OUT_DIR="$PWD/training_results/v1_1_ada_${SLURM_JOB_ID:-local}"
+export OUT_DIR="${OUT_DIR:-$PWD/training_results/v1_1_ada_${SLURM_JOB_ID:-local}}"  # preset it + --set RESUME=True to finish a stopped run
 mkdir -p "$WORK_DIR" "$INPUT_DIR" "$OUT_DIR"
 trap 'rm -rf "$WORK_DIR"' EXIT   # /scratch is shared with other users: leave nothing behind
 RCLONE_TOKEN="$(cat "$HOME/.config/hand_drive_ro_token")"
@@ -34,4 +36,7 @@ export RCLONE_TOKEN RCLONE_CLIENT_ID RCLONE_CLIENT_SECRET
 
 echo "job ${SLURM_JOB_ID:-local} on $(hostname), $(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader)"
 echo "code: $(git log -1 --format='%h %s' 2>/dev/null || echo 'not a git checkout')"
+# Some nodes give PyTorch no working GPU ("CUDA unknown error"); stop now rather than after the 30-min download
+python -c "import torch, socket, sys; sys.exit(0) if torch.cuda.is_available() else sys.exit(
+    'PyTorch sees no usable GPU on ' + socket.gethostname() + ': add it to --exclude in this script and resubmit')"
 python -u tools/run_notebook.py train_kaggle_v1.ipynb --set "MANIFEST_URL='dataset_v1_1.json'" "$@"

@@ -1,0 +1,80 @@
+{
+ "manifest": "dataset_v1_1.json",
+ "settings": {
+  "MAX_FLIP": 1,
+  "IMG": 256,
+  "EPOCHS": 30
+ },
+ "results": {
+  "absolute": {
+   "P01": {
+    "frames": 8951,
+    "mean_mm": 39.053836822509766,
+    "wrist_rel_mm": 38.93645095825195,
+    "floor_mm": 52.20077133178711,
+    "model_mm": 39.08666229248047,
+    "model_rel_mm": 38.256412506103516,
+    "leapc_mm": 17.04,
+    "leapc_centred_mm": 8.38,
+    "sessions": 15
+   },
+   "P02": {
+    "frames": 13257,
+    "mean_mm": 40.338470458984375,
+    "wrist_rel_mm": 45.03309631347656,
+    "floor_mm": 67.17276000976562,
+    "model_mm": 34.33758544921875,
+    "model_rel_mm": 42.725738525390625,
+    "leapc_mm": 16.89,
+    "leapc_centred_mm": 7.130000000000001,
+    "sessions": 24
+   },
+   "P03": {
+    "frames": 12800,
+    "mean_mm": 43.395240783691406,
+    "wrist_rel_mm": 42.092044830322266,
+    "floor_mm": 73.43011474609375,
+    "model_mm": 36.32210159301758,
+    "model_rel_mm": 41.39807891845703,
+    "leapc_mm": 18.21,
+    "leapc_centred_mm": 7.735,
+    "sessions": 22
+   }
+  },
+  "wrist-relative + augment": {
+   "P01": {
+    "frames": 8951,
+    "mean_mm": 35.11968994140625,
+    "wrist_rel_mm": 22.675872802734375,
+    "floor_mm": 52.20077133178711,
+    "model_mm": 32.33418655395508,
+    "model_rel_mm": 23.468957901000977,
+    "leapc_mm": 17.04,
+    "leapc_centred_mm": 8.38,
+    "sessions": 15
+   },
+   "P02": {
+    "frames": 13257,
+    "mean_mm": 35.068756103515625,
+    "wrist_rel_mm": 33.769996643066406,
+    "floor_mm": 67.17276000976562,
+    "model_mm": 29.757365226745605,
+    "model_rel_mm": 28.208181381225586,
+    "leapc_mm": 16.89,
+    "leapc_centred_mm": 7.130000000000001,
+    "sessions": 24
+   },
+   "P03": {
+    "frames": 12800,
+    "mean_mm": 40.124176025390625,
+    "wrist_rel_mm": 37.9048957824707,
+    "floor_mm": 73.43011474609375,
+    "model_mm": 35.874656677246094,
+    "model_rel_mm": 36.55514907836914,
+    "leapc_mm": 18.21,
+    "leapc_centred_mm": 7.735,
+    "sessions": 22
+   }
+  }
+ }
+}

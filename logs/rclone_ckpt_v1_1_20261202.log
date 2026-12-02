@@ -1,0 +1,13 @@
+2026/12/02 07:33:07 INFO  : best_wrist-relative_augment_P01.pt: Copied (new)
+2026/12/02 07:33:08 INFO  : best_absolute_P02.pt: Copied (new)
+2026/12/02 07:33:20 INFO  : best_absolute_P01.pt: Copied (new)
+2026/12/02 07:33:22 INFO  : best_wrist-relative_augment_P02.pt: Copied (new)
+2026/12/02 07:33:23 INFO  : best_absolute_P03.pt: Copied (new)
+2026/12/02 07:33:23 INFO  : results.json: Copied (new)
+2026/12/02 07:33:23 INFO  : best_wrist-relative_augment_P03.pt: Copied (new)
+2026/12/02 07:33:23 INFO  : 
+Transferred:   	  257.103 MiB / 257.103 MiB, 100%, 7.314 MiB/s, ETA 0s
+Checks:                 0 / 0, -, Listed 7
+Transferred:            7 / 7, 100%
+Elapsed time:        34.1s
+

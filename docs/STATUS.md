@@ -1289,3 +1289,29 @@ sessions (median 42.1 mm without them).
 **Dataset v1.1 = v1 minus those 7 sessions** (`dataset_v1_1.json`: 61 sessions, 35,271 frames; P01 15, P02 24, P03 22;
 one camera layout throughout). v1 stays frozen as it was. `train_kaggle_v1.ipynb` now reads v1.1 by default; the
 baseline and the improved model (WRIST_RELATIVE + AUGMENT) are to be compared on v1.1.
+
+## Training on dataset v1.1: baseline vs improved model (2026-12-02, Ada)
+
+Leave one person out on dataset v1.1 (61 sessions; 35,008 frames after dropping those within 1 fitted step of a
+palm/back flip), IMG 256, **30 epochs**, one RTX 2080 Ti on Ada (jobs 111524 + 111566, resumed after a GPU failure;
+`training_results/v1_1/results.json`, logs `logs/ada_train_111524.log`, `logs/ada_train_111566.log`).
+Median per test session, mm:
+
+| test person | baseline (absolute) | improved (wrist-relative + augment) | Ultraleap | mean-hand floor |
+|---|---|---|---|---|
+| P01 | 39.1 (wrist-rel 38.3) | **32.3** (wrist-rel **23.5**) | 17.0 (offset-removed 8.4) | 52.2 |
+| P02 | 34.3 (42.7) | **29.8** (**28.2**) | 16.9 (7.1) | 67.2 |
+| P03 | 36.3 (41.4) | **35.9** (**36.6**) | 18.2 (7.7) | 73.4 |
+| mean | 36.6 (40.8) | **32.7** (**29.4**) | 17.4 | |
+
+- The improved model is better for every test person: **-3.9 mm absolute (-11 %) and -11.4 mm wrist-relative (-28 %)**
+  on average. The gain is mostly in the hand's pose (wrist-relative), as the root-relative literature predicts
+  (RELATED_WORK.md section 3); P03 gains least.
+- Neither model beats Ultraleap on an unseen person (about 1.9x its error). Ultraleap's offset-removed error (7-8 mm)
+  against the model's wrist-relative 24-37 mm shows the gap is in the finger pose, not only the hand's position.
+- Held-out frames of the training people reach ~12 mm, an unseen person 30-36 mm: generalising across people, with
+  only two people to train on per fold, remains the limit. More people is the most direct fix.
+- Not directly comparable with the v1 baseline (40.8 mm mean): v1 used 15 epochs and included the 7 sessions in the
+  other camera layout.
+- Ada notes: PyTorch saw no usable GPU on gnode011 and gnode066 (and lost it mid-run on gnode069); the job script
+  excludes them and checks the GPU before downloading. RESUME = True finishes a stopped run.
