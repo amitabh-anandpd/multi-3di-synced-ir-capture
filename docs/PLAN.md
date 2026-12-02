@@ -297,12 +297,16 @@ every session.
 
 **Exit:** ≥ 5 people × 2 hands recorded and fitted; per-person shape fit ≤ 3 mm; ~30,000 labelled frame pairs.
 
+**2026-12-02:** 3 of 5 people (dataset v2: 71 sessions, 39,695 frames): the frame target is met, the people target is not.
+
 ## P5 — Baseline model (teammate, `train_kaggle.ipynb`)
 - Train on the Drive zips; split by person (and by session within a person); report the joint error (MPJPE) per
   pose and speed. Also a single-camera variant (cam_A only): the version that works without the rig.
 - Compare with Ultraleap's own tracking against the same labels (9–13 mm with the offset removed today).
 
 **Exit:** validation joint error on unseen people below Ultraleap's error on the same frames.
+
+**Met 2026-12-02** by correcting Ultraleap's own joints (`tools/leap_correct.py`): 10.2 mm vs Ultraleap's 17.1 mm on people never trained on, confirmed against the hand clicks (12.2 vs 19.1 mm). The image-only model (32.7 mm) does not meet it yet. See the status section below and STATUS.md.
 
 ## P6 — Disk and data hygiene
 - Raw sessions are ~3 GB per minute. Keep raw only for sessions in `dataset.json`; delete failed / test
@@ -313,58 +317,48 @@ every session.
 Open phase-2 items (N0 +1 % size, N1 corner residual 2.7 mm, N4 mask IoU 0.86) are reopened only if P2 shows
 they limit the labels.
 
-## Phase 3 status and plan (2026-11-20)
+## Phase 3 status and plan (2026-12-02)
+
+(The 2026-11-20 version of this section is in git history; every number below is in STATUS.md.)
 
 ### Where it stands
 
 | | state | evidence |
 |---|---|---|
-| P0 palm/back flips | **open** | 85 flips (P01 6, P02 79), mostly edge of view, grasping, wrist rotation. Repair still off. `tools/click_joints.py --switches N` (2026-11-20) shows the frames either side of each flip, ready to click. |
-| P1 rig | done, base still loose | Per-session rigs, `rig_check`, `--refine`, closing board. The cameras moved overnight 11-19 -> 11-20: the afternoon boards give 8.9 mm on the night takes, the closing board 2.6 mm. |
-| P2 label quality | **done** | 191 clicked frames: MANO 11.0 mm vs LeapC 14.3 mm; fingertip 9.0 vs 18.6. Wrist is the weak joint (P02 15.7 / 21.8 mm after the refit): open whether model or click landmark. |
-| P3 one command per step | done, hardened | Pack refuses inputs with no LeapC joints; `pack_drive.py --verify`, run by `finish.py`; `process.py` takes person and hand from the notes, no default. |
-| P4 people | **2 of 5** | 47 sessions, 26,232 frames. P01 22 / 12,428 / 2.45 mm. P02 25 / 13,804 / 2.21 mm, after refitting its shapes from triangulated clicks (surface L 2.37 -> 2.04, R 2.52 -> 2.35; closer to the clicks at every joint type). |
-| P5 baseline model | blocked on P4 | Validation on unseen people needs >= 3 people. |
-| P6 disk | **22 GB free** (< 50 GB floor) | P01 and the old boards moved to `sessions/archive 1` (48.6 GB) and zipped to `archive 1.zip` (27.2 GB); the index matches file for file. P01's tools paths are gone until extracted. |
+| P0 palm/back flips | **open** | 108 flips in dataset v2 (P01 31, P02 64, P03 13). Not repaired; training drops frames within 1 fitted step of a flip (`flip_dist`). Labels near a flip are clearly worse against the clicks (31 mm at 0-1 steps, 21 mm at 2-20, 8-13 mm beyond), and label noise is now what limits the model. |
+| P1 rig | done | Per-session rigs, `rig_check`, boards at the start (and mostly the end) of each sitting. One camera layout since 2026-11-11 (dataset v1.1 dropped the 7 sessions of the earlier layout). |
+| P2 label quality | **done** | 3D, 74 moments clicked in both cameras: MANO labels 10.6 mm from the triangulated clicks, Ultraleap 19.1 mm. Wrist ~20 mm for every method (a different landmark), still open. |
+| P3 one command per step | done | `process.py` / Kaggle `fit_kaggle.ipynb` / `finish.py`; `dataset.json`; frozen manifests `dataset_v1.json`, `dataset_v1_1.json`, `dataset_v2.json`. |
+| P4 people | **3 of 5** | Dataset v2: 71 sessions, 39,695 labelled frames (P01 25 / 13,375, P02 24 / 13,468, P03 22 / 12,852), both hands each. Frame target met, people target not. |
+| P5 model | **exit met** (by correcting Ultraleap) | On people never trained on: Ultraleap 17.1 mm -> Ultraleap + learned correction **10.2 mm** (ensemble of 5, dataset v2; 12.2 mm vs 19.1 mm against the clicked joints), better for every person. Image-only model (ResNet-18, 4 IR views) 32.7 mm: not there; adding the images to the correction: no gain. Limited by the number of people. |
+| P6 disk | done | Raw recordings of P01, P02, P03 archived on the Drive (`raw_archive/`, hash-checked) and pruned locally; 121 GB free. |
+| Use | done | `tools/apply_correction.py` (corrects any recording -> CSV, also in Ultraleap's own coordinates), `models/leap_correct_v2.pt`, `tools/live_correct.py` (live and replay demo; replays use a model that never saw that person). |
 
 Rules learned, which every later step follows:
-- **Shapes from triangulated clicks only.** Ruler and tracing numbers measure skin landmarks, MANO joint centres;
-  P02's ruler palm (85 vs clicked 69-74 mm) shortened every finger 3-10 mm.
-- **A board at the start and at the end of every sitting.** Only the closing board fitted the 2026-11-20 takes.
-- **Record with the laptop plugged in and nothing copying or syncing.** 2026-11-20 ran at 44-76 FPS instead of 85-89.
-- **Check each take's side before the person leaves:** left takes need cam_A `type` = left, right takes cam_B = right.
+- **Shapes from triangulated clicks only.** Ruler and tracing numbers measure skin landmarks, MANO joint centres.
+- **A board at the start and at the end of every sitting.**
+- **Record plugged in, High performance power plan, nothing copying or syncing** (Balanced alone cost ~10 % FPS).
+- **Check each take's side before the person leaves**; grasps: start without the object, hand open ~4 s facing its
+  camera, grasp from above with the back of the hand to that camera.
+- **Evaluate on people never trained on**, and score every method on the same frames with the same metric (the
+  image model and Ultraleap were once compared on different metrics: 32.7 vs 17.4 mm should have been 32.7 vs 18.9).
+- **Check against the hand clicks**, not only against the labels: the labels start from Ultraleap's joints.
 
 ### Plan, in order
 
-**A. Now, without Ravi**
-1. Disk: when the CRC check of `archive 1.zip` passes, delete the `sessions/archive 1` folder (keeps the zip;
-   frees ~46 GB, to ~68 GB). Make sure the zip also exists off this laptop (OneDrive shows it synced, or a copy on a
-   drive): on the same disk it is not a backup.
-2. Upload the 24 P02 zips to the shared Drive (all except `2026-11-20_002354`, the thin left wrist rotation:
-   15 flips, 142 of 336 frames with LeapC joints). Tell the teammate `dataset.json`'s `hand` is the side to use.
-3. P0 clicks: `python tools/click_joints.py --switches 1` (short first pass), then
-   `python tools/eval_clicks.py --person P02`. If the clicks clearly pick one side at each flip, build the repair
-   on that; if the error is the same both sides, the flips hardly move the joints and the repair is not worth it.
+1. **Live demo with the camera** (2 min): `python tools/live_correct.py` with cam_A plugged in. Built and checked
+   offline; reading from the camera itself not yet run.
+2. **P4/P5: P04 and P05**, each one sitting with the frozen protocol (P4 above), then `process.py`, one Kaggle fit,
+   `finish.py`, upload. Then a dataset v3 manifest, `tools/leap_correct.py --manifest dataset_v3.json` (evaluation,
+   CPU, minutes) and `--ensemble 5 --dropout 0.3 --wd 1e-2 --save-model models/leap_correct_v3.pt`; image models on
+   Ada with `tools/ada_folds.sbatch` (~1 h). The most direct way to lower 10.2 mm: on held-out frames of the training
+   people the correction reaches ~9.5 mm, a new person ~10.2.
+3. **Retakes** (the weakest poses): P02 left grasping object (required: both tries failed), P02 left wrist rotation
+   (optional, recorded at 44 FPS); P03 left grasping object (failed), P03 left wrist rotation and right grasping
+   object (thin: 37 % and 29 % tracked).
+4. **P0: decide each flip's side from clicks, then repair** (`tools/click_joints.py --switches N`, then
+   `tools/eval_clicks.py`): cleaner labels near flips, the other lever on the remaining error.
+5. **The wrist question**: clicked wrist crease vs MANO's joint centre (~20 mm for every method, labels included).
 
-**B. Next sitting with Ravi (~5 min)**
-4. Opening board; `P02 left grasping object` (required: start without the object so cam_A locks on);
-   `P02 left wrist rotation` (retake); closing board. Then `process.py` (no flags), one small Kaggle run,
-   `finish.py`, upload. If the retake is good, mark `002354` excluded.
-
-**C. Before P03**
-5. A rigid camera base (P1's last item): the cameras moved twice in two days; each move costs a board and puts
-   a sitting at risk.
-6. ~~Cut one Kaggle round per person~~ **done 2026-11-21**: `process.py` fuses, then holds a new person's sessions
-   until their stills are clicked (`click_joints.py --person P03 --hand left --poses open spread --per 8`, on fused frames, no
-   fit needed); `process.py --no-fuse` then fits the shape from the clicks (`tools/click_shape.py --fit`) and packs.
-   One Kaggle run per person, and a shape is never fitted without clicks (`--shape-without-clicks` to override).
-7. Disk room for ~22 GB of raw per sitting: archive each person once their zips are verified on the Drive.
-
-**D. P03-P05 (each ~10 min recording + processing)**
-8. Per person: opening board, per hand 5 stills + 8 motions, closing board; side check per take; click; shape
-   from clicks; one Kaggle run; upload. No ruler.
-9. P5: from three people the teammate can validate on a held-out person (exit: below Ultraleap's error on the
-   same frames).
-
-**Later:** the wrist question (clicked crease vs MANO joint centre); P01's 12 left zips lack the `side` key
-(prose correct; re-pack only if the zip is extracted anyway).
+**Later:** a second-camera input to the correction once there are more people (it helped fists and pointing but
+over-fitted with two training people per fold); P01's 12 old left zips lack the `side` key (prose correct).
