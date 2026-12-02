@@ -377,5 +377,7 @@ sign, thin data) but not the rest. A **two-stage** system to test, not built: th
 frame, and a cloud refinement only on curled-hand frames (flagged from Ultraleap's own joints), evaluated for accuracy,
 latency (depth + fusion per frame) and tracking loss against the fast model alone.
 
+**Live point cloud, measured 2026-12-02:** fusing one frame (`fuse.py`, both cameras' depth, segmentation, fusion) takes ~240 ms on the laptop CPU (100 frames of 2026-11-20_002354 in 18 s, the first ~30 without a hand), ~4 frames per second against Ultraleap's 77. A live two-stage version would correct every frame with the joints model and refresh the cloud adjustment ~4 times a second in the background (it varies slowly; `apply_correction.py` already interpolates it between fused frames). Not built: ~0.2 mm on average (~1 mm on fists and grasps) does not justify it before more people are recorded.
+
 **Later:** a second-camera input to the correction once there are more people (it helped fists and pointing but
 over-fitted with two training people per fold); P01's 12 old left zips lack the `side` key (prose correct).
