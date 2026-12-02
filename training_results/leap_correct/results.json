@@ -1,0 +1,94 @@
+{
+ "manifest": "dataset v1.1",
+ "max_flip": 1,
+ "epochs": 60,
+ "results": {
+  "P01": {
+   "frames": 8380,
+   "sessions": 14,
+   "coverage": 0.936,
+   "ultraleap": {
+    "ultraleap_metric": 16.61,
+    "ultraleap_metric_wrist_rel": 15.02,
+    "model_metric": 18.26,
+    "model_metric_wrist_rel": 16.78
+   },
+   "offset": {
+    "ultraleap_metric": 13.59,
+    "ultraleap_metric_wrist_rel": 12.7,
+    "model_metric": 15.45,
+    "model_metric_wrist_rel": 15.47
+   },
+   "linear": {
+    "ultraleap_metric": 11.53,
+    "ultraleap_metric_wrist_rel": 12.66,
+    "model_metric": 13.91,
+    "model_metric_wrist_rel": 14.82
+   },
+   "mlp": {
+    "ultraleap_metric": 11.34,
+    "ultraleap_metric_wrist_rel": 12.07,
+    "model_metric": 13.08,
+    "model_metric_wrist_rel": 14.02
+   }
+  },
+  "P02": {
+   "frames": 12023,
+   "sessions": 23,
+   "coverage": 0.907,
+   "ultraleap": {
+    "ultraleap_metric": 16.71,
+    "ultraleap_metric_wrist_rel": 16.46,
+    "model_metric": 18.47,
+    "model_metric_wrist_rel": 19.01
+   },
+   "offset": {
+    "ultraleap_metric": 13.34,
+    "ultraleap_metric_wrist_rel": 13.41,
+    "model_metric": 15.79,
+    "model_metric_wrist_rel": 16.36
+   },
+   "linear": {
+    "ultraleap_metric": 10.53,
+    "ultraleap_metric_wrist_rel": 11.34,
+    "model_metric": 12.94,
+    "model_metric_wrist_rel": 13.29
+   },
+   "mlp": {
+    "ultraleap_metric": 9.72,
+    "ultraleap_metric_wrist_rel": 10.88,
+    "model_metric": 12.08,
+    "model_metric_wrist_rel": 13.2
+   }
+  },
+  "P03": {
+   "frames": 12187,
+   "sessions": 22,
+   "coverage": 0.952,
+   "ultraleap": {
+    "ultraleap_metric": 18.2,
+    "ultraleap_metric_wrist_rel": 17.29,
+    "model_metric": 19.86,
+    "model_metric_wrist_rel": 18.77
+   },
+   "offset": {
+    "ultraleap_metric": 14.34,
+    "ultraleap_metric_wrist_rel": 13.77,
+    "model_metric": 16.13,
+    "model_metric_wrist_rel": 16.16
+   },
+   "linear": {
+    "ultraleap_metric": 11.93,
+    "ultraleap_metric_wrist_rel": 13.47,
+    "model_metric": 13.41,
+    "model_metric_wrist_rel": 15.22
+   },
+   "mlp": {
+    "ultraleap_metric": 11.15,
+    "ultraleap_metric_wrist_rel": 11.5,
+    "model_metric": 12.4,
+    "model_metric_wrist_rel": 13.21
+   }
+  }
+ }
+}

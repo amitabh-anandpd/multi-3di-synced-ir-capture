@@ -1315,3 +1315,33 @@ Median per test session, mm:
   other camera layout.
 - Ada notes: PyTorch saw no usable GPU on gnode011 and gnode066 (and lost it mid-run on gnode069); the job script
   excludes them and checks the GPU before downloading. RESUME = True finishes a stopped run.
+
+## Ultraleap + learned correction beats Ultraleap on unseen people (2026-12-02)
+
+`tools/leap_correct.py` (log `logs/leap_correct_20261202.log`, `training_results/leap_correct/results.json`): no images.
+Input is only what Ultraleap gives at run time: its 21 joints (cam_A's tracking, else cam_B's moved over with
+rig.json, as `tools/evaluate.py` does), expressed in the hand's own frame, plus side, confidence and palm width. Output
+is a per-joint correction in that frame. Leave one person out on dataset v1.1, same frames as the image model (flip
+rule MAX_FLIP 1), where Ultraleap tracks the hand (93.1 %); the MLP's checkpoint is chosen on the training people's
+last 20 % in time. CPU, 90 s in all.
+
+Median per test session, mm (ultraleap metric = per-frame median over joints, per-session median, as in the
+manifest; model metric = per-frame mean over joints, per-session mean, as the image model is scored):
+
+| test person | Ultraleap | + mean offset | + linear | **+ MLP** | Ultraleap (model metric) | **+ MLP (model metric)** |
+|---|---|---|---|---|---|---|
+| P01 | 16.6 | 13.6 | 11.5 | **11.3** | 18.3 | **13.1** |
+| P02 | 16.7 | 13.3 | 10.5 | **9.7** | 18.5 | **12.1** |
+| P03 | 18.2 | 14.3 | 11.9 | **11.2** | 19.9 | **12.4** |
+| mean | 17.2 | 13.8 | 11.3 | **10.7** | 18.9 | **12.5** |
+
+- **Beats Ultraleap for every unseen person: -6.5 mm (-38 %) on the manifest's metric, -6.4 mm (-34 %) on the
+  model's.** The raw Ultraleap column reproduces the manifest (17.0 / 16.9 / 18.2; small differences: every frame here,
+  every 2nd in evaluate.py). Wrist-relative: 16.3 -> 11.5 mm.
+- A constant offset alone gives ~3.4 mm (largely the joint-definition difference: Ultraleap's joints sit inside the
+  bones, MANO's are regressed); a pose-dependent correction gives the rest.
+- Metric note: the image model's 32.7 mm (previous section) is on the model metric, where raw Ultraleap scores 18.9 mm,
+  not 17.4.
+- Caveats: (1) output only where Ultraleap tracks the hand (93 %); (2) the labels are not fully independent of
+  Ultraleap: each MANO fit starts from its joints and keeps a weak pull to them (w_joint 0.02, fit_mano.py), which
+  favours any Ultraleap-based method; an independent check is the hand-clicked 3D joints (tools/eval_clicks.py).

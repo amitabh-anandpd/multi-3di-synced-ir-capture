@@ -1,0 +1,32 @@
+paired joints from C:/Users/SANGAM~1/AppData/Local/Temp/claude/9c7204d8b5fa7710/760cf438-40de-4062-8cd4-d9818a885c57/scratchpad/leap_correct\pairs_dataset_v1_1.json.npz
+35271 labelled frames; 35008 after the flip rule; Ultraleap tracks the hand in 32590 (93.1%) of those (cam_A 26115, cam_B 6475); 0 s
+
+TEST PERSON P01: 8380 frames, 14 sessions, Ultraleap tracks 93.6% of frames; trained on 19445, checkpoint choice 4765 (mlp val 8.7 mm)
+              ultraleap metric  wrist-rel   model metric  wrist-rel
+  ultraleap               16.6       15.0           18.3       16.8
+  offset                  13.6       12.7           15.4       15.5
+  linear                  11.5       12.7           13.9       14.8
+  mlp                     11.3       12.1           13.1       14.0
+
+TEST PERSON P02: 12023 frames, 23 sessions, Ultraleap tracks 90.7% of frames; trained on 16519, checkpoint choice 4048 (mlp val 9.4 mm)
+              ultraleap metric  wrist-rel   model metric  wrist-rel
+  ultraleap               16.7       16.5           18.5       19.0
+  offset                  13.3       13.4           15.8       16.4
+  linear                  10.5       11.3           12.9       13.3
+  mlp                      9.7       10.9           12.1       13.2
+
+TEST PERSON P03: 12187 frames, 22 sessions, Ultraleap tracks 95.2% of frames; trained on 16310, checkpoint choice 4093 (mlp val 8.2 mm)
+              ultraleap metric  wrist-rel   model metric  wrist-rel
+  ultraleap               18.2       17.3           19.9       18.8
+  offset                  14.3       13.8           16.1       16.2
+  linear                  11.9       13.5           13.4       15.2
+  mlp                     11.2       11.5           12.4       13.2
+
+SUMMARY (median mm per test session; mean over the 3 test people):
+              ultraleap metric  wrist-rel   model metric  wrist-rel
+  ultraleap               17.2       16.3           18.9       18.2
+  offset                  13.8       13.3           15.8       16.0
+  linear                  11.3       12.5           13.4       14.4
+  mlp                     10.7       11.5           12.5       13.5
+
+wrote C:\Users\SANGAMESHWAR\OneDrive - International Institute of Information Technology\Documents\COMPUTER-PROJECT\3d hand reconstruction\multi-3di-synced-ir-capture\training_results\leap_correct\results.json; 89 s

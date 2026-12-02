@@ -1,0 +1,257 @@
+"""Correct Ultraleap's own hand tracking with what our labels teach, and test it on people never trained on.
+
+  python tools/leap_correct.py                    # dataset v1.1, leave one person out, all three corrections
+  python tools/leap_correct.py --epochs 5          # quick check
+
+Ultraleap's joints sit ~17 mm from our MANO labels, but only ~8 mm once each session's mean offset is removed: most of
+its error is a steady bias (its joints sit inside the bones, its wrist is another landmark), which a correction learned
+on other people may remove. Inputs are only what Ultraleap gives at run time (tracking.csv, cam_A's own tracking, else
+cam_B's moved over with rig.json, as tools/evaluate.py does); no images.
+
+Corrections, each trained on the training people only and applied to the test person's frames:
+  offset  the mean label-minus-Ultraleap offset per joint, in the hand's own frame (moves and turns with the hand)
+  linear  ridge regression from Ultraleap's pose (hand frame) to that offset
+  mlp     a small network, same inputs and output; the checkpoint is chosen on the training people's last 20 % in time
+
+Scores per test person, both ways the project uses (lower is better):
+  ultraleap metric   per frame median over joints, per session median over frames, median over sessions
+                     (tools/evaluate.py; the leapc_vs_label_mm in the manifest)
+  model metric       per frame mean over joints, per session mean over frames, median over sessions
+                     (train_kaggle_v1.ipynb; the image model's 32.7 mm is this one)
+Frames are those of the image model's test set: MANO-fitted, not next to a palm/back flip (MAX_FLIP 1), Ultraleap
+tracking the right hand side. Sessions not in sessions/ are read from drive_upload/<session>.zip (small files only).
+"""
+import argparse
+import json
+import os
+import sys
+import tempfile
+import time
+import zipfile
+
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from depth import hand_joints, leap_to_unit, tracking_rows  # noqa: E402
+from fit_mano import MANO_TO_LEAP  # noqa: E402
+from stereo import Unit, rig_path  # noqa: E402
+
+SMALL = ["session.json", "groups.json", "rig.json", "mano/smoothed.npz", "cam_A/tracking.csv", "cam_B/tracking.csv"]
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--manifest", default=os.path.join(ROOT, "dataset_v1_1.json"))
+ap.add_argument("--cache", default=os.path.join(tempfile.gettempdir(), "leap_correct"),
+                help="where sessions only on the Drive zips are unpacked, and the paired joints are kept")
+ap.add_argument("--max-flip", type=float, default=1)
+ap.add_argument("--epochs", type=int, default=60)
+ap.add_argument("--out", default=os.path.join(ROOT, "training_results", "leap_correct", "results.json"))
+args = ap.parse_args()
+man = json.load(open(args.manifest))
+T0 = time.time()
+
+
+def session_dir(s):
+    d = os.path.join(ROOT, "sessions", s)
+    if all(os.path.exists(os.path.join(d, p)) for p in SMALL):
+        return d
+    d = os.path.join(args.cache, s)
+    if not all(os.path.exists(os.path.join(d, p)) for p in SMALL):
+        with zipfile.ZipFile(os.path.join(ROOT, "drive_upload", f"{s}.zip")) as z:
+            for p in SMALL:
+                z.extract(f"{s}/{p}", args.cache)
+    return d
+
+
+def leap21(s_dir, meta, side):
+    """frame_id (cam_A) -> (Ultraleap's 21 joints in cam_A's frame, MANO order; source 0 cam_A / 1 cam_B; row)."""
+    units = {c: Unit(meta["cameras"][c]) for c in ("cam_A", "cam_B")}
+    base = {c: (meta["calibration"][c]["right"]["extrinsic"][0][3] - meta["calibration"][c]["left"]["extrinsic"][0][3])
+            for c in ("cam_A", "cam_B")}
+    rig = json.load(open(rig_path(s_dir)))["cameras"]
+    Ra, ta = np.array(rig["cam_A"]["R"]), np.array(rig["cam_A"]["t_mm"])
+    Rb, tb = np.array(rig["cam_B"]["R"]), np.array(rig["cam_B"]["t_mm"])
+    R, t = Ra.T @ Rb, Ra.T @ (tb - ta)  # cam_B frame -> cam_A frame
+    a2b = {g["frames"]["cam_A"]: g["frames"]["cam_B"] for g in json.load(open(f"{s_dir}/groups.json"))["groups"]}
+    tr = {c: tracking_rows(f"{s_dir}/{c}") for c in ("cam_A", "cam_B")}
+
+    def get(fa):
+        for src, c, f in ((0, "cam_A", fa), (1, "cam_B", a2b.get(fa))):
+            rows = tr[c].get(f) if f is not None else None
+            if not rows:
+                continue
+            r = rows[0]  # same rule as segment.Segmenter.joints: the first hand, and it must be the right side
+            if r["type"] != side:
+                return None
+            J, _, wrist = hand_joints(r)
+            P = leap_to_unit(np.vstack([J, wrist]), units[c], base[c])
+            if c == "cam_B":
+                P = P @ R.T + t
+            return P[MANO_TO_LEAP], src, r
+        return None
+    return get
+
+
+# ---- 1. pair Ultraleap's joints with the labels, frame by frame
+cache = os.path.join(args.cache, f"pairs_{os.path.basename(args.manifest)}.npz")
+if os.path.exists(cache):
+    D = dict(np.load(cache))
+    print(f"paired joints from {cache}")
+else:
+    D = {k: [] for k in ("Y", "L", "src", "conf", "pw", "flip", "sess", "person", "left", "ht")}
+    for k, r in enumerate(man["list"]):
+        s, side = r["session"], r["hand"]
+        d = session_dir(s)
+        meta = json.load(open(f"{d}/session.json"))
+        z = np.load(f"{d}/mano/smoothed.npz")
+        get = leap21(d, meta, side)
+        fd = z["flip_dist"] if "flip_dist" in z.files else np.full(len(z["frames"]), np.nan)
+        n = len(z["frames"])
+        for i, fa in enumerate(z["frames"].astype(int)):
+            g = get(fa)
+            D["Y"].append(z["joints"][i])
+            D["L"].append(g[0] if g else np.full((21, 3), np.nan))
+            D["src"].append(g[1] if g else -1)
+            D["conf"].append(float(g[2]["confidence"]) if g else np.nan)
+            D["pw"].append(float(g[2]["palm_width"]) if g else np.nan)
+            D["flip"].append(fd[i])
+            D["sess"].append(s); D["person"].append(r["person"]); D["left"].append(side == "left")
+            D["ht"].append(i >= n - int(n * 0.2))  # last 20 % in time, as the notebook's checkpoint choice
+        print(f"  {k + 1:2d}/{len(man['list'])} {s} {r['person']} {side:<5} {n} frames, "
+              f"Ultraleap on {sum(1 for x in D['src'][-n:] if x >= 0)}", flush=True)
+    D = {k: np.array(v) for k, v in D.items()}
+    os.makedirs(args.cache, exist_ok=True)
+    np.savez(cache, **D)
+Y, L = D["Y"].astype(np.float64), D["L"].astype(np.float64)
+flip_ok = ~((D["flip"] >= 0) & (D["flip"] <= args.max_flip))  # NaN (unknown, P01) is kept, as in the notebook
+has = np.isfinite(L).all((1, 2))
+use = flip_ok & has
+print(f"{len(Y)} labelled frames; {flip_ok.sum()} after the flip rule; Ultraleap tracks the hand in {use.sum()} "
+      f"({use.sum() / flip_ok.sum():.1%}) of those (cam_A {((D['src'] == 0) & use).sum()}, cam_B "
+      f"{((D['src'] == 1) & use).sum()}); {time.time() - T0:.0f} s")
+
+
+# ---- 2. the hand's own frame, from Ultraleap's joints (wrist; index, middle, pinky knuckles)
+def hand_frame(P, left):
+    """(n, 3, 3) rows = axes (across the palm, wrist -> middle knuckle, palm normal), mirrored for left hands so a
+    left and a right hand in the same pose get the same local coordinates."""
+    y = P[:, 4] - P[:, 0]
+    y /= np.linalg.norm(y, axis=1, keepdims=True)
+    n = np.cross(P[:, 1] - P[:, 0], P[:, 7] - P[:, 0])
+    n[left] *= -1
+    n -= (n * y).sum(1, keepdims=True) * y
+    n /= np.linalg.norm(n, axis=1, keepdims=True)
+    x = np.cross(y, n)
+    return np.stack([x, y, n], 1)
+
+
+def features(idx):
+    P = L[idx]
+    F = hand_frame(P, D["left"][idx])
+    loc = np.einsum("nij,nkj->nki", F, P - P[:, :1])  # joints in the hand frame (mm)
+    return np.concatenate([loc[:, 1:].reshape(len(idx), -1) / 50, P[:, 0] / 300, F.reshape(len(idx), -1),
+                           D["left"][idx, None].astype(float), D["src"][idx, None].astype(float),
+                           np.nan_to_num(D["conf"][idx, None]), np.nan_to_num(D["pw"][idx, None]) / 80], 1), F
+
+
+def to_local(idx, F):  # label minus Ultraleap, in the hand frame
+    return np.einsum("nij,nkj->nki", F, Y[idx] - L[idx])
+
+
+def to_cam(idx, F, d_local):  # corrected joints, camera frame
+    return L[idx] + np.einsum("nji,nkj->nki", F, d_local)
+
+
+def scores(idx, P):
+    e = np.linalg.norm(P - Y[idx], axis=-1)  # (n, 21)
+    rel = lambda a: a - a[:, :1]  # noqa: E731
+    er = np.linalg.norm(rel(P) - rel(Y[idx]), axis=-1)[:, 1:]
+    out = {}
+    for name, f_j, f_s in (("ultraleap_metric", np.median, np.median), ("model_metric", np.mean, np.mean)):
+        per = [f_s(f_j(e[D["sess"][idx] == s], 1)) for s in dict.fromkeys(D["sess"][idx])]
+        per_r = [f_s(f_j(er[D["sess"][idx] == s], 1)) for s in dict.fromkeys(D["sess"][idx])]
+        out[name] = round(float(np.median(per)), 2)
+        out[name + "_wrist_rel"] = round(float(np.median(per_r)), 2)
+    return out
+
+
+def ridge(Xtr, Ttr, lam=1.0):
+    Xb = np.c_[Xtr, np.ones(len(Xtr))]
+    A = Xb.T @ Xb + lam * np.eye(Xb.shape[1])
+    W = np.linalg.solve(A, Xb.T @ Ttr)
+    return lambda X: np.c_[X, np.ones(len(X))] @ W
+
+
+def mlp(Xtr, Ttr, Xva, Tva, epochs):
+    import torch
+    import torch.nn as nn
+    torch.manual_seed(0)
+    mx, sx = Xtr.mean(0), Xtr.std(0) + 1e-6
+    f = lambda X: torch.tensor((X - mx) / sx, dtype=torch.float32)  # noqa: E731
+    xt, tt, xv, tv = f(Xtr), torch.tensor(Ttr, dtype=torch.float32), f(Xva), torch.tensor(Tva, dtype=torch.float32)
+    net = nn.Sequential(nn.Linear(xt.shape[1], 256), nn.GELU(), nn.Dropout(0.1), nn.Linear(256, 256), nn.GELU(),
+                        nn.Dropout(0.1), nn.Linear(256, 63))
+    opt = torch.optim.AdamW(net.parameters(), 1e-3, weight_decay=1e-3)
+    spe = int(np.ceil(len(xt) / 256))
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, 2e-3, total_steps=epochs * spe)
+    loss_of = lambda o, t: (o.view(-1, 21, 3) - t.view(-1, 21, 3)).norm(dim=-1).mean()  # noqa: E731
+    best, state = 1e9, None
+    for ep in range(epochs):
+        net.train()
+        perm = torch.randperm(len(xt))
+        for b in range(spe):
+            i = perm[b * 256:(b + 1) * 256]
+            loss = loss_of(net(xt[i]), tt[i])
+            opt.zero_grad(); loss.backward(); opt.step(); sched.step()
+        net.eval()
+        with torch.no_grad():
+            v = loss_of(net(xv), tv).item()
+        if v < best:
+            best, state = v, {k: x.clone() for k, x in net.state_dict().items()}
+    net.load_state_dict(state)
+    net.eval()
+
+    def pred(X):
+        with torch.no_grad():
+            return net(f(X)).numpy()
+    return pred, best
+
+
+# ---- 3. leave one person out
+RES = {}
+for test in sorted(set(D["person"])):
+    te = np.where(use & (D["person"] == test))[0]
+    trn = np.where(use & (D["person"] != test) & ~D["ht"])[0]
+    val = np.where(use & (D["person"] != test) & D["ht"])[0]
+    Xte, Fte = features(te)
+    Xtr, Ftr = features(trn)
+    Xva, Fva = features(val)
+    Ttr, Tva = to_local(trn, Ftr), to_local(val, Fva)
+    off = np.concatenate([Ttr, Tva]).mean(0)
+    lin = ridge(np.concatenate([Xtr, Xva]), np.concatenate([Ttr, Tva]).reshape(-1, 63), lam=10.0)
+    net, vbest = mlp(Xtr, Ttr.reshape(-1, 63), Xva, Tva.reshape(-1, 63), args.epochs)
+    RES[test] = {"frames": len(te), "sessions": len(set(D["sess"][te])),
+                 "coverage": round(float(use[D["person"] == test].sum() / flip_ok[D["person"] == test].sum()), 3),
+                 "ultraleap": scores(te, L[te]),
+                 "offset": scores(te, to_cam(te, Fte, np.broadcast_to(off, (len(te), 21, 3)))),
+                 "linear": scores(te, to_cam(te, Fte, lin(Xte).reshape(-1, 21, 3))),
+                 "mlp": scores(te, to_cam(te, Fte, net(Xte).reshape(-1, 21, 3)))}
+    print(f"\nTEST PERSON {test}: {len(te)} frames, {RES[test]['sessions']} sessions, Ultraleap tracks "
+          f"{RES[test]['coverage']:.1%} of frames; trained on {len(trn)}, checkpoint choice {len(val)} "
+          f"(mlp val {vbest:.1f} mm)")
+    print(f"  {'':<10}{'ultraleap metric':>18}{'wrist-rel':>11}{'model metric':>15}{'wrist-rel':>11}")
+    for k in ("ultraleap", "offset", "linear", "mlp"):
+        s = RES[test][k]
+        print(f"  {k:<10}{s['ultraleap_metric']:>18.1f}{s['ultraleap_metric_wrist_rel']:>11.1f}"
+              f"{s['model_metric']:>15.1f}{s['model_metric_wrist_rel']:>11.1f}")
+
+print("\nSUMMARY (median mm per test session; mean over the 3 test people):")
+print(f"  {'':<10}{'ultraleap metric':>18}{'wrist-rel':>11}{'model metric':>15}{'wrist-rel':>11}")
+for k in ("ultraleap", "offset", "linear", "mlp"):
+    m = {c: np.mean([RES[p][k][c] for p in RES]) for c in RES[next(iter(RES))][k]}
+    print(f"  {k:<10}{m['ultraleap_metric']:>18.1f}{m['ultraleap_metric_wrist_rel']:>11.1f}"
+          f"{m['model_metric']:>15.1f}{m['model_metric_wrist_rel']:>11.1f}")
+os.makedirs(os.path.dirname(args.out), exist_ok=True)
+json.dump({"manifest": man["name"], "max_flip": args.max_flip, "epochs": args.epochs, "results": RES},
+          open(args.out, "w"), indent=1)
+print(f"\nwrote {args.out}; {time.time() - T0:.0f} s")
