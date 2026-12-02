@@ -5,7 +5,8 @@
   python tools/live_correct.py --replay sessions/2026-11-30_214241 --save demo.mp4  # the same, to a video
 
 Window (q or Esc quits, space pauses a replay): the camera's IR image (live, or a replay whose frames.bin is still on
-disk), the hand seen from the camera, and seen from the side. Red: Ultraleap. Green: corrected. Blue (replay only):
+disk), the hand seen from the camera, and seen from the side. Green: THE MODEL'S OUTPUT (Ultraleap corrected). Red: Ultraleap
+as is (the model's input; --model-only hides it). Blue (replay only):
 our MANO label, where the frame has one, with the running error of red and green against it.
 
 Live uses both cameras as the recordings did (tools/leap_features.leap21): cam_A's own tracking when it sees the hand,
@@ -44,6 +45,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--replay", metavar="SESSION", help="play a recorded session instead of the live camera")
 ap.add_argument("--hand", choices=["left", "right"], help="replay: the hand (default: dataset.json, else cam_A's); "
                 "live: the hand you show; frames where Ultraleap names the other side are not corrected (as in training)")
+ap.add_argument("--model-only", action="store_true", help="draw only the model's output (green), not Ultraleap's (red)")
 ap.add_argument("--cam-a-only", action="store_true", help="live: cam_A only (default: cam_A, else cam_B)")
 ap.add_argument("--log", help="live: write every tracking frame (side, confidence, raw and corrected joints) to this CSV")
 ap.add_argument("--model", default=os.path.join(ROOT, "models", "leap_correct_v2.pt"),
@@ -166,14 +168,15 @@ def replay(s):
         r = run[k] if seen_lab[k] else None
         lines = [(f"{name}  {side} hand  frame {f}  t {T[k]:5.1f} s  tracked by {('cam_A', 'cam_B')[src[k]]}", GREY),
                  ("Ultraleap (red)" + (f": {r[0]:.1f} mm from the labels so far" if r is not None else ""), RED),
-                 ("corrected (green)" + (f": {r[1]:.1f} mm from the labels so far   |   label (blue)"
+                 ("model output (green)" + (f": {r[1]:.1f} mm from the labels so far   |   label (blue)"
                                          if r is not None else ""), GREEN)]
         near = None  # labels exist on every 2nd-3rd frame: show the nearest within 4 frames, so it does not flicker
         if len(labf):
             j = int(np.clip(np.searchsorted(labf, f), 1, len(labf) - 1))
             g = min(labf[j - 1], labf[j], key=lambda x: abs(x - f))
             near = lab[g] if abs(g - f) <= 4 else None
-        return panels(ir, [(near, BLUE), (P[k], RED), (C[k], GREEN)], lines, show_ir=has_ir)
+        return panels(ir, [(near, BLUE)] + ([] if args.model_only else [(P[k], RED)]) + [(C[k], GREEN)], lines,
+                      show_ir=has_ir)
 
     if args.save:  # 30 video frames per second of recording time (/ speed)
         writer = None
@@ -294,7 +297,10 @@ def live():
                 for s in st.values():
                     s["fps"], s["n"] = s["n"] / (now - t_fps), 0
                 t_fps = now
-            rate = "  ".join(f"{n} {st[n]['fps']:.0f} Hz" for n in sorted(st))
+            def seen(n):  # what this camera's Ultraleap reports right now
+                s = st[n]
+                return s["hand"]["type"].upper() if s["hand"] is not None and now - s["t"] < STALE else "no hand"
+            rate = "  ".join(f"{n} {st[n]['fps']:.0f} Hz: {seen(n)}" for n in sorted(st))
             c = choose(now)
             raw = cor = None
             ir = st["cam_A"]["ir"]
@@ -313,18 +319,18 @@ def live():
                     gap = np.linalg.norm(in_a("cam_A", st["cam_A"]["hand"])[0] - in_a("cam_B", st["cam_B"]["hand"])[0])
                     agree = f"   cameras' wrists {gap:.0f} mm apart" + (" (rig moved?)" if gap > 40 else "")
                 lag = (leapc.lib.LeapGetNow() - st[cam]["ts"]) / 1000  # ms from Ultraleap's frame to this screen
-                lines = [(f"live {rate}   latency {lag:.0f} ms   using {cam}: Ultraleap says {h['type'].upper()} hand"
-                          + (f" (expected {args.hand})" if args.hand else "") + agree, GREY),
-                         (f"Ultraleap (red): confidence {h['confidence']:.2f}   thumb-index tip gap "
+                lines = [(f"{rate}   latency {lag:.0f} ms   using {cam}"
+                          + (f" (your hand: {args.hand.upper()})" if args.hand else "") + agree, GREY),
+                         (f"Ultraleap as is (red): confidence {h['confidence']:.2f}   thumb-index tip gap "
                           f"{np.linalg.norm(raw[16] - raw[17]):.0f} mm", RED)]
                 if cor is None:
                     lines += [(f"NOT corrected: Ultraleap calls this a {h['type']} hand (mirrored skeleton)", (0, 165, 255))]
                 else:
                     shift = np.linalg.norm(cor - raw, axis=-1)
-                    lines += [(f"corrected (green): moved {shift.mean():.1f} mm (tips {shift[16:].mean():.1f})   thumb-index "
+                    lines += [(f"model output (green): moved {shift.mean():.1f} mm (tips {shift[16:].mean():.1f})   thumb-index "
                                f"tip gap {np.linalg.norm(cor[16] - cor[17]):.0f} mm (a real pinch: ~25-35, tips are "
                                f"the nail ends)", GREEN)]
-            frame = panels(ir, [(raw, RED), (cor, GREEN)], lines)
+            frame = panels(ir, ([] if args.model_only and cor is not None else [(raw, RED)]) + [(cor, GREEN)], lines)
             cv2.imshow("Ultraleap vs corrected", frame)
             if cv2.waitKey(1) & 0xFF in (ord("q"), 27):
                 break

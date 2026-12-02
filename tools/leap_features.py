@@ -14,9 +14,8 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from depth import hand_joints, leap_to_unit, tracking_rows  # noqa: E402
-from fit_mano import MANO_TO_LEAP  # noqa: E402
-from stereo import Unit, rig_path  # noqa: E402
+# depth / fit_mano / stereo (cv2, smplx) are imported inside leap21 only: the features and the network need just
+# numpy and torch, so the models also train where smplx is not installed (Ada)
 
 
 def leap_baseline(meta, cam):
@@ -28,6 +27,9 @@ def leap21(s_dir, meta, side):
     """frame_id (cam_A) -> (Ultraleap's 21 joints in cam_A's frame, MANO order; source 0 cam_A / 1 cam_B; row), or None.
     cam_A's own tracking, else cam_B's moved over with the rig (as tools/evaluate.py and segment.Segmenter do); the
     first hand only, and only when Ultraleap calls it `side` (the other side is a mirrored, wrong pose)."""
+    from depth import hand_joints, leap_to_unit, tracking_rows
+    from fit_mano import MANO_TO_LEAP
+    from stereo import Unit, rig_path
     units = {c: Unit(meta["cameras"][c]) for c in ("cam_A", "cam_B")}
     base = {c: leap_baseline(meta, c) for c in ("cam_A", "cam_B")}
     rig = json.load(open(rig_path(s_dir)))["cameras"]

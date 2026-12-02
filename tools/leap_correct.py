@@ -65,6 +65,7 @@ ap.add_argument("--wd", type=float, default=1e-3)
 ap.add_argument("--train-max-flip", type=float, default=None, help="train (not test) only on frames further than this from a palm/back flip (labels near one are worse)")
 ap.add_argument("--huber", type=float, default=0, help="robust loss: Huber on each joint distance, this many mm")
 ap.add_argument("--train-hand", choices=["left", "right"], help="train on this hand only (tests whether --mirror-aug " "transfers to the other hand)")
+ap.add_argument("--external", help="folder of pred_<person>.npz (rows, joints) from another model, e.g. tools/cloud_correct.py: scored as 'mlp' instead of this script's MLP (frames it has no prediction for keep the MLP's)")
 ap.add_argument("--mirror-aug", action="store_true", help="also train on every frame mirrored left-right about cam_A's centre (a left hand seen by cam_A becomes a right hand seen by cam_A): covers poses one hand was never recorded in from cam_A")
 ap.add_argument("--smooth", type=float, default=0, help="smooth the corrected joints over time (Gaussian sigma, in labelled frames; recordings only, not live)")
 args = ap.parse_args()
@@ -261,6 +262,11 @@ for test in sorted(set(D["person"])):
     PRED["offset"][te] = to_cam(te, Fte, np.broadcast_to(off, (len(te), 21, 3)))
     PRED["linear"][te] = to_cam(te, Fte, lin(Xte).reshape(-1, 21, 3))
     PRED["mlp"][te] = to_cam(te, Fte, net(Xte).reshape(-1, 21, 3))
+    if args.external:
+        ext = np.load(os.path.join(args.external, f"pred_{test}.npz"))
+        k_ = np.isin(ext["rows"], te)
+        PRED["mlp"][ext["rows"][k_]] = ext["joints"][k_]
+        print(f"  {test}: {k_.sum()} of {len(te)} test frames from {args.external}")
     if args.smooth:  # per session, along time (te is in frame order within each session)
         from scipy.ndimage import gaussian_filter1d
         for s_ in dict.fromkeys(D["sess"][te]):

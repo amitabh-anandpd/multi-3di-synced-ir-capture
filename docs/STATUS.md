@@ -1528,3 +1528,25 @@ The live demo ran on the camera (cam_A, 77 Hz). P01 (the user) tested pinch, gra
 - **Third live test, with the fallback** (`logs/live_P01_right3_20261202.csv`, right hand, 90 s): corrected in **95 %** of
   the hand frames (was 74 %), a corrected hand on screen **98 %** of the time (was 82 %); latency low (user). The
   remaining delay is Ultraleap locking on to a new hand.
+
+## Point-cloud model: tried, not adopted (2026-12-02)
+
+Question: the labels come from the fused point cloud (MANO 10.6 mm from the hand clicks); does giving the cloud to the
+model beat correcting Ultraleap's joints alone? `tools/cloud_prep.py` cut each tracked frame's fused cloud (both
+cameras) to 1,024 points within 140 mm of Ultraleap's hand (all 36,175 tracked frames; `training_results/cloud/
+cloud_v2.npz`, git-ignored). `tools/cloud_correct.py`: a PointNet (per-point MLP, max + mean pooling) on the points in
+Ultraleap's hand frame + Ultraleap's features -> the same per-joint correction, same leave-one-person-out split; scored
+by `tools/leap_correct.py --external` exactly like the joints-only model. Run on this PC's CPU (Ada unreachable):
+256 points per step, 25 epochs, one network (`logs/cloud_local_P0x.log`, `training_results/cloud/local_p256_e25/`).
+
+| model | median metric | mean metric | wrist-rel | vs clicks | fist | grasping | wrist rot. |
+|---|---|---|---|---|---|---|---|
+| joints only, ensemble of 5 (shipped) | **10.20** | **12.35** | **11.25** | **12.24** | 16.3 | 17.6 | **18.1** |
+| joints only, one network | 10.45 | 12.77 | 11.38 | 12.35 | 16.5 | 17.9 | 19.2 |
+| cloud + joints, one network | 10.60 | 12.92 | 12.04 | 12.52 | **15.7** | **17.1** | 19.5 |
+
+- **Not adopted.** Slightly worse overall and against the clicks, clearly worse on the finger pose (wrist-relative).
+- **It over-fits the training people**: on their held-out frames it beat the joints-only model (8.6 vs 9.0 mm), on a
+  new person it does not. Same as the IR images: with three people, rich inputs are memorised.
+- It helps exactly where Ultraleap fails (fist -0.6, grasping -0.5 mm): with more people the cloud is the input to try
+  again. Using it live would also need stereo depth and fusion every frame.
