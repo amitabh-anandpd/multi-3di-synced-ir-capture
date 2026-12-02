@@ -16,7 +16,7 @@
 #SBATCH --cpus-per-task=10
 #SBATCH --mem=60G
 #SBATCH --time=12:00:00
-#SBATCH --exclude=gnode011,gnode066,gnode069   # 2026-12-02: CUDA unknown error on these (011/066 at start, 069 mid-run)
+#SBATCH --exclude=gnode011,gnode012,gnode066,gnode069   # 2026-12-02: CUDA unknown error (011/066 at start, 069 mid-run); 012 hung at nvidia-smi
 #SBATCH --output=logs/ada_train_%j.log
 
 set -euo pipefail
@@ -34,9 +34,10 @@ RCLONE_CLIENT_ID="$(sed -n 1p "$HOME/.config/hand_drive_ro_client")"
 RCLONE_CLIENT_SECRET="$(sed -n 2p "$HOME/.config/hand_drive_ro_client")"
 export RCLONE_TOKEN RCLONE_CLIENT_ID RCLONE_CLIENT_SECRET
 
-echo "job ${SLURM_JOB_ID:-local} on $(hostname), $(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader)"
+echo "job ${SLURM_JOB_ID:-local} on $(hostname)"
+echo "GPU: $(timeout 60 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || echo "nvidia-smi failed or hung on $(hostname): add it to --exclude")"
 echo "code: $(git log -1 --format='%h %s' 2>/dev/null || echo 'not a git checkout')"
-# Some nodes give PyTorch no working GPU ("CUDA unknown error"); stop now rather than after the 30-min download
-python -c "import torch, socket, sys; sys.exit(0) if torch.cuda.is_available() else sys.exit(
+# Some nodes give PyTorch no working GPU ("CUDA unknown error", or a hang); stop now rather than after the download
+timeout 120 python -c "import torch, socket, sys; sys.exit(0) if torch.cuda.is_available() else sys.exit(
     'PyTorch sees no usable GPU on ' + socket.gethostname() + ': add it to --exclude in this script and resubmit')"
 python -u tools/run_notebook.py train_kaggle_v1.ipynb --set "MANIFEST_URL='dataset_v1_1.json'" "$@"

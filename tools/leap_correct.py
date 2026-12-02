@@ -48,6 +48,8 @@ ap.add_argument("--cache", default=os.path.join(tempfile.gettempdir(), "leap_cor
 ap.add_argument("--max-flip", type=float, default=1)
 ap.add_argument("--epochs", type=int, default=60)
 ap.add_argument("--out", default=os.path.join(ROOT, "training_results", "leap_correct", "results.json"))
+ap.add_argument("--export", help="also write Ultraleap's joints, hand frames and input features of every frame it "
+                "tracks to this .npz (for tools/leap_images.py), then stop")
 args = ap.parse_args()
 man = json.load(open(args.manifest))
 T0 = time.time()
@@ -170,6 +172,16 @@ def to_local(idx, F):  # label minus Ultraleap, in the hand frame
 
 def to_cam(idx, F, d_local):  # corrected joints, camera frame
     return L[idx] + np.einsum("nji,nkj->nki", F, d_local)
+
+
+if args.export:
+    i = np.where(has)[0]
+    Xf, Fi = features(i)
+    os.makedirs(os.path.dirname(os.path.abspath(args.export)), exist_ok=True)
+    np.savez_compressed(args.export, sess=D["sess"][i], frame=D["frame"][i].astype(np.int64),
+                        L=L[i].astype(np.float32), F=Fi.astype(np.float32), feat=Xf.astype(np.float32))
+    print(f"exported {len(i)} frames ({Xf.shape[1]} features each) to {args.export}")
+    sys.exit(0)
 
 
 def scores(idx, P):
