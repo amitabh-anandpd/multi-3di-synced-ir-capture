@@ -35,9 +35,9 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from depth import hand_joints, leap_to_unit, tracking_rows  # noqa: E402
-from fit_mano import MANO_TO_LEAP  # noqa: E402
-from stereo import Unit, rig_path  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from leap_features import features as features_of, leap21, to_cam as to_cam_of, to_local as to_local_of, train_mlp  # noqa: E402
+from stereo import Unit  # noqa: E402
 
 SMALL = ["session.json", "groups.json", "rig.json", "mano/smoothed.npz", "cam_A/tracking.csv", "cam_B/tracking.csv"]
 
@@ -50,6 +50,9 @@ ap.add_argument("--epochs", type=int, default=60)
 ap.add_argument("--out", default=os.path.join(ROOT, "training_results", "leap_correct", "results.json"))
 ap.add_argument("--export", help="also write Ultraleap's joints, hand frames and input features of every frame it "
                 "tracks to this .npz (for tools/leap_images.py), then stop")
+ap.add_argument("--save-model", help="instead of evaluating: train the MLP correction on every person in the manifest "
+                "(checkpoint chosen on their last 20 %% in time) and save it here, for tools/apply_correction.py")
+ap.add_argument("--exclude-person", help="with --save-model: leave this person out (to test apply_correction.py on them)")
 args = ap.parse_args()
 man = json.load(open(args.manifest))
 T0 = time.time()
@@ -73,35 +76,6 @@ def session_dir(s):
                 os.makedirs(os.path.dirname(rf), exist_ok=True)
                 open(rf, "wb").write(z.read(name))
     return d
-
-
-def leap21(s_dir, meta, side):
-    """frame_id (cam_A) -> (Ultraleap's 21 joints in cam_A's frame, MANO order; source 0 cam_A / 1 cam_B; row)."""
-    units = {c: Unit(meta["cameras"][c]) for c in ("cam_A", "cam_B")}
-    base = {c: (meta["calibration"][c]["right"]["extrinsic"][0][3] - meta["calibration"][c]["left"]["extrinsic"][0][3])
-            for c in ("cam_A", "cam_B")}
-    rig = json.load(open(rig_path(s_dir)))["cameras"]
-    Ra, ta = np.array(rig["cam_A"]["R"]), np.array(rig["cam_A"]["t_mm"])
-    Rb, tb = np.array(rig["cam_B"]["R"]), np.array(rig["cam_B"]["t_mm"])
-    R, t = Ra.T @ Rb, Ra.T @ (tb - ta)  # cam_B frame -> cam_A frame
-    a2b = {g["frames"]["cam_A"]: g["frames"]["cam_B"] for g in json.load(open(f"{s_dir}/groups.json"))["groups"]}
-    tr = {c: tracking_rows(f"{s_dir}/{c}") for c in ("cam_A", "cam_B")}
-
-    def get(fa):
-        for src, c, f in ((0, "cam_A", fa), (1, "cam_B", a2b.get(fa))):
-            rows = tr[c].get(f) if f is not None else None
-            if not rows:
-                continue
-            r = rows[0]  # same rule as segment.Segmenter.joints: the first hand, and it must be the right side
-            if r["type"] != side:
-                return None
-            J, _, wrist = hand_joints(r)
-            P = leap_to_unit(np.vstack([J, wrist]), units[c], base[c])
-            if c == "cam_B":
-                P = P @ R.T + t
-            return P[MANO_TO_LEAP], src, r
-        return None
-    return get
 
 
 # ---- 1. pair Ultraleap's joints with the labels, frame by frame
@@ -143,35 +117,17 @@ print(f"{len(Y)} labelled frames; {flip_ok.sum()} after the flip rule; Ultraleap
       f"{((D['src'] == 1) & use).sum()}); {time.time() - T0:.0f} s")
 
 
-# ---- 2. the hand's own frame, from Ultraleap's joints (wrist; index, middle, pinky knuckles)
-def hand_frame(P, left):
-    """(n, 3, 3) rows = axes (across the palm, wrist -> middle knuckle, palm normal), mirrored for left hands so a
-    left and a right hand in the same pose get the same local coordinates."""
-    y = P[:, 4] - P[:, 0]
-    y /= np.linalg.norm(y, axis=1, keepdims=True)
-    n = np.cross(P[:, 1] - P[:, 0], P[:, 7] - P[:, 0])
-    n[left] *= -1
-    n -= (n * y).sum(1, keepdims=True) * y
-    n /= np.linalg.norm(n, axis=1, keepdims=True)
-    x = np.cross(y, n)
-    return np.stack([x, y, n], 1)
-
-
+# ---- 2. inputs from Ultraleap's joints, in the hand's own frame (tools/leap_features.py)
 def features(idx):
-    P = L[idx]
-    F = hand_frame(P, D["left"][idx])
-    loc = np.einsum("nij,nkj->nki", F, P - P[:, :1])  # joints in the hand frame (mm)
-    return np.concatenate([loc[:, 1:].reshape(len(idx), -1) / 50, P[:, 0] / 300, F.reshape(len(idx), -1),
-                           D["left"][idx, None].astype(float), D["src"][idx, None].astype(float),
-                           np.nan_to_num(D["conf"][idx, None]), np.nan_to_num(D["pw"][idx, None]) / 80], 1), F
+    return features_of(L[idx], D["left"][idx], D["src"][idx], D["conf"][idx], D["pw"][idx])
 
 
 def to_local(idx, F):  # label minus Ultraleap, in the hand frame
-    return np.einsum("nij,nkj->nki", F, Y[idx] - L[idx])
+    return to_local_of(F, Y[idx], L[idx])
 
 
 def to_cam(idx, F, d_local):  # corrected joints, camera frame
-    return L[idx] + np.einsum("nji,nkj->nki", F, d_local)
+    return to_cam_of(L[idx], F, d_local)
 
 
 if args.export:
@@ -181,6 +137,20 @@ if args.export:
     np.savez_compressed(args.export, sess=D["sess"][i], frame=D["frame"][i].astype(np.int64),
                         L=L[i].astype(np.float32), F=Fi.astype(np.float32), feat=Xf.astype(np.float32))
     print(f"exported {len(i)} frames ({Xf.shape[1]} features each) to {args.export}")
+    sys.exit(0)
+
+if args.save_model:
+    keep = use & (D["person"] != args.exclude_person)
+    trn, val = np.where(keep & ~D["ht"])[0], np.where(keep & D["ht"])[0]
+    (Xtr, Ftr), (Xva, Fva) = features(trn), features(val)
+    people = sorted(str(p) for p in set(D["person"][keep]))
+    corr, vbest = train_mlp(Xtr, to_local(trn, Ftr).reshape(-1, 63), Xva, to_local(val, Fva).reshape(-1, 63),
+                            args.epochs)
+    corr.meta = {"manifest": man["name"], "people": people, "train_frames": int(len(trn)),
+                 "checkpoint_frames": int(len(val)), "epochs": args.epochs, "checkpoint_val_mm": round(vbest, 2),
+                 "made": time.strftime("%Y-%m-%d"), "coordinates": "cam_A rectified-left (unit) frame, mm"}
+    corr.save(args.save_model)
+    print(f"trained on {people} ({len(trn)} frames; checkpoint choice {len(val)}, {vbest:.1f} mm) -> {args.save_model}")
     sys.exit(0)
 
 
@@ -205,38 +175,8 @@ def ridge(Xtr, Ttr, lam=1.0):
 
 
 def mlp(Xtr, Ttr, Xva, Tva, epochs):
-    import torch
-    import torch.nn as nn
-    torch.manual_seed(0)
-    mx, sx = Xtr.mean(0), Xtr.std(0) + 1e-6
-    f = lambda X: torch.tensor((X - mx) / sx, dtype=torch.float32)  # noqa: E731
-    xt, tt, xv, tv = f(Xtr), torch.tensor(Ttr, dtype=torch.float32), f(Xva), torch.tensor(Tva, dtype=torch.float32)
-    net = nn.Sequential(nn.Linear(xt.shape[1], 256), nn.GELU(), nn.Dropout(0.1), nn.Linear(256, 256), nn.GELU(),
-                        nn.Dropout(0.1), nn.Linear(256, 63))
-    opt = torch.optim.AdamW(net.parameters(), 1e-3, weight_decay=1e-3)
-    spe = int(np.ceil(len(xt) / 256))
-    sched = torch.optim.lr_scheduler.OneCycleLR(opt, 2e-3, total_steps=epochs * spe)
-    loss_of = lambda o, t: (o.view(-1, 21, 3) - t.view(-1, 21, 3)).norm(dim=-1).mean()  # noqa: E731
-    best, state = 1e9, None
-    for ep in range(epochs):
-        net.train()
-        perm = torch.randperm(len(xt))
-        for b in range(spe):
-            i = perm[b * 256:(b + 1) * 256]
-            loss = loss_of(net(xt[i]), tt[i])
-            opt.zero_grad(); loss.backward(); opt.step(); sched.step()
-        net.eval()
-        with torch.no_grad():
-            v = loss_of(net(xv), tv).item()
-        if v < best:
-            best, state = v, {k: x.clone() for k, x in net.state_dict().items()}
-    net.load_state_dict(state)
-    net.eval()
-
-    def pred(X):
-        with torch.no_grad():
-            return net(f(X)).numpy()
-    return pred, best
+    corr, best = train_mlp(Xtr, Ttr, Xva, Tva, epochs)
+    return (lambda X: corr.local(X).reshape(len(X), -1)), best
 
 
 # ---- 3. leave one person out

@@ -1441,3 +1441,17 @@ results `training_results/leap_images_v1_1/<person>/leap_images_results.json`. M
 - This run's joints-only control (11.5 mm) is 0.8 mm behind `tools/leap_correct.py` (10.7 mm): the notebook's
   settings (batch 64, 30 epochs, its frame list) vs leap_correct's (batch 256, 60 epochs). leap_correct.py stays the
   reference result.
+
+## The Ultraleap correction as a tool: models/leap_correct_v2.pt + tools/apply_correction.py (2026-12-02)
+
+- `tools/leap_features.py` holds the correction's pieces (Ultraleap joints into cam_A's frame, hand frame, features,
+  network), shared by `leap_correct.py` (evaluation) and `apply_correction.py` (use). Refactor checked: the dataset v2
+  evaluation gives byte-identical results.
+- `python tools/leap_correct.py --manifest dataset_v2.json --save-model models/leap_correct_v2.pt` trains the final
+  model on all three people (28,816 frames; checkpoint chosen on 7,120 held-out-in-time frames, 9.6 mm; 0.4 MB).
+- `python tools/apply_correction.py sessions/<session>` corrects every frame Ultraleap tracks (not only the labelled
+  ones) and writes `corrected_joints.csv` (corrected + raw, 21 joints, MANO order), in cam_A's frame or with
+  `--leap-space` in cam_A's Ultraleap tracking space (round trip to tracking.csv exact to 0.005 mm).
+- End-to-end test on an unseen person (model trained with `--exclude-person P03`, applied to P03 sessions; per-frame
+  mean joint error, median): spread still 18.1 -> 11.3 mm, free fast 18.3 -> 12.2, free fast (left) 17.4 -> 10.9,
+  213020 20.4 -> 7.7; 97-100 % of frames better. Matches the leave-one-person-out evaluation.

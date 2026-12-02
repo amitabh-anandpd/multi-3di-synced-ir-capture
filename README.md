@@ -25,7 +25,8 @@ on it) has its first result that beats Ultraleap's own tracking on people the mo
 
 [`tools/leap_correct.py`](tools/leap_correct.py) takes only what Ultraleap outputs at run time (its 21 joints,
 expressed in the hand's own frame, plus left/right, confidence and palm width) and a small network predicts a
-correction for each joint. It is trained on two people and tested on the third, for each of the three (leave one
+correction for each joint. `tools/apply_correction.py` applies the trained model (`models/leap_correct_v2.pt`) to any
+recording and writes the corrected joints, in the labels' frame or in Ultraleap's own tracking space. It is trained on two people and tested on the third, for each of the three (leave one
 person out); no images, about 3 minutes on a CPU.
 
 | test person | Ultraleap | + correction | Ultraleap vs clicked joints | + correction vs clicked joints |
@@ -68,6 +69,7 @@ to make both models generalise. Details: [STATUS.md](docs/STATUS.md), last two s
 | `tools/` | checks and helpers: rig check, clicking, evaluation, packing for the Drive, pruning; `leap_correct.py` (the Ultraleap correction); `run_notebook.py` + `ada_train.sbatch` (training on the Ada cluster) |
 | `*.ipynb` | Kaggle notebooks: `fit_kaggle` (MANO fit), `train_kaggle_v1` (leave-one-person-out image model, also run on Ada), `train_kaggle` (original), `inspect_drive` |
 | `dataset_v1_1.json`, `dataset_v1.json`, `dataset.json` | the frozen training sets, and the record of every session |
+| `models/` | `leap_correct_v2.pt`: the Ultraleap correction trained on dataset v2's three people (0.4 MB), used by `tools/apply_correction.py` |
 | `training_results/` | results of each training run (`results.json`; the image model's checkpoints are on the Drive) |
 | `shapes/` | one MANO hand shape per person and hand (`P02_left.json`, ...) |
 | `units/` | each camera's stereo calibration |
@@ -86,6 +88,7 @@ python process.py --latest 6                                # pair, fuse, pack -
 python finish.py                                            # smooth, evaluate, pack -> drive_upload/<session>.zip
 python dataset.py                                           # the table of every session in the dataset
 python tools/leap_correct.py                                # Ultraleap + correction, leave one person out (CPU)
+python tools/apply_correction.py sessions/<session>         # corrected joints of any recording -> corrected_joints.csv
 ```
 
 The image model trains with `train_kaggle_v1.ipynb`, on Kaggle or on the Ada cluster (`sbatch tools/ada_train.sbatch`;
