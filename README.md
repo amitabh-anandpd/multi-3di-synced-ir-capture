@@ -43,6 +43,8 @@ regressed from the surface); the rest depends on the pose.
 
 On dataset v2 (P01's missing poses added) an ensemble of five such networks reaches **10.2 mm** (12.2 mm against the clicked joints); that is the shipped model `models/leap_correct_v2.pt`. 15 variants were compared ([STATUS.md](docs/STATUS.md)); more inputs (the second camera's tracking, neighbouring frames) did not help.
 
+**Demo:** `tools/live_correct.py` shows Ultraleap's tracking and the corrected tracking side by side, live from the camera or replaying a recording against its labels. Three replay videos, each made with a model that never saw that person, are on the project Drive under `demo/`: P02 pinches 18.1 -> 10.8 mm, P03 free movement 17.5 -> 11.9 mm, P01 wrist rotation 24.1 -> 22.2 mm (a hard pose: Ultraleap's own errors there are not the usual bias).
+
 Limits: the correction needs Ultraleap to be tracking the hand (93 % of frames). The MANO fits start from
 Ultraleap's joints and keep a weak pull towards them, so the labels are not fully independent of Ultraleap; the
 clicked joints are, and the result holds against them. Giving the correction the four IR images as well did not help (11.3 vs 11.5 mm in the same run). Three people is few: more people is the most direct way
@@ -71,7 +73,7 @@ to make both models generalise. Details: [STATUS.md](docs/STATUS.md), last two s
 | `tools/` | checks and helpers: rig check, clicking, evaluation, packing for the Drive, pruning; `leap_correct.py` (the Ultraleap correction); `run_notebook.py` + `ada_train.sbatch` (training on the Ada cluster) |
 | `*.ipynb` | Kaggle notebooks: `fit_kaggle` (MANO fit), `train_kaggle_v1` (leave-one-person-out image model, also run on Ada), `train_kaggle` (original), `inspect_drive` |
 | `dataset_v1_1.json`, `dataset_v1.json`, `dataset.json` | the frozen training sets, and the record of every session |
-| `models/` | `leap_correct_v2.pt`: the Ultraleap correction (ensemble of 5) trained on dataset v2's three people (2 MB), used by `tools/apply_correction.py` |
+| `models/` | `leap_correct_v2.pt`: the Ultraleap correction (ensemble of 5) trained on dataset v2's three people (2 MB), used by `tools/apply_correction.py` and `tools/live_correct.py`; `leap_correct_v2_without_P0x.pt`: the same without one person, for fair replays of that person |
 | `training_results/` | results of each training run (`results.json`; the image model's checkpoints are on the Drive) |
 | `shapes/` | one MANO hand shape per person and hand (`P02_left.json`, ...) |
 | `units/` | each camera's stereo calibration |
@@ -91,6 +93,8 @@ python finish.py                                            # smooth, evaluate, 
 python dataset.py                                           # the table of every session in the dataset
 python tools/leap_correct.py                                # Ultraleap + correction, leave one person out (CPU)
 python tools/apply_correction.py sessions/<session>         # corrected joints of any recording -> corrected_joints.csv
+python tools/live_correct.py                                # live demo: Ultraleap vs corrected (cam_A plugged in)
+python tools/live_correct.py --replay sessions/<session>    # the same on a recording, with its labels
 ```
 
 The image model trains with `train_kaggle_v1.ipynb`, on Kaggle or on the Ada cluster (`sbatch tools/ada_train.sbatch`;

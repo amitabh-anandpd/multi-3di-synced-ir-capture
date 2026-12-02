@@ -1491,3 +1491,17 @@ three test people, mm (lower is better):
 - **A floor at ~9-10 mm**: on held-out frames of the people it trained on the model reaches ~9.5 mm, only ~1 mm better
   than on a new person. What remains is mostly label noise and what Ultraleap's joints cannot show, not over-fitting
   to people. Past this, the levers are better labels and more people, not a bigger model.
+
+## Live demo: tools/live_correct.py (2026-12-02)
+
+- **Live** (cam_A plugged in, Ultraleap Control Panel closed): `python tools/live_correct.py`. Each tracking event of
+  cam_A -> its joints in cam_A's rectified-left frame (the stereo baseline from LeapC's calibration, as capture records
+  it) -> `models/leap_correct_v2.pt` -> drawn next to the IR image: Ultraleap red, corrected green, seen from the camera
+  (zoomed on the hand) and from the side, with the average shift. Not yet run with a camera (none connected when
+  written); the joint pipeline was checked offline: a recorded tracking row taken through the live code gives the same
+  joints as the replay path (0.0 mm difference).
+- **Replay**: `python tools/live_correct.py --replay sessions/<session> [--save video.mp4]`, with the MANO labels in blue
+  and the running error of both. For P01/P02/P03 recordings it uses `models/leap_correct_v2_without_<person>.pt`
+  (ensemble trained without that person), so what it shows is a fair test.
+- Demo videos (Drive `demo/`, git-ignored locally in `docs/demo/`): P02 right pinches 18.1 -> 10.8 mm, P03 left free
+  fast 17.5 -> 11.9 mm, P01 left wrist rotation 24.1 -> 22.2 mm (mean joint error per labelled frame).
