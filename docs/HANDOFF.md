@@ -2,7 +2,8 @@
 
 Two Ultraleap 3Di cameras record synced IR stereo of a hand; the pipeline fuses a 3D hand cloud per frame, fits MANO
 to it, and packs labelled frames into a dataset. On top of it, a small network corrects Ultraleap's own tracking:
-10.2 mm vs Ultraleap's 17.1 mm on people it never saw. **Read [REPORT.md](REPORT.md) first** (the whole project in one
+10.2 mm vs Ultraleap's 17.1 mm on people it never saw (live), and 9.98 mm for recordings when averaged with a
+point-cloud correction. **Read [REPORT.md](REPORT.md) first** (the whole project in one
 place), then this file to run anything. [STATUS.md](STATUS.md) has every measurement in order, [PLAN.md](PLAN.md) the
 milestones and what is open, [RECORD.md](RECORD.md) how to record a person and train.
 
@@ -79,7 +80,9 @@ It pairs Ultraleap's joints with the labels once (cached; `--cache` folder) from
 and camera. Other options it has were all tried (STATUS.md, "15 variants"); `--external <folder>` scores another
 model's predictions the same way.
 
-**Use it:** `python tools/apply_correction.py sessions/<session>` (-> `corrected_joints.csv`),
+**The point-cloud correction** (GPU; averaged with the above for recordings): `python tools/cloud_prep.py --pairs <leap_correct cache>/pairs_dataset_v2.json.npz` (crops), then on Ada `sbatch tools/ada_cloud.sbatch` (controlled variants, leave one person out) and `sbatch tools/ada_cloud_final.sbatch` (-> `models/cloud_correct_v2.pt`); score with `leap_correct.py --external` and compare frame by frame with `tools/compare_models.py`.
+
+**Use it:** `python tools/apply_correction.py sessions/<session>` (-> `corrected_joints.csv`; joints + cloud where the recording has a fused cloud, `--no-cloud` for joints only),
 `python tools/live_correct.py --hand right` (live, both cameras), `--replay sessions/<session>` (with labels).
 
 **Image models** (GPU): `train_kaggle_v1.ipynb` on Kaggle (Drive access through an rclone token secret, RECORD.md) or
@@ -103,6 +106,6 @@ on Ada (IIIT cluster, `ssh ada-gw1.iiit.ac.in`): `sbatch tools/ada_train.sbatch`
 
 ## Next steps
 
-1. **Record P04 and P05** (the only change that will lower the 10.2 mm; then retry the point-cloud model).
+1. **Record P04 and P05** (the only change likely to lower the 10.2 / 9.98 mm much further; then retrain both models).
 2. Retakes: P02 left grasping (required), P03 left grasping, thin wrist-rotation and grasp takes (PLAN.md).
 3. Repair the palm/back flips from clicks (`tools/click_joints.py --switches N`).

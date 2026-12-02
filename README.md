@@ -41,7 +41,7 @@ to joints clicked by hand in both cameras and triangulated. The gain is largest 
 against the clicks). About 3 mm of it is a constant shift (Ultraleap's joints sit inside the bones, MANO's are
 regressed from the surface); the rest depends on the pose.
 
-On dataset v2 (P01's missing poses added) an ensemble of five such networks reaches **10.2 mm** (12.2 mm against the clicked joints); that is the shipped model `models/leap_correct_v2.pt`. 15 variants were compared ([STATUS.md](docs/STATUS.md)); more inputs (the second camera's tracking, neighbouring frames) did not help.
+On dataset v2 (P01's missing poses added) an ensemble of five such networks reaches **10.2 mm** (12.2 mm against the clicked joints); that is the live model `models/leap_correct_v2.pt`. For recordings, averaging it with a second ensemble that also reads the fused point cloud (`models/cloud_correct_v2.pt`) gives the best result: **9.98 mm** (12.1 mm against the clicks), better for every person; `tools/apply_correction.py` does this by default. 15 variants were compared ([STATUS.md](docs/STATUS.md)); more inputs (the second camera's tracking, neighbouring frames) did not help.
 
 **Demo:** `tools/live_correct.py` shows Ultraleap's tracking and the corrected tracking side by side, live from the camera or replaying a recording against its labels. Three replay videos, each made with a model that never saw that person, are on the project Drive under `demo/`: P02 pinches 18.1 -> 10.8 mm, P03 free movement 17.5 -> 11.9 mm, P01 wrist rotation 24.1 -> 22.2 mm (a hard pose: Ultraleap's own errors there are not the usual bias).
 

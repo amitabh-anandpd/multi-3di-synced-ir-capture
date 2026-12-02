@@ -1,0 +1,490 @@
+{
+ "models": [
+  "ensemble",
+  "cloud_ens",
+  "blend"
+ ],
+ "frames": 35936,
+ "rows": [
+  {
+   "person": "P01",
+   "pose": "(all)",
+   "frames": 11726,
+   "sessions": 24,
+   "ultraleap": 17.6,
+   "ensemble": 12.16,
+   "cloud_ens": 11.97,
+   "blend": 11.91,
+   "diff_median": -0.24,
+   "last_better": 0.717
+  },
+  {
+   "person": "P02",
+   "pose": "(all)",
+   "frames": 12023,
+   "sessions": 23,
+   "ultraleap": 18.55,
+   "ensemble": 11.57,
+   "cloud_ens": 11.6,
+   "blend": 11.39,
+   "diff_median": -0.18,
+   "last_better": 0.63
+  },
+  {
+   "person": "P03",
+   "pose": "(all)",
+   "frames": 12187,
+   "sessions": 22,
+   "ultraleap": 19.04,
+   "ensemble": 12.27,
+   "cloud_ens": 12.06,
+   "blend": 11.89,
+   "diff_median": -0.41,
+   "last_better": 0.751
+  },
+  {
+   "person": "all",
+   "pose": "(all)",
+   "frames": 35936,
+   "sessions": 69,
+   "ultraleap": 18.42,
+   "ensemble": 12.0,
+   "cloud_ens": 11.87,
+   "blend": 11.72,
+   "diff_median": -0.28,
+   "last_better": 0.699
+  },
+  {
+   "person": "P01",
+   "pose": "fist still",
+   "frames": 297,
+   "sessions": 1,
+   "ultraleap": 21.92,
+   "ensemble": 17.29,
+   "cloud_ens": 16.07,
+   "blend": 16.44,
+   "diff_median": -0.87,
+   "last_better": 0.936
+  },
+  {
+   "person": "P02",
+   "pose": "fist still",
+   "frames": 499,
+   "sessions": 2,
+   "ultraleap": 21.1,
+   "ensemble": 8.48,
+   "cloud_ens": 6.97,
+   "blend": 7.33,
+   "diff_median": -1.0,
+   "last_better": 0.824
+  },
+  {
+   "person": "P03",
+   "pose": "fist still",
+   "frames": 557,
+   "sessions": 2,
+   "ultraleap": 25.21,
+   "ensemble": 17.9,
+   "cloud_ens": 16.57,
+   "blend": 16.87,
+   "diff_median": -0.88,
+   "last_better": 0.948
+  },
+  {
+   "person": "all",
+   "pose": "fist still",
+   "frames": 1353,
+   "sessions": 5,
+   "ultraleap": 21.74,
+   "ensemble": 16.3,
+   "cloud_ens": 15.79,
+   "blend": 15.61,
+   "diff_median": -0.9,
+   "last_better": 0.899
+  },
+  {
+   "person": "P01",
+   "pose": "grasping object",
+   "frames": 726,
+   "sessions": 2,
+   "ultraleap": 19.22,
+   "ensemble": 18.07,
+   "cloud_ens": 17.22,
+   "blend": 17.33,
+   "diff_median": -0.71,
+   "last_better": 0.824,
+   "thumb tip": {
+    "ultraleap": 29.2,
+    "ensemble": 27.9,
+    "cloud_ens": 28.9,
+    "blend": 28.4
+   },
+   "index tip": {
+    "ultraleap": 20.9,
+    "ensemble": 21.4,
+    "cloud_ens": 20.9,
+    "blend": 21.0
+   }
+  },
+  {
+   "person": "P02",
+   "pose": "grasping object",
+   "frames": 51,
+   "sessions": 1,
+   "ultraleap": 21.31,
+   "ensemble": 18.42,
+   "cloud_ens": 17.68,
+   "blend": 18.08,
+   "diff_median": -0.33,
+   "last_better": 0.863,
+   "thumb tip": {
+    "ultraleap": 42.7,
+    "ensemble": 33.3,
+    "cloud_ens": 35.7,
+    "blend": 33.6
+   },
+   "index tip": {
+    "ultraleap": 19.2,
+    "ensemble": 16.6,
+    "cloud_ens": 16.9,
+    "blend": 17.0
+   }
+  },
+  {
+   "person": "P03",
+   "pose": "grasping object",
+   "frames": 211,
+   "sessions": 1,
+   "ultraleap": 23.9,
+   "ensemble": 16.59,
+   "cloud_ens": 14.79,
+   "blend": 15.36,
+   "diff_median": -1.42,
+   "last_better": 0.858,
+   "thumb tip": {
+    "ultraleap": 55.5,
+    "ensemble": 49.0,
+    "cloud_ens": 37.4,
+    "blend": 41.7
+   },
+   "index tip": {
+    "ultraleap": 23.1,
+    "ensemble": 15.5,
+    "cloud_ens": 12.8,
+    "blend": 13.3
+   }
+  },
+  {
+   "person": "all",
+   "pose": "grasping object",
+   "frames": 988,
+   "sessions": 4,
+   "ultraleap": 20.61,
+   "ensemble": 17.59,
+   "cloud_ens": 16.62,
+   "blend": 16.82,
+   "diff_median": -0.78,
+   "last_better": 0.833,
+   "thumb tip": {
+    "ultraleap": 34.5,
+    "ensemble": 31.2,
+    "cloud_ens": 30.5,
+    "blend": 30.5
+   },
+   "index tip": {
+    "ultraleap": 21.2,
+    "ensemble": 19.0,
+    "cloud_ens": 18.7,
+    "blend": 19.2
+   }
+  },
+  {
+   "person": "P01",
+   "pose": "wrist rotation",
+   "frames": 618,
+   "sessions": 2,
+   "ultraleap": 24.3,
+   "ensemble": 21.79,
+   "cloud_ens": 22.41,
+   "blend": 21.73,
+   "diff_median": 0.12,
+   "last_better": 0.437
+  },
+  {
+   "person": "P02",
+   "pose": "wrist rotation",
+   "frames": 721,
+   "sessions": 1,
+   "ultraleap": 21.13,
+   "ensemble": 16.43,
+   "cloud_ens": 16.97,
+   "blend": 16.46,
+   "diff_median": 0.17,
+   "last_better": 0.398
+  },
+  {
+   "person": "P03",
+   "pose": "wrist rotation",
+   "frames": 551,
+   "sessions": 1,
+   "ultraleap": 20.75,
+   "ensemble": 19.12,
+   "cloud_ens": 19.92,
+   "blend": 19.38,
+   "diff_median": 0.03,
+   "last_better": 0.49
+  },
+  {
+   "person": "all",
+   "pose": "wrist rotation",
+   "frames": 1890,
+   "sessions": 4,
+   "ultraleap": 21.6,
+   "ensemble": 18.09,
+   "cloud_ens": 19.08,
+   "blend": 18.25,
+   "diff_median": 0.12,
+   "last_better": 0.438
+  },
+  {
+   "person": "P01",
+   "pose": "point still",
+   "frames": 294,
+   "sessions": 1,
+   "ultraleap": 18.27,
+   "ensemble": 14.84,
+   "cloud_ens": 13.19,
+   "blend": 13.81,
+   "diff_median": -0.99,
+   "last_better": 0.976
+  },
+  {
+   "person": "P02",
+   "pose": "point still",
+   "frames": 721,
+   "sessions": 2,
+   "ultraleap": 19.09,
+   "ensemble": 15.12,
+   "cloud_ens": 14.24,
+   "blend": 14.51,
+   "diff_median": -0.69,
+   "last_better": 0.601
+  },
+  {
+   "person": "P03",
+   "pose": "point still",
+   "frames": 277,
+   "sessions": 1,
+   "ultraleap": 20.19,
+   "ensemble": 18.48,
+   "cloud_ens": 18.51,
+   "blend": 18.19,
+   "diff_median": -0.39,
+   "last_better": 0.96
+  },
+  {
+   "person": "all",
+   "pose": "point still",
+   "frames": 1292,
+   "sessions": 4,
+   "ultraleap": 18.95,
+   "ensemble": 15.48,
+   "cloud_ens": 14.39,
+   "blend": 14.67,
+   "diff_median": -0.64,
+   "last_better": 0.763
+  },
+  {
+   "person": "P01",
+   "pose": "edge of view",
+   "frames": 1146,
+   "sessions": 2,
+   "ultraleap": 16.34,
+   "ensemble": 11.32,
+   "cloud_ens": 11.41,
+   "blend": 11.08,
+   "diff_median": -0.3,
+   "last_better": 0.731
+  },
+  {
+   "person": "P02",
+   "pose": "edge of view",
+   "frames": 826,
+   "sessions": 2,
+   "ultraleap": 19.95,
+   "ensemble": 19.28,
+   "cloud_ens": 19.47,
+   "blend": 18.62,
+   "diff_median": -0.58,
+   "last_better": 0.648
+  },
+  {
+   "person": "P03",
+   "pose": "edge of view",
+   "frames": 601,
+   "sessions": 1,
+   "ultraleap": 16.04,
+   "ensemble": 12.5,
+   "cloud_ens": 12.45,
+   "blend": 11.91,
+   "diff_median": -0.52,
+   "last_better": 0.697
+  },
+  {
+   "person": "all",
+   "pose": "edge of view",
+   "frames": 2573,
+   "sessions": 5,
+   "ultraleap": 17.17,
+   "ensemble": 15.2,
+   "cloud_ens": 14.33,
+   "blend": 14.48,
+   "diff_median": -0.38,
+   "last_better": 0.696
+  },
+  {
+   "person": "P01",
+   "pose": "pinch still",
+   "frames": 288,
+   "sessions": 1,
+   "ultraleap": 18.34,
+   "ensemble": 12.65,
+   "cloud_ens": 12.93,
+   "blend": 12.73,
+   "diff_median": 0.05,
+   "last_better": 0.312,
+   "thumb tip": {
+    "ultraleap": 28.9,
+    "ensemble": 12.7,
+    "cloud_ens": 12.1,
+    "blend": 12.0
+   },
+   "index tip": {
+    "ultraleap": 20.3,
+    "ensemble": 17.7,
+    "cloud_ens": 15.6,
+    "blend": 16.6
+   }
+  },
+  {
+   "person": "P02",
+   "pose": "pinch still",
+   "frames": 541,
+   "sessions": 2,
+   "ultraleap": 19.34,
+   "ensemble": 10.35,
+   "cloud_ens": 10.94,
+   "blend": 10.47,
+   "diff_median": 0.01,
+   "last_better": 0.497,
+   "thumb tip": {
+    "ultraleap": 27.3,
+    "ensemble": 12.0,
+    "cloud_ens": 12.0,
+    "blend": 11.9
+   },
+   "index tip": {
+    "ultraleap": 31.5,
+    "ensemble": 22.0,
+    "cloud_ens": 22.8,
+    "blend": 22.4
+   }
+  },
+  {
+   "person": "P03",
+   "pose": "pinch still",
+   "frames": 568,
+   "sessions": 2,
+   "ultraleap": 15.97,
+   "ensemble": 9.89,
+   "cloud_ens": 9.79,
+   "blend": 9.7,
+   "diff_median": -0.07,
+   "last_better": 0.537,
+   "thumb tip": {
+    "ultraleap": 33.1,
+    "ensemble": 19.6,
+    "cloud_ens": 21.0,
+    "blend": 20.2
+   },
+   "index tip": {
+    "ultraleap": 20.8,
+    "ensemble": 22.4,
+    "cloud_ens": 26.2,
+    "blend": 24.4
+   }
+  },
+  {
+   "person": "all",
+   "pose": "pinch still",
+   "frames": 1397,
+   "sessions": 5,
+   "ultraleap": 18.34,
+   "ensemble": 10.26,
+   "cloud_ens": 11.01,
+   "blend": 10.44,
+   "diff_median": 0.02,
+   "last_better": 0.475,
+   "thumb tip": {
+    "ultraleap": 29.1,
+    "ensemble": 17.3,
+    "cloud_ens": 17.6,
+    "blend": 17.5
+   },
+   "index tip": {
+    "ultraleap": 28.0,
+    "ensemble": 21.7,
+    "cloud_ens": 23.2,
+    "blend": 22.4
+   }
+  },
+  {
+   "person": "P01",
+   "pose": "free fast",
+   "frames": 1879,
+   "sessions": 2,
+   "ultraleap": 15.78,
+   "ensemble": 10.13,
+   "cloud_ens": 10.0,
+   "blend": 9.8,
+   "diff_median": -0.16,
+   "last_better": 0.675
+  },
+  {
+   "person": "P02",
+   "pose": "free fast",
+   "frames": 2169,
+   "sessions": 2,
+   "ultraleap": 17.0,
+   "ensemble": 10.04,
+   "cloud_ens": 10.17,
+   "blend": 9.93,
+   "diff_median": -0.1,
+   "last_better": 0.603
+  },
+  {
+   "person": "P03",
+   "pose": "free fast",
+   "frames": 2495,
+   "sessions": 2,
+   "ultraleap": 17.85,
+   "ensemble": 11.55,
+   "cloud_ens": 11.08,
+   "blend": 11.12,
+   "diff_median": -0.51,
+   "last_better": 0.837
+  },
+  {
+   "person": "all",
+   "pose": "free fast",
+   "frames": 6543,
+   "sessions": 6,
+   "ultraleap": 17.05,
+   "ensemble": 10.72,
+   "cloud_ens": 10.44,
+   "blend": 10.38,
+   "diff_median": -0.25,
+   "last_better": 0.713
+  }
+ ]
+}

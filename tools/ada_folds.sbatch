@@ -19,7 +19,7 @@
 #SBATCH --cpus-per-task=10
 #SBATCH --mem=110G
 #SBATCH --time=08:00:00
-#SBATCH --exclude=gnode011,gnode012,gnode066,gnode069   # 2026-12-02: no usable GPU or hung (see ada_train.sbatch)
+#SBATCH --exclude=gnode011,gnode012,gnode042,gnode066,gnode069   # 2026-12-02: no usable GPU or hung (042: CUDA unknown error)
 #SBATCH --output=logs/ada_folds_%j.log
 
 set -euo pipefail

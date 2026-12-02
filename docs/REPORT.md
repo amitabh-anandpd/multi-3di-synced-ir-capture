@@ -12,13 +12,14 @@ labels are **10.6 mm** from joints clicked by hand in both cameras, where Ultral
 
 On top of that dataset, a small network learns to **correct Ultraleap's tracking**. Tested on people it never saw,
 it brings Ultraleap from **17.1 to 10.2 mm** from the labels (−40 %), and from **19.1 to 12.2 mm** from the
-hand-clicked joints, which never involved Ultraleap or the training. It is better for every person and, on the
+hand-clicked joints, which never involved Ultraleap or the training. For recordings, averaging it with a second correction that also reads the fused point cloud lowers this to **9.98 mm** (12.1 mm against the clicks), better for every person. It is better for every person and, on the
 median, for every one of the 13 poses (least for grasping an object: 69 % of frames better), runs in about 1 ms per
 frame, and works live (`tools/live_correct.py`).
 
 A model that predicts the hand from the infrared images alone does not get there (32.7 mm against Ultraleap's 18.9 mm
-on the same metric), and neither the images nor the point cloud improve the correction: with three people, every
-richer input is memorised rather than learned. More people is the next step.
+on the same metric). Fed into the correction as extra inputs, the images and the point cloud are memorised rather
+than learned with three people; the point cloud helps only as a second, separate model averaged with the first (above).
+More people is the next step.
 
 ## 1. Setup
 
@@ -147,22 +148,37 @@ people; the reference single network is 10.45 mm, the shipped ensemble 10.20.
 | training only on labels far from flips; robust loss; smoothing | 10.68 / 10.76 / 10.34 | within noise |
 | mirror augmentation (a left hand mirrored = a right hand) | 10.80 | partly transfers (17.1 → 14.7 on right hands from left data alone) but hurts with the real data |
 | averaging both cameras' corrected hands, live | 13.1 vs 10.8 for cam_A alone | the camera seeing the back of the hand is much worse |
-| **ensemble of 5 + more regularisation** | **10.20** | **kept** |
+| **ensemble of 5 + more regularisation** | **10.20** | **kept** (the live model; averaged with the cloud ensemble for recordings: 9.98, section 3.4) |
 
 The common thread: on held-out frames of the training people every model reaches ~9–10 mm, and on a new person only
 ~1 mm worse. What remains is label noise and what Ultraleap's joints cannot show. Inputs that could show more (images,
 clouds, a second view) need more than three people to generalise.
 
-**Conclusion on richer inputs.** Adding the stereo-derived point cloud gives consistent improvements on curled
-hands (fist, and in the same direction on grasping) but does not improve overall subject-independent accuracy with
-three participants. The joints-only residual correction therefore remains the preferred model; a point-cloud
-refinement for difficult poses is a direction to evaluate once more participants are recorded (PLAN.md).
+### 3.4 Two-stage: joints correction + point-cloud correction (best, for recordings)
+
+On Ada at full settings (512 points per step, 40 epochs; `tools/ada_cloud.sbatch`), a five-network cloud ensemble
+ties the joints ensemble (10.19 vs 10.20 mm) but makes different errors: better on grasp, point, edge of view and
+fist, worse on wrist rotation and finger pose. A smaller network or stronger augmentation did not help (10.81,
+10.69). **Averaging the two ensembles beats both on every headline measure and for every person:**
+
+| | P01 | P02 | P03 | mean | mean metric | wrist-rel | vs clicks |
+|---|---|---|---|---|---|---|---|
+| joints ensemble (live model) | 10.9 | 9.2 | 10.5 | 10.20 | 12.35 | 11.25 | 12.24 |
+| cloud ensemble | 10.8 | 9.2 | 10.6 | 10.19 | 12.39 | 11.45 | 12.40 |
+| **average of both** | **10.7** | **8.9** | **10.3** | **9.98** | **12.16** | **11.18** | **12.14** |
+
+Frame by frame it is better in 70 % of frames and in 53 of the 69 test sessions; fist −0.9 mm, grasping −0.8, point
+−0.6, edge −0.4; wrist rotation and pinch unchanged. It needs the fused cloud, so it is used for recordings
+(`tools/apply_correction.py`, default; the cloud adjustment is interpolated between the fused frames, with no added
+jitter), while live mode keeps the joints-only correction (the cloud would need stereo depth and fusion per frame).
+With three people, the cloud on its own still over-fits; combined with the joints model, its errors on curled hands
+are what it adds.
 
 ## 4. Using it
 
 | tool | what it does |
 |---|---|
-| `tools/apply_correction.py <session>` | corrects every frame of a recording → `corrected_joints.csv` (raw and corrected, cam_A's frame or Ultraleap's own coordinates) |
+| `tools/apply_correction.py <session>` | corrects every frame of a recording → `corrected_joints.csv` (raw and corrected, cam_A's frame or Ultraleap's own coordinates); joints + point-cloud blend where the recording has a fused cloud |
 | `tools/live_correct.py` | live demo: Ultraleap (red) and the model's output (green) side by side, from the camera and from the side |
 | `tools/live_correct.py --replay <session>` | the same on a recording, with the label (blue); uses a model that never saw that person |
 

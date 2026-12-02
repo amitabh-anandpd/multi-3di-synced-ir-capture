@@ -16,7 +16,7 @@
 #SBATCH --cpus-per-task=10
 #SBATCH --mem=60G
 #SBATCH --time=12:00:00
-#SBATCH --exclude=gnode011,gnode012,gnode066,gnode069   # 2026-12-02: CUDA unknown error (011/066 at start, 069 mid-run); 012 hung at nvidia-smi
+#SBATCH --exclude=gnode011,gnode012,gnode042,gnode066,gnode069   # 2026-12-02: CUDA unknown error (011/066 at start, 069 mid-run); 012 hung at nvidia-smi
 #SBATCH --output=logs/ada_train_%j.log
 
 set -euo pipefail

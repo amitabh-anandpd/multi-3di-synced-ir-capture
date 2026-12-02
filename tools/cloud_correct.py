@@ -20,11 +20,11 @@ import time
 
 import numpy as np
 import torch
-import torch.nn as nn
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+from cloud_model import CloudNet  # noqa: E402
 from leap_features import features, to_cam, to_local  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -35,6 +35,8 @@ ap.add_argument("--epochs", type=int, default=40)
 ap.add_argument("--batch", type=int, default=128)
 ap.add_argument("--points", type=int, default=512, help="points sampled per frame per step")
 ap.add_argument("--ensemble", type=int, default=1)
+ap.add_argument("--small", action="store_true", help="a smaller point network (32-64-128, head 256): less capacity to memorise the training people")
+ap.add_argument("--aug-strong", action="store_true", help="training jitter 4 mm (not 2) and, for 30 %% of frames, one camera's points dropped (as when only one camera sees part of the hand)")
 ap.add_argument("--no-leap-features", action="store_true", help="ablation: the cloud only (in Ultraleap's hand frame)")
 ap.add_argument("--out", default=os.path.join(ROOT, "training_results", "cloud"))
 ap.add_argument("--max-flip", type=float, default=1)
@@ -63,33 +65,18 @@ print(f"{dev}; {use.sum()} usable frames with Ultraleap and a cloud, {Z['k']} po
       f"(median {int(np.median(Z['n_crop'][has]))} in the crop); {time.time() - T0:.0f} s", flush=True)
 
 
-class CloudNet(nn.Module):
-    def __init__(self, n_feat, leap=True):
-        super().__init__()
-        self.leap = leap
-        self.point = nn.Sequential(nn.Conv1d(4, 64, 1), nn.GELU(), nn.Conv1d(64, 128, 1), nn.GELU(),
-                                   nn.Conv1d(128, 256, 1))
-        w = 512
-        if leap:
-            self.feat = nn.Sequential(nn.Linear(n_feat, 256), nn.GELU(), nn.Linear(256, 256), nn.GELU())
-            w += 256
-        self.head = nn.Sequential(nn.Dropout(0.2), nn.Linear(w, 512), nn.GELU(), nn.Linear(512, 63))
-        nn.init.zeros_(self.head[-1].weight)
-        nn.init.zeros_(self.head[-1].bias)
-
-    def forward(self, p, f):  # p (n, 4, k): xyz in the hand frame /100 + camera; f (n, n_feat) scaled features
-        g = self.point(p)
-        h = torch.cat([g.max(2).values, g.mean(2)], 1)
-        if self.leap:
-            h = torch.cat([h, self.feat(f)], 1)
-        return self.head(h).view(-1, 21, 3) * 10  # mm, hand frame
-
-
 def batch(rows, mx, sx, train):
     k = args.points
     if train:  # a random subset of each frame's points, jittered
         sel = np.random.randint(0, PTS.shape[1], (len(rows), k))
-        p = PTS[rows[:, None], sel].astype(np.float32) + np.random.normal(0, 0.02, (len(rows), k, 3)).astype(np.float32)
+        if args.aug_strong:  # 30 % of frames: only one camera's points (resampled from that camera), when it has some
+            cams = CAM[rows]
+            for i in np.where(np.random.rand(len(rows)) < 0.3)[0]:
+                keep = np.where(cams[i] == np.random.randint(2))[0]
+                if len(keep) >= 32:
+                    sel[i] = keep[np.random.randint(0, len(keep), k)]
+        sd = 0.04 if args.aug_strong else 0.02  # /100 units: 4 or 2 mm
+        p = PTS[rows[:, None], sel].astype(np.float32) + np.random.normal(0, sd, (len(rows), k, 3)).astype(np.float32)
         c = CAM[rows[:, None], sel].astype(np.float32)
     else:  # fixed: every other stored point
         p = PTS[rows][:, ::max(1, PTS.shape[1] // k)][:, :k].astype(np.float32)
@@ -103,7 +90,7 @@ def train(trn, val, seed):
     torch.manual_seed(seed)
     np.random.seed(seed)
     mx, sx = X[trn].mean(0), X[trn].std(0) + 1e-6
-    net = CloudNet(X.shape[1], not args.no_leap_features).to(dev)
+    net = CloudNet(X.shape[1], not args.no_leap_features, args.small).to(dev)
     opt = torch.optim.AdamW(net.parameters(), 1e-3, weight_decay=1e-2)
     spe = int(np.ceil(len(trn) / args.batch))
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, 1e-3, total_steps=args.epochs * spe)
@@ -141,7 +128,7 @@ if args.save_model:
     nets = [train(trn, val, k) for k in range(args.ensemble)]
     torch.save({"models": [n.state_dict() for n, *_ in nets], "feat_mean": torch.tensor(nets[0][1]),
                 "feat_std": torch.tensor(nets[0][2]), "points": args.points, "k": int(Z["k"]), "crop": float(Z["crop"]),
-                "leap_features": not args.no_leap_features,
+                "leap_features": not args.no_leap_features, "small": args.small, "aug_strong": args.aug_strong,
                 "meta": {"people": sorted(str(p) for p in set(person[use])), "epochs": args.epochs,
                          "val_mm": [round(float(b), 2) for *_, b in nets]}}, args.save_model)
     print(f"saved {args.save_model}")

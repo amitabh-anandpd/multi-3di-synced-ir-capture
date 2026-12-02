@@ -1574,3 +1574,31 @@ minus the single joints-only network (the like-for-like control: both one networ
 - Per frame, cloud and single network tie overall (12.2 vs 12.2); the 10.60 vs 10.45 headline gap is mostly how
   sessions are aggregated (median per session of per-frame medians). The 5-network ensemble stays best.
 - The cloud run used 1,024 stored points per frame but 256 sampled per training step, 25 epochs, CPU.
+
+## Point cloud on Ada: controlled runs, and the blend that beats the shipped model (2026-12-02)
+
+Ada job 112525 (gnode055, 3 × RTX 2080 Ti, 15 min; `tools/ada_cloud.sbatch`, logs `logs/ada_cloud_112525*.log`): the
+controlled runs of PLAN.md on dataset v2, one GPU per held-out person, full settings (512 points per step, 40 epochs).
+Scored like the shipped model (`leap_correct.py --external`; `training_results/cloud/ada_<variant>/scored.json`):
+
+| model | median metric | mean metric | wrist-rel | vs clicks | fist | grasp | wrist rot. | point | edge |
+|---|---|---|---|---|---|---|---|---|---|
+| joints only, ensemble of 5 (shipped until now) | 10.20 | 12.35 | 11.25 | 12.24 | 16.3 | 17.6 | 18.1 | 15.5 | 15.2 |
+| cloud, one network | 10.50 | 12.85 | 11.74 | 12.85 | 16.1 | 18.1 | 20.1 | 14.1 | 15.4 |
+| cloud, smaller network (`--small`) | 10.81 | 13.15 | 12.20 | 12.48 | 16.4 | 17.7 | 19.7 | 16.6 | 15.1 |
+| cloud, stronger augmentation (`--aug-strong`) | 10.69 | 13.09 | 12.16 | 12.64 | 16.1 | 18.3 | 20.3 | 15.2 | 15.4 |
+| cloud, small + strong augmentation | 11.04 | 13.42 | 12.22 | 12.55 | 16.6 | 18.1 | 20.0 | 15.9 | 15.5 |
+| cloud, ensemble of 5 | 10.19 | 12.39 | 11.45 | 12.40 | 15.8 | **16.6** | 19.1 | **14.4** | **14.3** |
+| **average of the joints and cloud ensembles** | **9.98** | **12.16** | **11.18** | **12.14** | **15.6** | 16.8 | 18.2 | 14.7 | 14.5 |
+
+- **Less capacity and stronger augmentation do not help** (both worse): the cloud model's limit is the number of
+  people, not its size or robustness.
+- **The two ensembles make different errors** (cloud: grasp, point, edge, fist; joints: wrist rotation, finger pose),
+  so their **average beats both on every headline measure, for every person** (P01 10.9 -> 10.7, P02 9.2 -> 8.9, P03
+  10.5 -> 10.3), including the hand clicks (12.24 -> 12.14). Frame by frame (`tools/compare_models.py`,
+  `logs/compare_blend_20261202.log`): better in 70 % of frames, in 53 of the 69 test sessions (median session -0.27 mm,
+  worst +0.70); fist -0.9 (90 % of frames), grasp -0.8 (83 %), point -0.6, edge -0.4; wrist rotation and pinch tie.
+- **Adopted, as the two-stage system of PLAN.md**: for recordings, the joints correction averaged with the cloud
+  correction wherever the recording has a fused cloud (`tools/apply_correction.py`, default; models
+  `models/leap_correct_v2.pt` + `models/cloud_correct_v2.pt`, the latter trained on all three people on Ada, job
+  112559). Live stays joints-only (the cloud needs stereo depth and fusion every frame).

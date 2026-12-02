@@ -8,7 +8,8 @@ units/<serial>.json). Per cam_A frame where Ultraleap tracks the hand: cam_A's o
 with the rig, and only when Ultraleap calls the hand the right side (--hand; else dataset.json's row for the session,
 else the side cam_A reports most often).
 
-Writes a CSV (default <session>/corrected_joints.csv): frame_id, source (cam_A / cam_B), then the 21 corrected joints
+Writes a CSV (default <session>/corrected_joints.csv): frame_id, source (cam_A / cam_B), method (joints, or
+joints+cloud where the recording's fused cloud is used too: the best model, see --cloud-model), then the 21 corrected joints
 (MANO order: wrist, index1..3, middle1..3, pinky1..3, ring1..3, thumb1..3, then the five tips) as <joint>_x/_y/_z, and
 Ultraleap's own as raw_<joint>_x/_y/_z. Millimetres, in cam_A's rectified-left frame (the frame of the MANO labels), or
 with --leap-space in cam_A's Ultraleap tracking space (the axes and origin of tracking.csv).
@@ -42,6 +43,11 @@ ap.add_argument("session")
 ap.add_argument("--hand", choices=["left", "right"])
 ap.add_argument("--model", default=os.path.join(ROOT, "models", "leap_correct_v2.pt"))
 ap.add_argument("--out", help="CSV to write (default <session>/corrected_joints.csv)")
+ap.add_argument("--cloud-model", default=os.path.join(ROOT, "models", "cloud_correct_v2.pt"),
+                help="point-cloud ensemble; where the recording has a fused cloud (fused/hands.npz) for a frame, the "
+                     "result is the average of both corrections (the best model: 9.98 vs 10.20 mm on people never "
+                     "trained on, docs/STATUS.md)")
+ap.add_argument("--no-cloud", action="store_true", help="joints-only correction everywhere (as live)")
 ap.add_argument("--leap-space", action="store_true", help="write cam_A's Ultraleap tracking space, not cam_A's frame")
 args = ap.parse_args()
 
@@ -75,6 +81,50 @@ if cfg.get("second_view") or cfg.get("window"):
 X, F = features(P, np.full(len(P), side == "left"), np.array(src), np.array(conf), np.array(pw),
                scale=cfg.get("scale", False), pose_only=cfg.get("pose_only", False))
 C = corr.apply(P, F, X)
+method = np.array(["joints"] * len(fr), dtype=object)
+cloud_file = f"{s}/fused/hands.npz"
+if not args.no_cloud and os.path.exists(args.cloud_model) and os.path.exists(cloud_file):
+    from cloud_model import CloudCorrection
+    from leap_features import to_cam
+    cc = CloudCorrection(args.cloud_model)
+    zc = np.load(cloud_file)
+    c_pts, c_cam, c_off = zc["points"], zc["camera"], zc["offsets"]  # read once: indexing zc[...] re-reads the file
+    where = {int(f): i for i, f in enumerate(zc["frames"][:, 0])}
+    idx, pts, cams = [], [], []
+    for i, f in enumerate(fr):
+        j = where.get(f)
+        if j is None:
+            continue
+        o0, o1 = c_off[j], c_off[j + 1]
+        got = cc.crop(c_pts[o0:o1].astype(np.float64), c_cam[o0:o1], P[i])
+        if got is not None:
+            idx.append(i); pts.append(got[0]); cams.append(got[1])
+    if idx:
+        idx = np.array(idx)
+        dl = np.concatenate([cc.local(X[idx[b:b + 256]], F[idx[b:b + 256]], np.array(pts[b:b + 256]),
+                                      np.array(cams[b:b + 256])) for b in range(0, len(idx), 256)])
+        # the blend: average of the two corrections. Fused clouds exist on every 2nd-3rd frame only, so the cloud's
+        # adjustment (half its correction minus the joints' one, in the hand frame) is interpolated over the frames in
+        # between (gaps up to MAX_GAP frames): every frame gets the blend, without jumping between methods
+        MAX_GAP = 10
+        adj = (dl - corr.local(X[idx])) / 2  # (m, 21, 3), hand frame
+        fa = np.array(fr)
+        fi = fa[idx]
+        near = np.abs(fa[:, None] - fi[None]).min(1) <= MAX_GAP // 2
+        gap_ok = near & (fa >= fi[0]) & (fa <= fi[-1])
+        A = np.zeros((len(fa), 21, 3))
+        for jt in range(21):
+            for ax in range(3):
+                A[:, jt, ax] = np.interp(fa, fi, adj[:, jt, ax])
+        C[gap_ok] = to_cam(C[gap_ok], F[gap_ok], A[gap_ok])
+        method[gap_ok] = "joints+cloud (interpolated)"
+        method[idx] = "joints+cloud"
+    print(f"point cloud: {len(idx)} of {len(fr)} frames have a fused cloud; joints + cloud on "
+          f"{np.sum(method != 'joints')} (between cloud frames interpolated), joints only on the rest "
+          f"({os.path.basename(args.cloud_model)}, trained on {cc.meta.get('people')})")
+elif not args.no_cloud:
+    print("joints-only correction: " + ("no fused cloud in this recording" if not os.path.exists(cloud_file)
+                                       else f"{args.cloud_model} not found"))
 print(f"{name}: {side} hand, Ultraleap tracks {len(fr)} frames (cam_A {src.count(0)}, cam_B {src.count(1)}); "
       f"model {os.path.basename(args.model)} (trained on {corr.meta.get('people')}, {corr.meta.get('manifest')})")
 
@@ -98,9 +148,9 @@ if args.leap_space:  # inverse of depth.leap_to_unit for cam_A: (x, y, z)_unit =
 out = args.out or f"{s}/corrected_joints.csv"
 with open(out, "w", newline="") as fh:
     w = csv.writer(fh)
-    w.writerow(["frame_id", "source"] + [f"{j}_{a}" for j in JOINTS for a in "xyz"]
+    w.writerow(["frame_id", "source", "method"] + [f"{j}_{a}" for j in JOINTS for a in "xyz"]
                + [f"raw_{j}_{a}" for j in JOINTS for a in "xyz"])
     for i, f in enumerate(fr):
-        w.writerow([f, ("cam_A", "cam_B")[src[i]]] + [f"{v:.2f}" for v in C[i].ravel()]
+        w.writerow([f, ("cam_A", "cam_B")[src[i]], method[i]] + [f"{v:.2f}" for v in C[i].ravel()]
                    + [f"{v:.2f}" for v in P[i].ravel()])
 print(f"wrote {out} ({'cam_A Ultraleap tracking space' if args.leap_space else 'cam_A rectified-left frame'}, mm)")
