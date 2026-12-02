@@ -348,7 +348,7 @@ Rules learned, which every later step follows:
 
 1. **Live demo with the camera** (2 min): `python tools/live_correct.py` with cam_A plugged in. Built and checked
    offline; reading from the camera itself not yet run.
-2. **P4/P5: P04 and P05**, each one sitting with the frozen protocol (P4 above), then `process.py`, one Kaggle fit,
+2. **P4/P5: P04 and P05**, each one sitting with the frozen protocol (P4 above) plus right-hand stills facing cam_A; both hands, every pose (pinch, fist, grasp, wrist rotation, open), a spread of distances; a board at the start and the end, then `process.py`, one Kaggle fit,
    `finish.py`, upload. Then a dataset v3 manifest, `tools/leap_correct.py --manifest dataset_v3.json` (evaluation,
    CPU, minutes) and `--ensemble 5 --dropout 0.3 --wd 1e-2 --save-model models/leap_correct_v3.pt`; image models on
    Ada with `tools/ada_folds.sbatch` (~1 h). The most direct way to lower 10.2 mm: on held-out frames of the training
@@ -359,6 +359,23 @@ Rules learned, which every later step follows:
 4. **P0: decide each flip's side from clicks, then repair** (`tools/click_joints.py --switches N`, then
    `tools/eval_clicks.py`): cleaner labels near flips, the other lever on the remaining error.
 5. **The wrist question**: clicked wrist crease vs MANO's joint centre (~20 mm for every method, labels included).
+
+**After P04 (2026-12-02 review): a controlled retry of the point-cloud model.** Keep dataset v2 and
+`models/leap_correct_v2.pt` frozen; add P04 as dataset v3. Same leave-one-person-out protocol, compared frame by frame
+on the same held-out frames and per person with `tools/compare_models.py`:
+
+| run | purpose |
+|---|---|
+| joints-only, single network and ensemble of 5 | control |
+| cloud + joints as on 2026-12-02 (1,024 stored points, 256 per step, 25 epochs) | reproduce |
+| the same with a smaller point network | does lower capacity reduce memorising the training people? |
+| the same with stronger geometric augmentation (point dropout, jitter, crop) | robustness |
+| the same on v3 vs v2 | does a fourth person close the gap? |
+
+Then the research question the cloud raised: it helps curled hands (fist: better for every person; grasping: same
+sign, thin data) but not the rest. A **two-stage** system to test, not built: the fast joints-only correction on every
+frame, and a cloud refinement only on curled-hand frames (flagged from Ultraleap's own joints), evaluated for accuracy,
+latency (depth + fusion per frame) and tracking loss against the fast model alone.
 
 **Later:** a second-camera input to the correction once there are more people (it helped fists and pointing but
 over-fitted with two training people per fold); P01's 12 old left zips lack the `side` key (prose correct).

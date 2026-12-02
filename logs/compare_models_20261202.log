@@ -1,0 +1,54 @@
+35936 frames common to single, ensemble, cloud; per-frame mean joint error (mm), median over frames; 'cloud vs single' = median per-frame difference and share of frames where cloud is better
+
+person pose                  frames sess  ultraleap     single   ensemble      cloud  cloud - single  better
+P01    (all)                  11726   24       17.6       12.5       12.2       12.4           -0.15     55%
+P02    (all)                  12023   23       18.6       11.7       11.6       11.8           +0.01     50%
+P03    (all)                  12187   22       19.0       12.5       12.3       12.6           -0.15     55%
+all    (all)                  35936   69       18.4       12.2       12.0       12.2           -0.10     53%
+
+P01    fist still               297    1       21.9       16.8       17.3       15.7           -1.09     98%
+P02    fist still               499    2       21.1        8.4        8.5        8.0           -0.58     82%
+P03    fist still               557    2       25.2       18.9       17.9       17.0           -2.28     70%
+all    fist still              1353    5       21.7       16.5       16.3       15.7           -0.98     81%
+
+P01    grasping object          726    2       19.2       18.8       18.1       17.6           -1.32     71%   thumb tip 29/34/28/29  index tip 21/20/21/23
+P02    grasping object           51    1       21.3       18.6       18.4       18.0           -0.85     63%   thumb tip 43/40/33/38  index tip 19/18/17/20
+P03    grasping object          211    1       23.9       16.1       16.6       15.6           -0.43     59%   thumb tip 56/36/49/36  index tip 23/16/16/19
+all    grasping object          988    4       20.6       17.9       17.6       17.1           -1.14     68%   thumb tip 34/34/31/31  index tip 21/19/19/22
+
+P01    wrist rotation           618    2       24.3       22.2       21.8       22.7           +0.50     33%
+P02    wrist rotation           721    1       21.1       17.7       16.4       17.2           +0.01     50%
+P03    wrist rotation           551    1       20.8       20.5       19.1       20.6           -0.36     58%
+all    wrist rotation          1890    4       21.6       19.2       18.1       19.5           +0.12     47%
+
+P01    point still              294    1       18.3       14.9       14.8       16.3           +1.32      1%
+P02    point still              721    2       19.1       16.1       15.1       14.0           -1.80     65%
+P03    point still              277    1       20.2       21.7       18.5       20.0           -2.09    100%
+all    point still             1292    4       18.9       16.3       15.5       16.1           -0.81     58%
+
+P01    pinch still              288    1       18.3       13.4       12.7       13.1           -0.23     70%   thumb tip 29/14/13/16  index tip 20/17/18/18
+P02    pinch still              541    2       19.3       10.4       10.3       10.8           +0.19     40%   thumb tip 27/12/12/12  index tip 32/19/22/21
+P03    pinch still              568    2       16.0       10.3        9.9        9.8           -0.50     77%   thumb tip 33/20/20/24  index tip 21/22/22/25
+all    pinch still             1397    5       18.3       10.8       10.3       10.5           -0.22     61%   thumb tip 29/18/17/19  index tip 28/21/22/22
+
+P01    pinches each finger     1320    2       19.0       15.0       14.7       15.0           -0.08     52%   thumb tip 28/18/18/16  index tip 26/22/24/23
+P02    pinches each finger     1551    2       19.4       11.2       11.8       11.4           -0.17     56%   thumb tip 30/19/20/18  index tip 33/20/23/21
+P03    pinches each finger     1611    2       18.0       12.3       11.5       12.2           +0.04     49%   thumb tip 28/19/18/16  index tip 23/14/13/17
+all    pinches each finger     4482    6       18.8       12.6       12.4       12.7           -0.09     53%   thumb tip 28/19/19/17  index tip 27/19/19/20
+
+P01    edge of view            1146    2       16.3       12.3       11.3       12.3           -0.25     59%
+P02    edge of view             826    2       19.9       21.1       19.3       19.8           -0.53     57%
+P03    edge of view             601    1       16.0       12.6       12.5       12.8           -0.04     52%
+all    edge of view            2573    5       17.2       16.3       15.2       15.2           -0.29     56%
+
+P01    open still               761    3       18.3        9.8        9.6        9.1           -0.63     98%
+P02    open still               303    2       20.3        5.8        5.9        6.6           +0.83      6%
+P03    open still               285    2       20.4        7.7        7.6        8.0           +0.20     26%
+all    open still              1349    7       19.3        9.0        8.6        8.4           -0.28     62%
+
+P01    free fast               1879    2       15.8       10.3       10.1       10.3           +0.08     46%
+P02    free fast               2169    2       17.0       10.4       10.0       10.3           +0.09     47%
+P03    free fast               2495    2       17.9       11.5       11.6       11.3           -0.13     55%
+all    free fast               6543    6       17.1       10.9       10.7       10.8           +0.00     50%
+
+wrote training_results/compare/compare_v2.json

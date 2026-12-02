@@ -1,134 +1,108 @@
-# Handoff (updated 2026-11-18)
+# Handoff (updated 2026-12-02)
 
-Two Ultraleap 3Di cameras record synced IR stereo. From that, the pipeline builds a fused 3D hand point cloud per
-frame and fits MANO to it. Phase 1 (capture and sync, M0–M8) and phase 2 (hand reconstruction, N0–N8) are both done;
-phase 3 (the training dataset, P0–P6) has its tooling and accuracy work done and needs more people recorded.
-PLAN.md has the plan and exit criteria. STATUS.md has every measured result; read the N0–N8 sections first.
-`dataset.json` lists every session in the dataset — use it for training splits instead of scanning folders.
+Two Ultraleap 3Di cameras record synced IR stereo of a hand; the pipeline fuses a 3D hand cloud per frame, fits MANO
+to it, and packs labelled frames into a dataset. On top of it, a small network corrects Ultraleap's own tracking:
+10.2 mm vs Ultraleap's 17.1 mm on people it never saw. **Read [REPORT.md](REPORT.md) first** (the whole project in one
+place), then this file to run anything. [STATUS.md](STATUS.md) has every measurement in order, [PLAN.md](PLAN.md) the
+milestones and what is open, [RECORD.md](RECORD.md) how to record a person and train.
 
-## Not in git: get these from Sangameshwar
+## Where the data is
 
-| Folder / file | What it is | If you can't get it |
+Everything heavy lives on the shared Google Drive folder **`3d fist reconstruction/`**, not in git:
+
+| Drive | What | Size |
 |---|---|---|
-| `sessions/` | All recordings (~3 GB per minute). The 22 dataset sessions are the keys of `dataset.json`; each keeps the rig it was fused with in `<session>/rig.json`. Boards: `2026-11-06_011406`, `2026-11-11_184155`, `2026-11-11_230458` (the current rig), `2026-11-12_134335` | Record new ones (below) |
-| `drive_upload/*.zip` | The packed dataset, 22 zips / 3.6 GB — this is what `train_kaggle.ipynb` reads from the shared Drive's `sessions/` folder | `python finish.py` after a Kaggle fit |
-| `units/*_dense_800_1.5_256.npz` | Dense rectification maps for the two cameras | `python tools/dense_map.py` with both cameras plugged in |
-| `mano/` | MANO model. **Licence: register at mano.is.tue.mpg.de yourself; never commit or share these files** | Download `MANO_LEFT.pkl` / `MANO_RIGHT.pkl` into `mano/`, then `python tools/convert_mano.py` |
-| `labels/` | 42 hand-painted masks for the N4 check (192 KB) | `python tools/label_hands.py` |
+| `sessions/` | the packed dataset: one zip per recording (labelled frame pairs, both cameras, MANO labels, tracking, rig) | 78 zips, ~12 GB (v2 uses 71) |
+| `dataset_v1.json`, `dataset_v1_1.json`, `dataset_v2.json` | frozen manifests: which recordings a result used (also in git) | |
+| `raw_archive/P01`, `P02`, `P03` | the full raw recordings (all frames, `frames.bin`), hash-checked against the originals | ~130 GB |
+| `labels/` | hand-clicked joints (`labels/joints/`) and hand-painted masks | small |
+| `fit_inputs/` | the packed inputs and outputs of the Kaggle MANO fits | |
+| `checkpoints/` | the image models (`v1_baseline`, `v1_1`) | |
+| `demo/` | replay videos (`*.mp4`) and the live-test logs (`live_logs/`) | |
 
-`units/*.json` (per-camera calibration), `rig.json` (cam_B pose relative to cam_A), `shapes/<person>_<hand>.json`
-(MANO hand shape per person and hand; P01 = the first person, left hand), `dataset.json` and `evaluation*.json` are in
-git. These files belong to these two physical cameras
-(cam_A = serial …6195, cam_B = …6230, see `config.json`) and this rig placement. `rig.json` is from board `sessions/2026-11-11_230458` (cameras moved closer; N9 hand sessions
-2026-11-11_232548 … 232944 fuse at 1.7–2.7 mm). **If either camera moves even slightly, redo the rig calibration**: record a 40 s board session
-(25 mm squares, hold each pose still ~1 s, board facing between the cameras), `pair_frames.py` it, then
-`python calib_rig.py <that session>`, and check by fusing a short hand recording (`fuse.py`, gap should be <= 3 mm).
-`fuse.py` (and `segment.py`) always read `./rig.json`. To re-fuse the 2026-11-06 hand sessions, first copy the rig
-they were recorded with back: `sessions/2026-11-06_033648/rig.json` (and restore `sessions/2026-11-11_184155/rig.json`
-afterwards).
+On this laptop, not in git: `sessions/` (recordings; **raw frames pruned** for P01's 2026-12-01 sessions, P02 and
+P03: their `fused/`, `mano/`, `tracking.csv`, JSON files stay, so everything except re-fusing and re-packing still
+runs; restore from `raw_archive/` when needed), `drive_upload/` (the dataset zips), `units/*_dense_800_1.5_256.npz`
+(dense rectification maps: `python tools/dense_map.py` with both cameras plugged in), `labels/`, `raw_archive/`.
+
+**MANO** is licensed: register at mano.is.tue.mpg.de, put `MANO_LEFT.pkl` / `MANO_RIGHT.pkl` in `mano/`, run
+`python tools/convert_mano.py`. Never commit or share these files.
+
+In git: `units/*.json` (per-camera calibration), `rig.json` (cam_B relative to cam_A), `shapes/<person>_<hand>.json`
+(MANO hand shape per person and hand), `dataset.json` (every recording), the manifests, `models/` (the correction).
 
 ## Setup
 
-- Windows, Python 3.11, Ultraleap SDK 6.2.0 (Gemini). Use Windows Python, not WSL (the WSL Python can't load the DLL).
-- `pip install -r requirements.txt` (torch on CPU is enough).
-- **Close the Ultraleap Control Panel before capturing.** With it open, the frame rate drops to ~50 FPS.
-- Check that both cameras are seen: `python list_devices.py`. If one isn't, reseat its USB cable and restart the
-  Ultraleap service.
-- The desk is glossy and reflects the hand in IR, which puts a ghost hand under the desk. Use a matte surface.
+- Windows, Python 3.11, Ultraleap SDK 6.2.0 (Gemini); Windows Python, not WSL. `pip install -r requirements.txt`.
+- Cameras: cam_A = serial …6195, cam_B = …6230 (`config.json`), on separate USB 3 controllers.
+  `python list_devices.py` must see both; if not, reseat the cable and restart the Ultraleap service.
+- **While recording:** Ultraleap Control Panel closed (else ~50 FPS), laptop plugged in, power plan *High performance*
+  (Balanced alone cost ~10 % FPS), nothing copying or syncing, matte surface (a glossy desk mirrors the hand in IR).
+- **Rig:** `rig.json` is from board `sessions/2026-12-01_170713` (65 views, corner residual 2.87 mm). If either camera
+  moves at all: record a 40 s board session (25 mm squares, held still ~1 s per pose, moved through the whole hand
+  space), `python pair_frames.py <board>`, `python calib_rig.py <board>`, and check a short hand recording with
+  `python tools/rig_check.py` (gap ≤ 3 mm). Live mode also shows how far apart the two cameras put the wrist.
 
-## Quick path (PLAN.md P3): record -> Drive in three commands and one Kaggle run
+## Record a person -> dataset
 
-```
-python capture_multi.py --duration 30 --notes "N9 free slow"   # one recording at a time
-python tools/rig_check.py          # after the first hand recording of a sitting: gap <= 3 mm, else recalibrate
-#   a camera moved? record a board, then: python pair_frames.py <board>; python calib_rig.py <board>
-#   python tools/set_rig.py <board> --dates <first hand session> <last hand session>   (those sessions get its rig)
-python process.py --latest 6       # pair, fuse, rig check, pack -> fit_inputs/<session>.npz, rows in dataset.json
-#   Kaggle: upload fit_inputs/<session>.npz as a dataset, run fit_kaggle.ipynb, download params.zip into fit_inputs/
-python finish.py                   # unpack, smooth, evaluate, pack -> drive_upload/<session>.zip, dataset.json
-python dataset.py                  # table of every session in the training set
-```
-
-- New person or hand: record 5 still poses ("... still" in the notes) + motion, then
-  `python process.py --latest 11 --person P02 --hand right` fits `shapes/P02_right.json` first.
-  After clicking joints (`tools/click_joints.py`) and running `tools/eval_clicks.py` to get the 3D finger lengths,
-  refit the shape with measurements: `python fit_mano.py --shape <still sessions> --person P02 --hand right`
-  `--click-lengths I M R P --thumb-mm T --palm-mm W` then repack and refit on Kaggle.
-- A hand held away from where the board was held can fail the rig check (2026-11-12 right hand: 5–7 mm with a good
-  rig). `process.py --refine` lets fuse.py correct the rig from the hand points, kept only if it helps on held-out
-  frames (right hand: 1.6–2.5 mm afterwards). Better: move the board through the whole hand space when calibrating.
-- Label accuracy: `python tools/click_joints.py` (click the 21 joints in ~50 frames), then
-  `python tools/eval_clicks.py` (MANO's and LeapC's joints vs the clicks, mm).
-
-## Pipeline, in order
+The protocol is fixed (RECORD.md, PLAN.md P4: 13 poses per hand, notes exactly `"<Pxx> <left|right> <pose>"`, a board
+at the start and the end, left hand facing cam_A, right hand facing cam_B; for the next person also add right-hand
+stills facing cam_A, which the live demo showed are missing).
 
 ```
-python capture_multi.py --duration 10 --notes "N2 fist still"          # both cameras at once (hands: this mode)
-python capture_multi.py --sequential --duration 10 --notes "static"     # one camera at a time, Administrator shell
-python pair_frames.py                                                   # newest session -> groups.json
-
-python tools/dense_map.py                                               # once per camera pair (cameras plugged in)
-python calib_unit.py --fit sessions/2026-11-06_011406 --test sessions/2026-11-05_004009 --square 25
-python calib_rig.py sessions/2026-11-06_033648 --check sessions/2026-11-06_033854
-
-python fuse.py sessions/2026-11-06_035942                               # -> <session>/fused/ (hands.npz, PLYs, playback.mp4)
-python fit_mano.py --shape sessions/2026-11-06_035726 sessions/2026-11-06_035752 sessions/2026-11-06_035809 --person P01 \
-    --click-lengths 90.9 93.4 88.9 73.4 --thumb-mm 115 --palm-mm 70
-# --click-lengths INDEX MIDDLE RING PINKY (MCP to tip, mm, from tools/eval_clicks.py 3D triangulation)
-# --thumb-mm: CMC base to tip (ruler); --palm-mm: index-MCP to little-MCP (ruler)
-# Omit the measurement flags if you don't have ruler/click data yet; refit later when you do.
-python fit_mano.py sessions/2026-11-06_035942 --every 2                 # -> <session>/mano/params.npz (CPU, ~1 s/frame)
-python fit_batch.py --pack sessions/2026-11-11_232548                   # faster: pack -> fit on Kaggle GPU (fit_kaggle.ipynb)
-python fit_batch.py --unpack fit_inputs                                 #   -> <session>/mano/params.npz from Kaggle's params.zip
-python fit_mano.py sessions/2026-11-06_035942 --post 1                  # smoothing -> smoothed.npz, overlay.mp4 (sigma 2 for still poses)
-python tools/evaluate.py sessions/2026-11-06_035647 sessions/2026-11-06_035726 sessions/2026-11-06_035752 sessions/2026-11-06_035809 sessions/2026-11-06_035830 sessions/2026-11-06_035901 sessions/2026-11-06_035942
+python capture_multi.py --duration 30 --notes "P04 left open still"   # one take at a time; check the side
+python process.py --latest 13                                         # pair + fuse; a new person stops here
+python tools/click_joints.py --person P04 --hand left --poses open spread --per 8   # shape from clicked stills
+python process.py --no-fuse --latest 13                               # fit the shape from the clicks, pack
+#   Kaggle: upload the fit inputs, run fit_kaggle.ipynb, download params.zip into fit_inputs/
+python finish.py                                                      # smooth, evaluate, pack -> drive_upload/
+python dataset.py                                                     # the table of every recording
 ```
 
-Training data for `train_kaggle.ipynb` (two_cam mode): `python tools/pack_drive.py sessions/<fitted sessions>` writes
-one zip per session to `drive_upload/` (only the frame pairs with a MANO label, ~70–250 MB each, plus the rig.json it
-was fused with); drag the zips into the shared Drive's `sessions/` folder. The notebook unpacks `sessions/*.zip`.
-Labels: `mano/smoothed.npz` joints (21, mm, cam_A frame). Known ambiguity: a flat hand seen edge-on can fit with palm
-and back swapped (joints nearly unchanged); `--post` smooths each stretch between such switches separately.
+Then upload the new zips to the Drive's `sessions/` with `rclone copy` (never `rclone sync`), freeze a new manifest
+(`dataset_v3.json`, as `dataset_v2.json` was made: v2 + the new recordings), and archive + prune the raw recordings:
+`rclone copy` to `raw_archive/<person>`, `rclone check --one-way`, then `python tools/prune_raw.py <person>` (dry run)
+and `--delete`.
 
-Checks for individual stages: `python depth.py <sessions>` (N3), `python segment.py --eval` (N4),
-`python tools/motion_gap.py <sessions>` (N5). Board corner detection takes 6–11 min the first time per board
-session, then it is cached in the session folder. The MANO fit runs at about 1 s per frame on the CPU.
+## Train and evaluate
 
-Main modules: `leapc.py` (LeapC ctypes bindings, images and tracking), `session_io.py` (reads frames),
-`stereo.py` (rectification, `Unit` calibration, triangulation), `depth.py` (SGBM depth in the hand box),
-`segment.py` (hand mask from LeapC joints and depth), `fuse.py`, `fit_mano.py`.
+**The Ultraleap correction** (CPU, minutes; the shipped model):
 
-## Where it stands (details in STATUS.md)
+```
+python tools/leap_correct.py --manifest dataset_v2.json --ensemble 5 --dropout 0.3 --wd 1e-2          # leave one person out
+python tools/leap_correct.py --manifest dataset_v2.json --ensemble 5 --dropout 0.3 --wd 1e-2 --save-model models/leap_correct_v2.pt
+python tools/leap_correct.py ... --save-model models/leap_correct_v2_without_P01.pt --exclude-person P01   # for fair replays
+```
 
-- Dataset: 22 sessions, 12,428 labelled frame pairs, one person (P01) both hands, 3.6 GB of zips in
-  `drive_upload/`. Two wrist-rotation sessions (2026-11-11_232756, 2026-11-12_103904) are `exclude` in
-  dataset.json and are not packed.
-- MANO surface vs fused cloud: 2.45 mm median over the 22 sessions (2.1 mm still, 2.7 mm at 400+ mm/s;
-  target 5 mm). Jitter after smoothing: 0.1–0.25 still, up to 2.2 mm/frame² fast.
-- Label accuracy against 99 hand-clicked frames: MANO 10.9 mm median vs LeapC's 14.2 mm on the same joints.
-  Finger lengths match the clicked lengths within 3.5 mm except the thumb (7.9 mm short).
-- Exit criteria not fully met:
-  - N0: per-camera size is off by about +1 %.
-  - N1: rig residual 2.64 mm (target 2) and gap 4.8 mm (target 3); a 5.7° plane mismatch outside the board's volume.
-  - N2: 79–87.5 FPS (target 88).
-  - N4: mask IoU 0.86 strict (target 0.9).
-  - P4: 1 person of the 5 wanted.
-- Weakest cases:
-  - Wrist rotation: the hand goes edge-on and the fit swaps palm and back (11 switches in 103904). Both wrist
-    rotation sessions are excluded for this reason.
-  - Open hand, still: cam_A sees it edge-on, p90 3.28 mm, 16 mm from LeapC.
-  - Fast motion: worst frames 4–5 mm. MANO vs LeapC grows with hand speed (4 → 10–12 mm); this is not a time lag.
-  - Clicked wrist position: 19.8 mm, because the wrist joint sits under the skin and cannot be clicked precisely.
+It pairs Ultraleap's joints with the labels once (cached; `--cache` folder) from `sessions/`, or from
+`drive_upload/<session>.zip` for recordings not on disk. Results: per person, against the hand clicks, by pose, hand
+and camera. Other options it has were all tried (STATUS.md, "15 variants"); `--external <folder>` scores another
+model's predictions the same way.
 
-## Suggested next steps
+**Use it:** `python tools/apply_correction.py sessions/<session>` (-> `corrected_joints.csv`),
+`python tools/live_correct.py --hand right` (live, both cameras), `--replay sessions/<session>` (with labels).
 
-1. **Record more people** (PLAN.md P4). This is the one thing the dataset needs most: 1 person of the 5 wanted.
-   Per person and hand, ~10 min: 5 still poses (10 s each), then 8 motion sessions (30 s each). Take ruler
-   measurements at the start, then refit the shape with them once that person's joints have been clicked.
-2. Wrist rotation: the fit starts each stretch from LeapC's orientation, and LeapC itself flips there, so longer
-   propagation shifts do not help. Either anchor the orientation on hand-clicked frames, or re-record the pose
-   more slowly with the palm facing between the two cameras.
-3. The thumb is 7.9 mm shorter than the clicked length, and the middle finger 3.4 mm. Both are at the limit of
-   what MANO's shape space reaches with the beta prior in place.
-4. Improve the rig calibration (N1): use more board poses spread through the hand's working volume, at ~25 cm.
-   A rigid camera base (P1) is still open — the cameras have been bumped twice.
+**Image models** (GPU): `train_kaggle_v1.ipynb` on Kaggle (Drive access through an rclone token secret, RECORD.md) or
+on Ada (IIIT cluster, `ssh ada-gw1.iiit.ac.in`): `sbatch tools/ada_train.sbatch` (folds one after another), or
+`tools/ada_folds.sbatch` (3 GPUs, folds in parallel; fastest: copy the zips from a PC straight into the node's
+`/scratch` while the job waits, see its header). `tools/leap_images.py` (Ultraleap + images) and
+`tools/cloud_prep.py` + `tools/cloud_correct.py` (point cloud) are the experiments that did not beat the correction.
+
+## Known failure modes
+
+- **Ada:** nodes gnode011, 012, 066, 069 gave PyTorch no usable GPU or hung (excluded in the sbatch files); the Drive
+  can throttle to ~1.5 MB/s (copy from a PC instead); `sbatch --wrap` runs `sh`, not bash; Ada needs the campus
+  network or VPN.
+- **Ultraleap names the wrong hand:** a camera seeing the hand from behind often calls a right hand "left" (and its
+  skeleton is mirrored). Tools keep only tracking of the recording's side; live mode needs `--hand` and then falls
+  back to the other camera.
+- **Grasping:** Ultraleap loses a hand holding an object (start each grasp take without the object, hand open ~4 s).
+- **Palm/back flips** of the MANO fit (108 in v2): training drops frames within one step of a flip; not repaired.
+- **Pinch:** MANO's fingertip point is the end of the finger, so in a real pinch the two tips are ~25–35 mm apart.
+- Pruned recordings cannot be re-fused or re-packed until their raw frames are restored from `raw_archive/`.
+
+## Next steps
+
+1. **Record P04 and P05** (the only change that will lower the 10.2 mm; then retry the point-cloud model).
+2. Retakes: P02 left grasping (required), P03 left grasping, thin wrist-rotation and grasp takes (PLAN.md).
+3. Repair the palm/back flips from clicks (`tools/click_joints.py --switches N`).

@@ -1550,3 +1550,27 @@ by `tools/leap_correct.py --external` exactly like the joints-only model. Run on
   new person it does not. Same as the IR images: with three people, rich inputs are memorised.
 - It helps exactly where Ultraleap fails (fist -0.6, grasping -0.5 mm): with more people the cloud is the input to try
   again. Using it live would also need stereo depth and fusion every frame.
+
+## Is the cloud's fist / grasp gain repeatable across people? (2026-12-02)
+
+`tools/compare_models.py` compares models frame by frame on exactly the same frames (35,936; per-frame predictions from
+`tools/leap_correct.py --save-pred`, `training_results/compare/`, log `logs/compare_models_20261202.log`). Cloud model
+minus the single joints-only network (the like-for-like control: both one network; the shipped model is an ensemble of
+5), per-frame mean joint error, median, mm (negative = cloud better):
+
+| pose | P01 | P02 | P03 | frames cloud better | ensemble of 5 |
+|---|---|---|---|---|---|
+| fist still (5 sessions) | -1.1 | -0.6 | -2.3 | 81 % | cloud also beats it for all three |
+| grasping object (4 sessions) | -1.3 | -0.9 | -0.4 | 68 % | cloud also beats it for all three |
+| wrist rotation | +0.5 | 0.0 | -0.4 | 47 % | |
+| point still | +1.3 | -1.8 | -2.1 | 58 % | |
+| pinch still / pinches each finger | ~0 | ~0 | ~0 | 61 % / 53 % | |
+| all frames | -0.15 | +0.01 | -0.15 | 53 % | ensemble best: 12.0 vs 12.2 / 12.2 |
+
+- **Fist: repeatable**, same sign for all three people, 70-98 % of frames. **Grasp: same sign for all three but thin**
+  (P02 51 frames, P03 one session): a hint, not yet a result.
+- **Not a thumb-index effect**: in grasps the cloud improves the thumb tip (34 -> 31 mm vs the single network) but
+  worsens the index tip (19 -> 22); the gain is spread over the curled fingers.
+- Per frame, cloud and single network tie overall (12.2 vs 12.2); the 10.60 vs 10.45 headline gap is mostly how
+  sessions are aggregated (median per session of per-frame medians). The 5-network ensemble stays best.
+- The cloud run used 1,024 stored points per frame but 256 sampled per training step, 25 epochs, CPU.

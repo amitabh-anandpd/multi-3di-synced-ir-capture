@@ -65,6 +65,7 @@ ap.add_argument("--wd", type=float, default=1e-3)
 ap.add_argument("--train-max-flip", type=float, default=None, help="train (not test) only on frames further than this from a palm/back flip (labels near one are worse)")
 ap.add_argument("--huber", type=float, default=0, help="robust loss: Huber on each joint distance, this many mm")
 ap.add_argument("--train-hand", choices=["left", "right"], help="train on this hand only (tests whether --mirror-aug " "transfers to the other hand)")
+ap.add_argument("--save-pred", help="also write every test frame's Ultraleap and MLP joints (rows of the cache, sess, frame, person) to this .npz, for per-frame comparisons between models")
 ap.add_argument("--external", help="folder of pred_<person>.npz (rows, joints) from another model, e.g. tools/cloud_correct.py: scored as 'mlp' instead of this script's MLP (frames it has no prediction for keep the MLP's)")
 ap.add_argument("--mirror-aug", action="store_true", help="also train on every frame mirrored left-right about cam_A's centre (a left hand seen by cam_A becomes a right hand seen by cam_A): covers poses one hand was never recorded in from cam_A")
 ap.add_argument("--smooth", type=float, default=0, help="smooth the corrected joints over time (Gaussian sigma, in labelled frames; recordings only, not live)")
@@ -366,6 +367,12 @@ if CL:
         print(f"  {k:<12}" + "".join(f"{CLICKS[k]['by_joint_type'][t]:>14.1f}" for t in TYPES))
 
 os.makedirs(os.path.dirname(args.out), exist_ok=True)
+if args.save_pred:
+    ok_ = np.isfinite(PRED["mlp"]).all((1, 2))
+    np.savez_compressed(args.save_pred, rows=np.where(ok_)[0], ultraleap=PRED["ultraleap"][ok_].astype(np.float32),
+                        mlp=PRED["mlp"][ok_].astype(np.float32), label=Y[ok_].astype(np.float32),
+                        sess=D["sess"][ok_], frame=D["frame"][ok_], person=D["person"][ok_], use=use[ok_])
+    print(f"wrote {args.save_pred}")
 json.dump({"manifest": man["name"], "max_flip": args.max_flip, "epochs": args.epochs, "results": RES,
            "clicks_3d": CLICKS, "where_it_helps": BREAK}, open(args.out, "w"), indent=1)
 print(f"\nwrote {args.out}; {time.time() - T0:.0f} s")

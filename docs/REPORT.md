@@ -140,7 +140,7 @@ people; the reference single network is 10.45 mm, the shipped ensemble 10.20.
 | idea | result | why not |
 |---|---|---|
 | the four infrared images as extra input (Ada) | 11.3 vs 11.5 in the same run | within noise |
-| the fused point cloud as extra input (PointNet) | 10.60 | over-fits: better on the training people (8.6 vs 9.0), worse on a new one; helps fists and grasps by ~0.5 |
+| the fused point cloud as extra input (PointNet; one network, 256 of 1,024 points per step) | 10.60 | per frame it ties the single joints-only network overall (12.2 vs 12.2) and is better on fists for every person (−0.6 to −2.3 mm) and on grasps (same sign, 4 sessions); better on the training people's own frames (8.6 vs 9.0) but not on a new person: it memorises the people |
 | the second camera's tracking as extra input | 10.84 | over-fits |
 | neighbouring frames (past / past and future) | 10.51 / 10.58 | no gain |
 | hand-size normalisation / no position and orientation | 10.87 / 11.14 | position carries real information about Ultraleap's error |
@@ -152,6 +152,11 @@ people; the reference single network is 10.45 mm, the shipped ensemble 10.20.
 The common thread: on held-out frames of the training people every model reaches ~9–10 mm, and on a new person only
 ~1 mm worse. What remains is label noise and what Ultraleap's joints cannot show. Inputs that could show more (images,
 clouds, a second view) need more than three people to generalise.
+
+**Conclusion on richer inputs.** Adding the stereo-derived point cloud gives consistent improvements on curled
+hands (fist, and in the same direction on grasping) but does not improve overall subject-independent accuracy with
+three participants. The joints-only residual correction therefore remains the preferred model; a point-cloud
+refinement for difficult poses is a direction to evaluate once more participants are recorded (PLAN.md).
 
 ## 4. Using it
 
