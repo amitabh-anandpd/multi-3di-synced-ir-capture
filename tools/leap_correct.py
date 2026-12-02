@@ -277,6 +277,31 @@ for k in ("ultraleap", "offset", "linear", "mlp"):
     print(f"  {k:<10}{m['ultraleap_metric']:>18.1f}{m['ultraleap_metric_wrist_rel']:>11.1f}"
           f"{m['model_metric']:>15.1f}{m['model_metric_wrist_rel']:>11.1f}")
 
+# ---- where the correction helps: per pose, hand, tracking camera and how wrong Ultraleap was (every person, each
+# frame corrected by the fold that never trained on its person). Per frame mean joint error; median over the frames.
+ui = np.where(use)[0]
+e_u = np.linalg.norm(PRED["ultraleap"][ui] - Y[ui], axis=-1).mean(1)
+e_m = np.linalg.norm(PRED["mlp"][ui] - Y[ui], axis=-1).mean(1)
+pose_of = {r["session"]: r["pose"] for r in man["list"]}
+groups = {
+    "pose": np.array([pose_of[s] for s in D["sess"][ui]]),
+    "hand": np.where(D["left"][ui], "left", "right"),
+    "tracked by": np.where(D["src"][ui] == 0, "cam_A (own)", "cam_B (moved over)"),
+    "Ultraleap error": np.select([e_u < 15, e_u < 25, e_u < 40], ["< 15 mm", "15-25 mm", "25-40 mm"], ">= 40 mm"),
+}
+BREAK = {}
+print("\nWHERE IT HELPS (per-frame mean joint error, median over frames; model metric):")
+for gname, g in groups.items():
+    print(f"  by {gname}:{'frames':>{max(8, 44 - len(gname))}}{'Ultraleap':>11}{'+ MLP':>8}{'frames better':>15}")
+    BREAK[gname] = {}
+    for v in sorted(set(g), key=lambda v: -np.sum(g == v)):
+        m = g == v
+        BREAK[gname][v] = {"frames": int(m.sum()), "ultraleap_mm": round(float(np.median(e_u[m])), 2),
+                           "mlp_mm": round(float(np.median(e_m[m])), 2),
+                           "better_frac": round(float(np.mean(e_m[m] < e_u[m])), 3)}
+        b = BREAK[gname][v]
+        print(f"    {v[:38]:<40}{b['frames']:>8}{b['ultraleap_mm']:>11.1f}{b['mlp_mm']:>8.1f}{b['better_frac']:>14.0%}")
+
 # ---- 4. an independent check: the hand-clicked joints (tools/click_joints.py), triangulated from moments clicked in
 # both cameras (clicks3d.triangulate; rays meeting within 15 mm). The clicks never saw Ultraleap or the training.
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -326,5 +351,5 @@ if CL:
 
 os.makedirs(os.path.dirname(args.out), exist_ok=True)
 json.dump({"manifest": man["name"], "max_flip": args.max_flip, "epochs": args.epochs, "results": RES,
-           "clicks_3d": CLICKS}, open(args.out, "w"), indent=1)
+           "clicks_3d": CLICKS, "where_it_helps": BREAK}, open(args.out, "w"), indent=1)
 print(f"\nwrote {args.out}; {time.time() - T0:.0f} s")
