@@ -42,7 +42,7 @@ regressed from the surface); the rest depends on the pose.
 
 Limits: the correction needs Ultraleap to be tracking the hand (93 % of frames). The MANO fits start from
 Ultraleap's joints and keep a weak pull towards them, so the labels are not fully independent of Ultraleap; the
-clicked joints are, and the result holds against them. Three people is few: more people is the most direct way
+clicked joints are, and the result holds against them. Giving the correction the four IR images as well did not help (11.3 vs 11.5 mm in the same run). Three people is few: more people is the most direct way
 to make both models generalise. Details: [STATUS.md](docs/STATUS.md), last two sections.
 
 ## Read next

@@ -1416,3 +1416,28 @@ Ultraleap + correction on v2 (`tools/leap_correct.py --manifest dataset_v2.json`
 - P01's own row now includes the 10 harder sessions in its test set, so v1.1 and v2 P01 numbers are not the same test.
 - **Edge of view flips from worse to better** than Ultraleap (19.4 -> 16.3 mm vs 17.2): the training people now
   include edge-of-view takes. Grasping is still the weakest (17.9 vs 20.6 mm, only 52 % of frames better).
+
+## Ultraleap + IR images: the images add nothing (2026-12-02, Ada job 112145)
+
+`tools/leap_images.py` inside `train_kaggle_v1.ipynb`'s data and augmentation (dataset v1.1, IMG 256, 30 epochs,
+leave one person out; the three folds in parallel on gnode020's 3 GTX 1080 Ti via `tools/ada_folds.sbatch`, zips
+copied from the PC into the node's /scratch; 55 min in all). Both models predict a per-joint correction to Ultraleap in
+the hand's frame, starting from zero, on the same 93 % of frames Ultraleap tracks. Logs `logs/ada_folds_112145*.log`,
+results `training_results/leap_images_v1_1/<person>/leap_images_results.json`. Median mm per test session:
+
+| test person | Ultraleap | + correction from its joints | + correction from its joints and the 4 IR images |
+|---|---|---|---|
+| P01 | 16.6 | 12.0 | 11.6 |
+| P02 | 16.7 | 10.8 | 11.2 |
+| P03 | 18.2 | 11.7 | 11.2 |
+| mean | 17.2 | 11.5 | 11.3 |
+| mean, model metric (mean/mean) | 18.9 | **13.2** | 13.4 |
+| mean, wrist-relative | 16.3 | **12.0** | 12.2 |
+
+- **No consistent gain from the images**: -0.2 mm on one metric, +0.1 to +0.5 mm on the others, and the sign flips
+  between people. Within noise; the simpler joints-only correction is the one to use.
+- Consistent with the image-only model: with three people, image features fit the training people (held-out frames of
+  training people ~8-9 mm) without carrying over to a new person. More people is still the lever for the images.
+- This run's joints-only control (11.5 mm) is 0.8 mm behind `tools/leap_correct.py` (10.7 mm): the notebook's
+  settings (batch 64, 30 epochs, its frame list) vs leap_correct's (batch 256, 60 epochs). leap_correct.py stays the
+  reference result.

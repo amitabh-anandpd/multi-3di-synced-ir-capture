@@ -1,0 +1,40 @@
+job 112145 on gnode020
+GPUs: NVIDIA GeForce GTX 1080 Ti, 11264 MiB;NVIDIA GeForce GTX 1080 Ti, 11264 MiB;NVIDIA GeForce GTX 1080 Ti, 11264 MiB
+code: 58fa457 leap_correct: check against hand-clicked joints (Ultraleap 19.1 -> 13.0 mm); P03 and P01 raw archived, verified and pruned
+waiting up to 45 min for /scratch/sangameshwar/hand_112145/zips/READY (copy the zips there first; see the top of this script)
+READY: 61 zips in /scratch/sangameshwar/hand_112145/zips  [15:37:59]
+
+===== cell 1/4: DRIVE_URL = "https://drive.google.com/drive/folders/19yETUSzehXSXpiADBFPc1n9XN8-x41jp"  [15:37:59]
+  set MANIFEST_URL = 'dataset_v1_1.json'
+
+===== cell 2/4: import collections, csv, glob, html, io, json, math, os, re, shutil, subprocess, sys, time  [15:37:59]
+Drive folders: ['checkpoints', 'dataset', 'fit_inputs', 'labels', 'old_tests', 'raw_archive', 'sessions', 'dataset_v1.json', 'dataset_v1_1.json', 'README.txt']
+9327 files listed in 2.5 min
+
+===== cell 3/4: NEED = ["session.json", "groups.json", "cam_A/frames.bin", "cam_A/frames.csv", "cam_B/fram  [15:40:29]
+two_cam: 0 complete sessions + 78 zips;  single_cam: 2601 complete frames
+-> using two_cam
+
+===== cell 4/4: RCLONE = "https://downloads.rclone.org/v1.68.2/rclone-v1.68.2-linux-amd64.zip"  [15:40:29]
+61 of the 61 manifest sessions found in /scratch/sangameshwar/hand_112145/zips (no download needed)
+downloading 0 session folders + 0 zips from Google Drive
+61 complete sessions: ['2026-11-11_232548', '2026-11-11_232631', '2026-11-11_232713', '2026-11-11_232838', '2026-11-11_232944', '2026-11-12_103347', '2026-11-12_103432', '2026-11-12_103509', '2026-11-12_103540', '2026-11-12_103619', '2026-11-12_103645', '2026-11-12_103737', '2026-11-12_103822', '2026-11-12_103949', '2026-11-12_104028', '2026-11-18_225543', '2026-11-18_225905', '2026-11-18_225942', '2026-11-18_230057', '2026-11-18_230240', '2026-11-18_230412', '2026-11-18_230522', '2026-11-18_231151', '2026-11-18_231235', '2026-11-18_231331', '2026-11-18_231533', '2026-11-18_231629', '2026-11-18_231702', '2026-11-18_232040', '2026-11-18_232110', '2026-11-18_232235', '2026-11-18_232323', '2026-11-18_232413', '2026-11-18_232512', '2026-11-18_232605', '2026-11-18_232701', '2026-11-18_232747', '2026-11-18_232832', '2026-11-20_002722', '2026-11-30_213020', '2026-11-30_213056', '2026-11-30_213128', '2026-11-30_213232', '2026-11-30_213344', '2026-11-30_213438', '2026-11-30_213541', '2026-11-30_214027', '2026-11-30_214241', '2026-11-30_214330', '2026-11-30_214459', '2026-11-30_214535', '2026-11-30_214556', '2026-11-30_214627', '2026-11-30_214654', '2026-11-30_214736', '2026-11-30_214826', '2026-11-30_214933', '2026-11-30_215016', '2026-11-30_215106', '2026-11-30_215201', '2026-11-30_215252']
+download 2.2 min
+
+done [15:42:40]
+started P01 on GPU 0 (pid 1773841), log logs/ada_folds_112145_P01.log
+started P02 on GPU 1 (pid 1773843), log logs/ada_folds_112145_P02.log
+started P03 on GPU 2 (pid 1773845), log logs/ada_folds_112145_P03.log
+P01: done  [16:13:53]
+P02: done  [16:13:53]
+P03: done  [16:13:53]
+== P01
+TEST P01: Ultraleap 16.6 -> ultraleap only 12.0 mm (model metric 18.3 -> 13.7)
+TEST P01: Ultraleap 16.6 -> ultraleap + images 11.6 mm (model metric 18.3 -> 13.9)
+== P02
+TEST P02: Ultraleap 16.7 -> ultraleap only 10.8 mm (model metric 18.5 -> 12.8)
+TEST P02: Ultraleap 16.7 -> ultraleap + images 11.2 mm (model metric 18.5 -> 13.2)
+== P03
+TEST P03: Ultraleap 18.2 -> ultraleap only 11.7 mm (model metric 19.9 -> 13.1)
+TEST P03: Ultraleap 18.2 -> ultraleap + images 11.2 mm (model metric 19.9 -> 12.9)
+results in /home2/sangameshwar/multi-3di-synced-ir-capture/training_results/folds_ada_112145/<person>/

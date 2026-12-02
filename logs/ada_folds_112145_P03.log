@@ -1,0 +1,122 @@
+
+===== cell 1/7: DRIVE_URL = "https://drive.google.com/drive/folders/19yETUSzehXSXpiADBFPc1n9XN8-x41jp"  [15:42:41]
+  set MANIFEST_URL = 'dataset_v1_1.json'
+  set TEST_PERSONS = ['P03']
+
+===== cell 2/7: import collections, csv, glob, html, io, json, math, os, re, shutil, subprocess, sys, time  [15:42:41]
+Drive folders: ['checkpoints', 'dataset', 'fit_inputs', 'labels', 'old_tests', 'raw_archive', 'sessions', 'dataset_v1.json', 'dataset_v1_1.json', 'dataset_v2.json', 'README.txt']
+9327 files listed in 2.6 min
+
+===== cell 3/7: NEED = ["session.json", "groups.json", "cam_A/frames.bin", "cam_A/frames.csv", "cam_B/fram  [15:45:20]
+two_cam: 0 complete sessions + 78 zips;  single_cam: 2601 complete frames
+-> using two_cam
+
+===== cell 4/7: RCLONE = "https://downloads.rclone.org/v1.68.2/rclone-v1.68.2-linux-amd64.zip"  [15:45:20]
+61 of the 61 manifest sessions found in /scratch/sangameshwar/hand_112145/data/sessions (no download needed)
+downloading 0 session folders + 0 zips from Google Drive
+61 complete sessions: ['2026-11-11_232548', '2026-11-11_232631', '2026-11-11_232713', '2026-11-11_232838', '2026-11-11_232944', '2026-11-12_103347', '2026-11-12_103432', '2026-11-12_103509', '2026-11-12_103540', '2026-11-12_103619', '2026-11-12_103645', '2026-11-12_103737', '2026-11-12_103822', '2026-11-12_103949', '2026-11-12_104028', '2026-11-18_225543', '2026-11-18_225905', '2026-11-18_225942', '2026-11-18_230057', '2026-11-18_230240', '2026-11-18_230412', '2026-11-18_230522', '2026-11-18_231151', '2026-11-18_231235', '2026-11-18_231331', '2026-11-18_231533', '2026-11-18_231629', '2026-11-18_231702', '2026-11-18_232040', '2026-11-18_232110', '2026-11-18_232235', '2026-11-18_232323', '2026-11-18_232413', '2026-11-18_232512', '2026-11-18_232605', '2026-11-18_232701', '2026-11-18_232747', '2026-11-18_232832', '2026-11-20_002722', '2026-11-30_213020', '2026-11-30_213056', '2026-11-30_213128', '2026-11-30_213232', '2026-11-30_213344', '2026-11-30_213438', '2026-11-30_213541', '2026-11-30_214027', '2026-11-30_214241', '2026-11-30_214330', '2026-11-30_214459', '2026-11-30_214535', '2026-11-30_214556', '2026-11-30_214627', '2026-11-30_214654', '2026-11-30_214736', '2026-11-30_214826', '2026-11-30_214933', '2026-11-30_215016', '2026-11-30_215106', '2026-11-30_215201', '2026-11-30_215252']
+download 0.0 min
+
+===== cell 5/7: import cv2  [15:45:20]
+dataset v1.1: 61 sessions in the manifest, 61 found on the Drive, 0 other sessions ignored
+allocating 9.2 GB for up to 35271 frames at IMG 256
+35008 frames, 4 images each (9.18 GB), 61 sessions; 2.1 min
+263 frames next to a palm/back flip dropped (MAX_FLIP 1); frames per person: {'P01': 8951, 'P02': 13257, 'P03': 12800}
+split P03: train 17784 frames, checkpoint-choice 4424 (training people), test 12800 (22 sessions, never used before the end)
+
+===== cell 6/7: if USE_MANO:  [15:47:26]
+MANO skipped (USE_MANO = False)
+
+===== cell 7/7: import torch, torch.nn as nn, torchvision  [15:47:26]
+images 9.2 GB -> RAM (each batch copied to the GPU), GPU free 11.6 GB
+cuda, 1 GPU(s); floor to beat (always predict the mean hand): 73.4 mm
+
+===== tools/leap_images.py  [15:47:37]
+Ultraleap tracks 32590 of 35008 frames (93.1%); only those are used here
+split P03: train 17784 frames, checkpoint-choice 4424 (training people), test 12800 (22 sessions, never used before the end)
+
+====================================================================================================
+MODEL ultraleap only  |  TEST PERSON P03  (16304 train, 4099 checkpoint choice, 12187 test frames; IMG 256, 30 epochs)
+====================================================================================================
+epoch   1/30  train   16.0 mm  val(training people)   12.8 mm *  ~1.3 min left
+epoch   2/30  train   12.5 mm  val(training people)   11.4 mm *  ~1.1 min left
+epoch   3/30  train   10.9 mm  val(training people)   10.2 mm *  ~1.0 min left
+epoch   4/30  train    9.8 mm  val(training people)    9.6 mm *  ~1.0 min left
+epoch   5/30  train    9.0 mm  val(training people)    9.0 mm *  ~0.9 min left
+epoch   6/30  train    8.4 mm  val(training people)    8.9 mm *  ~0.9 min left
+epoch   7/30  train    7.9 mm  val(training people)    8.7 mm *  ~0.8 min left
+epoch   8/30  train    7.5 mm  val(training people)    8.6 mm *  ~0.8 min left
+epoch   9/30  train    7.2 mm  val(training people)    8.5 mm *  ~0.7 min left
+epoch  10/30  train    6.9 mm  val(training people)    8.4 mm *  ~0.7 min left
+epoch  11/30  train    6.6 mm  val(training people)    8.4 mm *  ~0.6 min left
+epoch  12/30  train    6.5 mm  val(training people)    8.4 mm *  ~0.6 min left
+epoch  13/30  train    6.3 mm  val(training people)    8.3 mm *  ~0.6 min left
+epoch  14/30  train    6.1 mm  val(training people)    8.3 mm    ~0.5 min left
+epoch  15/30  train    6.0 mm  val(training people)    8.3 mm *  ~0.5 min left
+epoch  16/30  train    5.9 mm  val(training people)    8.2 mm *  ~0.5 min left
+epoch  17/30  train    5.8 mm  val(training people)    8.2 mm    ~0.4 min left
+epoch  18/30  train    5.7 mm  val(training people)    8.2 mm    ~0.4 min left
+epoch  19/30  train    5.6 mm  val(training people)    8.2 mm    ~0.4 min left
+epoch  20/30  train    5.5 mm  val(training people)    8.2 mm *  ~0.3 min left
+epoch  21/30  train    5.5 mm  val(training people)    8.2 mm    ~0.3 min left
+epoch  22/30  train    5.4 mm  val(training people)    8.1 mm *  ~0.3 min left
+epoch  23/30  train    5.3 mm  val(training people)    8.1 mm *  ~0.2 min left
+epoch  24/30  train    5.3 mm  val(training people)    8.1 mm    ~0.2 min left
+epoch  25/30  train    5.2 mm  val(training people)    8.1 mm *  ~0.2 min left
+epoch  26/30  train    5.2 mm  val(training people)    8.1 mm    ~0.1 min left
+epoch  27/30  train    5.2 mm  val(training people)    8.1 mm *  ~0.1 min left
+epoch  28/30  train    5.2 mm  val(training people)    8.1 mm    ~0.1 min left
+epoch  29/30  train    5.2 mm  val(training people)    8.1 mm    ~0.0 min left
+epoch  30/30  train    5.2 mm  val(training people)    8.1 mm    ~0.0 min left
+training 1.0 min, best val 8.1 mm, whole run 5.9 min
+TEST P03: Ultraleap 18.2 -> ultraleap only 11.7 mm (model metric 19.9 -> 13.1)
+
+====================================================================================================
+MODEL ultraleap + images  |  TEST PERSON P03  (16304 train, 4099 checkpoint choice, 12187 test frames; IMG 256, 30 epochs)
+====================================================================================================
+epoch   1/30  train   16.1 mm  val(training people)   14.2 mm *  ~19.8 min left
+epoch   2/30  train   13.1 mm  val(training people)   12.5 mm *  ~19.2 min left
+epoch   3/30  train   11.2 mm  val(training people)   10.6 mm *  ~18.6 min left
+epoch   4/30  train    9.4 mm  val(training people)    9.7 mm *  ~18.0 min left
+epoch   5/30  train    8.4 mm  val(training people)    9.5 mm *  ~17.3 min left
+epoch   6/30  train    7.6 mm  val(training people)    9.1 mm *  ~16.6 min left
+epoch   7/30  train    7.0 mm  val(training people)    9.0 mm *  ~16.0 min left
+epoch   8/30  train    6.5 mm  val(training people)    8.9 mm *  ~15.3 min left
+epoch   9/30  train    6.2 mm  val(training people)    8.7 mm *  ~14.6 min left
+epoch  10/30  train    5.8 mm  val(training people)    8.6 mm *  ~13.9 min left
+epoch  11/30  train    5.5 mm  val(training people)    8.4 mm *  ~13.3 min left
+epoch  12/30  train    5.3 mm  val(training people)    8.5 mm    ~12.5 min left
+epoch  13/30  train    5.1 mm  val(training people)    8.5 mm    ~11.9 min left
+epoch  14/30  train    4.9 mm  val(training people)    8.4 mm    ~11.2 min left
+epoch  15/30  train    4.7 mm  val(training people)    8.3 mm *  ~10.5 min left
+epoch  16/30  train    4.6 mm  val(training people)    8.4 mm    ~9.8 min left
+epoch  17/30  train    4.4 mm  val(training people)    8.3 mm *  ~9.1 min left
+epoch  18/30  train    4.3 mm  val(training people)    8.3 mm    ~8.4 min left
+epoch  19/30  train    4.1 mm  val(training people)    8.3 mm    ~7.7 min left
+epoch  20/30  train    4.0 mm  val(training people)    8.3 mm    ~7.0 min left
+epoch  21/30  train    3.9 mm  val(training people)    8.3 mm *  ~6.3 min left
+epoch  22/30  train    3.8 mm  val(training people)    8.3 mm    ~5.6 min left
+epoch  23/30  train    3.7 mm  val(training people)    8.3 mm *  ~4.9 min left
+epoch  24/30  train    3.6 mm  val(training people)    8.3 mm    ~4.2 min left
+epoch  25/30  train    3.5 mm  val(training people)    8.3 mm    ~3.5 min left
+epoch  26/30  train    3.5 mm  val(training people)    8.3 mm    ~2.8 min left
+epoch  27/30  train    3.4 mm  val(training people)    8.3 mm    ~2.1 min left
+epoch  28/30  train    3.4 mm  val(training people)    8.3 mm *  ~1.4 min left
+epoch  29/30  train    3.4 mm  val(training people)    8.3 mm *  ~0.7 min left
+epoch  30/30  train    3.4 mm  val(training people)    8.3 mm    ~0.0 min left
+training 20.9 min, best val 8.3 mm, whole run 26.8 min
+TEST P03: Ultraleap 18.2 -> ultraleap + images 11.2 mm (model metric 19.9 -> 12.9)
+
+SUMMARY: Ultraleap + correction, leave one person out (median mm per test session; lower is better)
+
+ultraleap metric:               ultraleap        ultraleap only    ultraleap + images
+P03                                   18.2                  11.7                  11.2
+mean                                  18.2                  11.7                  11.2
+
+model metric:               ultraleap        ultraleap only    ultraleap + images
+P03                                   19.9                  13.1                  12.9
+mean                                  19.9                  13.1                  12.9
+
+saved /home2/sangameshwar/multi-3di-synced-ir-capture/training_results/folds_ada_112145/P03/leap_images_results.json and best_leap_<model>_<person>.pt
+
+done [16:09:43]

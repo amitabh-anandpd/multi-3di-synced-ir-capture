@@ -1,0 +1,31 @@
+{
+ "manifest": "dataset_v1_1.json",
+ "leap_npz": "leap_v1_1.npz",
+ "settings": {
+  "MAX_FLIP": 1,
+  "IMG": 256,
+  "EPOCHS": 30
+ },
+ "results": {
+  "P01": {
+   "ultraleap": {
+    "ultraleap_metric": 16.61,
+    "ultraleap_metric_wrist_rel": 15.02,
+    "model_metric": 18.26,
+    "model_metric_wrist_rel": 16.78
+   },
+   "ultraleap only": {
+    "ultraleap_metric": 12.02,
+    "ultraleap_metric_wrist_rel": 12.46,
+    "model_metric": 13.71,
+    "model_metric_wrist_rel": 14.32
+   },
+   "ultraleap + images": {
+    "ultraleap_metric": 11.59,
+    "ultraleap_metric_wrist_rel": 12.42,
+    "model_metric": 13.89,
+    "model_metric_wrist_rel": 14.0
+   }
+  }
+ }
+}
