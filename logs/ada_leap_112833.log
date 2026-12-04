@@ -1,0 +1,19 @@
+job 112833 on gnode035: 6 variants, 3 threads each
+e1_bone: done
+e2_angle01: done
+e2_angle05: done
+e3_palm1: done
+e3_palm3: done
+e4_both: done
+== e1_bone
+  mlp                      9.9       11.1           12.3       13.5
+== e2_angle01
+  mlp                      9.9       11.1           12.3       13.5
+== e2_angle05
+  mlp                      9.9       11.1           12.3       13.5
+== e3_palm1
+  mlp                     10.0       11.2           12.5       13.6
+== e3_palm3
+  mlp                     10.2       11.4           12.5       13.7
+== e4_both
+  mlp                     10.0       11.2           12.5       13.6

@@ -1,0 +1,168 @@
+{
+ "by_person": {
+  "P01": {
+   "frames": 13293,
+   "missing": 1567,
+   "missing_pct": 11.8,
+   "gaps": 74,
+   "median_gap": 7.0,
+   "longest_gap": 291
+  },
+  "P02": {
+   "frames": 13257,
+   "missing": 1234,
+   "missing_pct": 9.3,
+   "gaps": 113,
+   "median_gap": 2.0,
+   "longest_gap": 239
+  },
+  "P03": {
+   "frames": 12800,
+   "missing": 613,
+   "missing_pct": 4.8,
+   "gaps": 40,
+   "median_gap": 3.5,
+   "longest_gap": 272
+  },
+  "P04": {
+   "frames": 6988,
+   "missing": 1526,
+   "missing_pct": 21.8,
+   "gaps": 41,
+   "median_gap": 16.0,
+   "longest_gap": 333
+  }
+ },
+ "by_pose": {
+  "grasping object": {
+   "frames": 1615,
+   "missing": 627,
+   "missing_pct": 38.8,
+   "gaps": 19,
+   "median_gap": 18.0,
+   "longest_gap": 291
+  },
+  "spread still": {
+   "frames": 1770,
+   "missing": 661,
+   "missing_pct": 37.3,
+   "gaps": 4,
+   "median_gap": 185.0,
+   "longest_gap": 290
+  },
+  "open still": {
+   "frames": 2164,
+   "missing": 518,
+   "missing_pct": 23.9,
+   "gaps": 16,
+   "median_gap": 5.5,
+   "longest_gap": 272
+  },
+  "edge of view": {
+   "frames": 3791,
+   "missing": 573,
+   "missing_pct": 15.1,
+   "gaps": 39,
+   "median_gap": 12.0,
+   "longest_gap": 44
+  },
+  "free slow": {
+   "frames": 5271,
+   "missing": 669,
+   "missing_pct": 12.7,
+   "gaps": 54,
+   "median_gap": 4.0,
+   "longest_gap": 119
+  },
+  "finger counting": {
+   "frames": 5329,
+   "missing": 620,
+   "missing_pct": 11.6,
+   "gaps": 5,
+   "median_gap": 116.0,
+   "longest_gap": 333
+  },
+  "wrist rotation": {
+   "frames": 2127,
+   "missing": 237,
+   "missing_pct": 11.1,
+   "gaps": 12,
+   "median_gap": 12.0,
+   "longest_gap": 66
+  },
+  "free fast": {
+   "frames": 8976,
+   "missing": 772,
+   "missing_pct": 8.6,
+   "gaps": 52,
+   "median_gap": 9.0,
+   "longest_gap": 132
+  },
+  "open close slow": {
+   "frames": 4425,
+   "missing": 186,
+   "missing_pct": 4.2,
+   "gaps": 45,
+   "median_gap": 1.0,
+   "longest_gap": 37
+  },
+  "point still": {
+   "frames": 1629,
+   "missing": 57,
+   "missing_pct": 3.5,
+   "gaps": 18,
+   "median_gap": 1.0,
+   "longest_gap": 30
+  },
+  "pinches each finger": {
+   "frames": 5335,
+   "missing": 20,
+   "missing_pct": 0.4,
+   "gaps": 4,
+   "median_gap": 4.5,
+   "longest_gap": 10
+  },
+  "fist still": {
+   "frames": 1916,
+   "missing": 0,
+   "missing_pct": 0.0,
+   "gaps": 0,
+   "median_gap": 0,
+   "longest_gap": 0
+  },
+  "pinch still": {
+   "frames": 1990,
+   "missing": 0,
+   "missing_pct": 0.0,
+   "gaps": 0,
+   "median_gap": 0,
+   "longest_gap": 0
+  }
+ },
+ "by_ultraleap_error": {
+  "0-15": {
+   "frames": 5169,
+   "ultraleap": 13.883334749277651,
+   "best": 8.483102713268202,
+   "still_ge25_pct": 0.0
+  },
+  "15-25": {
+   "frames": 33735,
+   "ultraleap": 18.73742716586827,
+   "best": 10.332531918463157,
+   "still_ge25_pct": 0.2
+  },
+  "25-40": {
+   "frames": 2014,
+   "ultraleap": 26.802744198021525,
+   "best": 21.358616028016186,
+   "still_ge25_pct": 25.5
+  },
+  "40-1e+09": {
+   "frames": 480,
+   "ultraleap": 54.415141190927734,
+   "best": 45.923956595996984,
+   "still_ge25_pct": 99.8
+  }
+ }
+}

@@ -150,7 +150,8 @@ for test in args.test:
     m = use[te]
     print(f"TEST {test}: per-frame mean joint error, median: Ultraleap {np.median(e_u[m]):.1f} -> cloud model "
           f"{np.median(e_c[m]):.1f} mm (val {np.mean(bests):.2f}); {time.time() - T0:.0f} s", flush=True)
-    np.savez(os.path.join(args.out, f"pred_{test}.npz"), rows=te, joints=C.astype(np.float32))
+    members = np.stack([to_cam(L[te], Fr[te], lc) for lc in locs], 1).astype(np.float32)  # (n, members, 21, 3)
+    np.savez(os.path.join(args.out, f"pred_{test}.npz"), rows=te, joints=C.astype(np.float32), members=members)
     json.dump({"test": test, "frames": int(m.sum()), "ultraleap_mm": float(np.median(e_u[m])),
                "cloud_mm": float(np.median(e_c[m])), "val_mm": [float(b) for b in bests],
                "settings": {k: v for k, v in vars(args).items() if k not in ("test", "data", "out")}},

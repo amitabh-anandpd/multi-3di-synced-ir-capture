@@ -1,0 +1,7 @@
+== 2026-12-02_233237 (P04 left open still)
+rig check: gap 2.60 mm, overlap 61 %  ->  OK
+fps: cam_A 89.4, cam_B 89.5
+== 2026-12-03_000454 (P04 right open still)
+rig check: gap 5.83 mm, overlap 77 %  ->  FAILED
+fps: cam_A 88.7, cam_B 88.6
+A camera has probably moved: record a board session (40 s, hold each pose still), then

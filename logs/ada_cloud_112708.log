@@ -1,0 +1,9 @@
+job 112708 on gnode033
+GPUs: NVIDIA GeForce GTX 1080 Ti;NVIDIA GeForce GTX 1080 Ti;NVIDIA GeForce GTX 1080 Ti
+P03 full_ens5_members start 19:16:43
+P02 full_ens5_members start 19:16:43
+P01 full_ens5_members start 19:16:43
+TEST P02: per-frame mean joint error, median: Ultraleap 18.6 -> cloud model 11.6 mm (val 10.35); 482 s
+TEST P03: per-frame mean joint error, median: Ultraleap 19.0 -> cloud model 12.1 mm (val 9.06); 483 s
+TEST P01: per-frame mean joint error, median: Ultraleap 17.6 -> cloud model 12.0 mm (val 8.48); 518 s
+done 19:25:24

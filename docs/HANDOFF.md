@@ -1,9 +1,10 @@
-# Handoff (updated 2026-12-02)
+# Handoff (updated 2026-12-04)
 
 Two Ultraleap 3Di cameras record synced IR stereo of a hand; the pipeline fuses a 3D hand cloud per frame, fits MANO
 to it, and packs labelled frames into a dataset. On top of it, a small network corrects Ultraleap's own tracking:
-10.2 mm vs Ultraleap's 17.1 mm on people it never saw (live), and 9.98 mm for recordings when averaged with a
-point-cloud correction. **Read [REPORT.md](REPORT.md) first** (the whole project in one
+about 10.7 mm vs Ultraleap's 17-19 mm on people it never saw (live, four people in dataset v3), and 8.79 mm for
+recordings, where two local point-cloud refiners move each joint to the fused cloud around it (hand clicks: 11.6 mm,
+the labels themselves 11.2, Ultraleap 20.7). **Read [REPORT.md](REPORT.md) first** (the whole project in one
 place), then this file to run anything. [STATUS.md](STATUS.md) has every measurement in order, [PLAN.md](PLAN.md) the
 milestones and what is open, [RECORD.md](RECORD.md) how to record a person and train.
 
@@ -70,8 +71,8 @@ and `--delete`.
 **The Ultraleap correction** (CPU, minutes; the shipped model):
 
 ```
-python tools/leap_correct.py --manifest dataset_v2.json --ensemble 5 --dropout 0.3 --wd 1e-2          # leave one person out
-python tools/leap_correct.py --manifest dataset_v2.json --ensemble 5 --dropout 0.3 --wd 1e-2 --save-model models/leap_correct_v2.pt
+python tools/leap_correct.py --manifest dataset_v2.json --ensemble 5 --dropout 0.3 --wd 1e-2 --bone-w 1          # leave one person out
+python tools/leap_correct.py --manifest dataset_v2.json --ensemble 5 --dropout 0.3 --wd 1e-2 --bone-w 1 --save-model models/leap_correct_v2.pt
 python tools/leap_correct.py ... --save-model models/leap_correct_v2_without_P01.pt --exclude-person P01   # for fair replays
 ```
 
@@ -82,7 +83,9 @@ model's predictions the same way.
 
 **The point-cloud correction** (GPU; averaged with the above for recordings): `python tools/cloud_prep.py --pairs <leap_correct cache>/pairs_dataset_v2.json.npz` (crops), then on Ada `sbatch tools/ada_cloud.sbatch` (controlled variants, leave one person out) and `sbatch tools/ada_cloud_final.sbatch` (-> `models/cloud_correct_v2.pt`); score with `leap_correct.py --external` and compare frame by frame with `tools/compare_models.py`.
 
-**Use it:** `python tools/apply_correction.py sessions/<session>` (-> `corrected_joints.csv`; joints + cloud where the recording has a fused cloud, `--no-cloud` for joints only),
+**Local point-cloud refiners** (GPU, Ada; the recordings model): `python tools/tip_cloud_prep.py --manifest dataset_v3.json --joints tips|all` (the cloud points near each joint, from the leap_correct predictions), then `sbatch --export=ALL,DATA=...,VARIANTS="name|--no-cam --vote --sub 128 [--apply <every-frame file>] [--final models/...pt]" tools/ada_tips.sbatch`; `tools/score_variants.py` compares combinations on the held-out predictions in seconds, `leap_correct.py --external` adds the hand clicks. Models: `models/tip_refiner_v3.pt` (fingertips), `models/joint_refiner_v3.pt` (21 joints).
+
+**Use it:** `python tools/apply_correction.py sessions/<session>` (-> `corrected_joints.csv`; joints correction, then the 21-joint refiner on the non-tip joints at half strength and the fingertip refiner on the tips where the recording has a fused cloud; `--blend` adds the whole-hand cloud model, `--no-cloud` for joints only),
 `python tools/live_correct.py --hand right` (live, both cameras), `--replay sessions/<session>` (with labels).
 
 **Image models** (GPU): `train_kaggle_v1.ipynb` on Kaggle (Drive access through an rclone token secret, RECORD.md) or
@@ -106,6 +109,7 @@ on Ada (IIIT cluster, `ssh ada-gw1.iiit.ac.in`): `sbatch tools/ada_train.sbatch`
 
 ## Next steps
 
-1. **Record P04 and P05** (the only change likely to lower the 10.2 / 9.98 mm much further; then retrain both models).
+1. **P05** with the same protocol (P04 done 2026-12-03: dataset v3, four people); retrain the joints model and both refiners.
+1b. **Ultraleap dependence:** measure how often Ultraleap loses or mis-sides the hand; a cloud model trained with Ultraleap's input corrupted; refiners trained from larger starting errors; MANO fit without the Ultraleap seed as a fallback for recordings (needs a flip check).
 2. Retakes: P02 left grasping (required), P03 left grasping, thin wrist-rotation and grasp takes (PLAN.md).
 3. Repair the palm/back flips from clicks (`tools/click_joints.py --switches N`).

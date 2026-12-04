@@ -1,0 +1,46 @@
+job 115367 on gnode035, GPU: NVIDIA GeForce GTX 1080 Ti
+torch 2.6.0+cu118 cuda ok
+== nocam_all  [21:20:41]  --no-cam --apply /home2/sangameshwar/hand_cache/tip_cloud_v3_all.npz
+77035 tips, 81 sessions, people [np.str_('P01'), np.str_('P02'), np.str_('P03'), np.str_('P04')], device cuda; tip error of the correction model 19.65 mm (mean)
+  P01: epoch 5/40 validation tip error 13.71 mm (best 13.40, unrefined 16.26)
+  P01: epoch 10/40 validation tip error 13.43 mm (best 13.40, unrefined 16.26)
+  P01: epoch 15/40 validation tip error 13.96 mm (best 13.40, unrefined 16.26)
+  P01: epoch 20/40 validation tip error 13.38 mm (best 13.33, unrefined 16.26)
+  P01: epoch 25/40 validation tip error 13.32 mm (best 13.20, unrefined 16.26)
+  P01: epoch 30/40 validation tip error 13.32 mm (best 13.20, unrefined 16.26)
+  P01: epoch 35/40 validation tip error 13.40 mm (best 13.20, unrefined 16.26)
+  P01: epoch 40/40 validation tip error 13.46 mm (best 13.20, unrefined 16.26)
+P01: tip error 19.73 -> 17.50 mm (half strength 17.97; median 16.14 -> 12.22); better on 67% of tips; thumb 22.0->18.0, index 20.2->17.5, middle 19.3->17.1, ring 19.0->17.5, little 18.3->17.4
+  P01: applied to 58410 tips of every frame: tip error 19.54 -> 17.07 mm
+  P02: epoch 5/40 validation tip error 14.20 mm (best 14.13, unrefined 16.98)
+  P02: epoch 10/40 validation tip error 13.73 mm (best 13.57, unrefined 16.98)
+  P02: epoch 15/40 validation tip error 13.31 mm (best 13.31, unrefined 16.98)
+  P02: epoch 20/40 validation tip error 13.43 mm (best 13.31, unrefined 16.98)
+  P02: epoch 25/40 validation tip error 13.19 mm (best 13.19, unrefined 16.98)
+  P02: epoch 30/40 validation tip error 13.22 mm (best 13.19, unrefined 16.98)
+  P02: epoch 35/40 validation tip error 13.14 mm (best 13.09, unrefined 16.98)
+  P02: epoch 40/40 validation tip error 13.12 mm (best 13.09, unrefined 16.98)
+P02: tip error 19.27 -> 15.90 mm (half strength 16.79; median 16.27 -> 11.78); better on 68% of tips; thumb 19.6->15.4, index 21.6->15.2, middle 15.7->13.6, ring 19.9->17.3, little 19.6->18.0
+  P02: applied to 59836 tips of every frame: tip error 18.93 -> 15.65 mm
+  P03: epoch 5/40 validation tip error 14.02 mm (best 14.02, unrefined 18.22)
+  P03: epoch 10/40 validation tip error 13.94 mm (best 13.94, unrefined 18.22)
+  P03: epoch 15/40 validation tip error 13.95 mm (best 13.69, unrefined 18.22)
+  P03: epoch 20/40 validation tip error 13.83 mm (best 13.55, unrefined 18.22)
+  P03: epoch 25/40 validation tip error 13.55 mm (best 13.31, unrefined 18.22)
+  P03: epoch 30/40 validation tip error 13.13 mm (best 13.08, unrefined 18.22)
+  P03: epoch 35/40 validation tip error 13.01 mm (best 12.90, unrefined 18.22)
+  P03: epoch 40/40 validation tip error 12.92 mm (best 12.90, unrefined 18.22)
+P03: tip error 18.91 -> 16.09 mm (half strength 16.53; median 15.64 -> 12.00); better on 65% of tips; thumb 23.5->21.2, index 18.9->14.3, middle 15.4->13.4, ring 18.0->15.6, little 18.7->15.9
+  P03: applied to 60838 tips of every frame: tip error 18.83 -> 15.78 mm
+  P04: epoch 5/40 validation tip error 11.35 mm (best 11.35, unrefined 15.96)
+  P04: epoch 10/40 validation tip error 11.31 mm (best 11.31, unrefined 15.96)
+  P04: epoch 15/40 validation tip error 11.12 mm (best 11.12, unrefined 15.96)
+  P04: epoch 20/40 validation tip error 11.19 mm (best 11.05, unrefined 15.96)
+  P04: epoch 25/40 validation tip error 10.84 mm (best 10.75, unrefined 15.96)
+  P04: epoch 30/40 validation tip error 10.81 mm (best 10.58, unrefined 15.96)
+  P04: epoch 35/40 validation tip error 10.68 mm (best 10.58, unrefined 15.96)
+  P04: epoch 40/40 validation tip error 10.64 mm (best 10.58, unrefined 15.96)
+P04: tip error 21.46 -> 19.15 mm (half strength 19.46; median 17.02 -> 14.35); better on 63% of tips; thumb 21.7->19.1, index 18.9->16.6, middle 17.0->14.5, ring 26.2->24.9, little 23.5->20.7
+  P04: applied to 27296 tips of every frame: tip error 20.74 -> 18.08 mm
+mean over people: tip error 19.84 -> 17.16 mm (half strength 17.69)
+done [21:27:21]

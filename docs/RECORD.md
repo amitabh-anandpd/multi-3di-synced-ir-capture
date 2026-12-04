@@ -163,6 +163,23 @@ Do all 13 for the **left hand** (facing **cam_A**), check them (section 7), then
   one after another: up, down, towards the other camera, away from the other camera**. Go out until the hand is
   **near the edge of the facing camera's view, but still fully inside it**, hold **2 s**, come back to the middle.
 
+### Extra takes, from P04 on (2026-12-02)
+Added after the first trained models showed two gaps (STATUS.md, "where the remaining error is"; the live test): the
+model is worse for hands near and far from the camera (63 % of the training frames are at 20–25 cm), and a right hand
+was never recorded facing cam_A. They are a separate block, so P01–P03 stay comparable on the 13 poses.
+
+**14. Depth sweep** (30 s, both hands, facing their usual camera): `P04 left depth sweep`
+- **Orientation:** start position throughout (palm flat towards the facing camera, fingers together, up); the pose and
+  orientation **do not change**, only the distance.
+- **Motion:** 4 s still at about 20–25 cm; slowly (about 3 s) straight **towards** the facing camera to about **15 cm**,
+  hold 1 s; slowly straight **away** to about **35 cm**, hold 1 s; back, and repeat (about 3 rounds). Move along the
+  line to the camera, not sideways. If the tracker loses the hand when close, stop a little farther out.
+
+**15–18. Right-hand stills facing cam_A** (10 s each): `P04 right open still facing camA`, `... spread still facing
+camA`, `... point still facing camA`, `... fist still facing camA`
+- The same as stills 1, 4, 5 and 2, but with the **right** hand's palm towards **cam_A** (not cam_B). Expect cam_A to
+  call the hand "left" in some frames; the side check shows how many.
+
 ### Commands
 ```
 python capture_multi.py --duration 10 --notes "P04 left open still"

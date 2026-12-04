@@ -1,0 +1,65 @@
+paired joints from /home2/sangameshwar/hand_cache/pairs_dataset_v2.json.npz
+39695 labelled frames; 39350 after the flip rule; Ultraleap tracks the hand in 35936 (91.3%) of those (cam_A 28270, cam_B 7666); 1 s
+
+TEST PERSON P01: 11726 frames, 24 sessions, Ultraleap tracks 88.2% of frames; trained on 19445, checkpoint choice 4765 (mlp val 9.8 mm)
+              ultraleap metric  wrist-rel   model metric  wrist-rel
+  ultraleap               16.5       17.0           18.3       18.9
+  offset                  12.7       14.1           16.3       16.1
+  linear                  12.3       13.0           14.7       15.5
+  mlp                     11.3       11.8           13.6       14.2
+
+TEST PERSON P02: 12023 frames, 23 sessions, Ultraleap tracks 90.7% of frames; trained on 19198, checkpoint choice 4715 (mlp val 11.1 mm)
+              ultraleap metric  wrist-rel   model metric  wrist-rel
+  ultraleap               16.7       16.5           18.5       19.0
+  offset                  13.7       13.2           15.9       16.4
+  linear                  10.0       11.2           12.7       13.4
+  mlp                      8.8       10.1           11.4       13.1
+
+TEST PERSON P03: 12187 frames, 22 sessions, Ultraleap tracks 95.2% of frames; trained on 18989, checkpoint choice 4760 (mlp val 10.2 mm)
+              ultraleap metric  wrist-rel   model metric  wrist-rel
+  ultraleap               18.2       17.3           19.9       18.8
+  offset                  14.1       13.8           16.0       16.2
+  linear                  11.3       12.9           13.3       14.7
+  mlp                     10.5       12.2           12.5       13.9
+
+SUMMARY (median mm per test session; mean over the 3 test people):
+              ultraleap metric  wrist-rel   model metric  wrist-rel
+  ultraleap               17.1       16.9           18.9       18.9
+  offset                  13.5       13.7           16.1       16.2
+  linear                  11.2       12.4           13.6       14.5
+  mlp                     10.2       11.4           12.5       13.7
+
+WHERE IT HELPS (per-frame mean joint error, median over frames; model metric):
+  by pose:                                  frames  Ultraleap   + MLP  frames better
+    free fast                                   6543       17.1    10.8           99%
+    pinches each finger                         4482       18.8    12.4           97%
+    finger counting                             4457       18.4    12.1           97%
+    free slow                                   4264       17.3    11.4           95%
+    open close slow                             4239       18.6    11.4           98%
+    edge of view                                2573       17.2    15.0           80%
+    wrist rotation                              1890       21.6    18.4           84%
+    pinch still                                 1397       18.3    10.8          100%
+    fist still                                  1353       21.7    15.9           99%
+    open still                                  1349       19.3     8.7           97%
+    point still                                 1292       18.9    15.4           99%
+    spread still                                1109       18.8     9.4          100%
+    grasping object                              988       20.6    18.2           63%
+  by hand:                                  frames  Ultraleap   + MLP  frames better
+    right                                      19459       17.9    12.8           95%
+    left                                       16477       19.0    11.2           95%
+  by tracked by:                            frames  Ultraleap   + MLP  frames better
+    cam_A (own)                                28270       18.1    11.2           96%
+    cam_B (moved over)                          7666       19.2    15.6           90%
+  by hand / camera:                         frames  Ultraleap   + MLP  frames better
+    left / cam_A                               16474       19.0    11.2           95%
+    right / cam_A                              11796       17.1    11.1           98%
+    right / cam_B                               7663       19.2    15.6           90%
+    left / cam_B                                   3       22.0    20.4          100%
+  by Ultraleap error:                       frames  Ultraleap   + MLP  frames better
+    15-25 mm                                   28977       18.7    12.2           96%
+    < 15 mm                                     4682       13.8     9.9           90%
+    25-40 mm                                    1844       26.8    22.8           91%
+    >= 40 mm                                     433       54.3    44.9           86%
+wrote training_results/leap_ada/e3_palm3_pred.npz
+
+wrote training_results/leap_ada/e3_palm3.json; 645 s

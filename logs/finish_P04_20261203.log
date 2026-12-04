@@ -1,0 +1,86 @@
+using kaggle_upload_p04/params (1).zip (2026-12-03 23:47)
+2026-12-02_233237: 297 frames, smoothed (sigma 2): point-to-mesh 2.57 mm, jitter 0.19
+2026-12-02_233302: 278 frames, smoothed (sigma 2): point-to-mesh 2.19 mm, jitter 0.34
+2026-12-02_233324: 294 frames, smoothed (sigma 2): point-to-mesh 2.31 mm, jitter 0.42
+2026-12-02_233415: 280 frames, smoothed (sigma 2): point-to-mesh 2.66 mm, jitter 0.23
+2026-12-02_233952: 1098 frames, smoothed (sigma 1): point-to-mesh 2.93 mm, jitter 2.81, 7 palm/back switches
+2026-12-02_234415: 760 frames, smoothed (sigma 1): point-to-mesh 2.50 mm, jitter 1.16, 4 palm/back switches
+2026-12-02_234525: 285 frames, smoothed (sigma 2): point-to-mesh 2.21 mm, jitter 0.40
+2026-12-02_234546: 299 frames, smoothed (sigma 2): point-to-mesh 2.68 mm, jitter 0.68
+2026-12-02_234607: 299 frames, smoothed (sigma 2): point-to-mesh 2.61 mm, jitter 0.27
+2026-12-02_234822: 833 frames, smoothed (sigma 1): point-to-mesh 2.59 mm, jitter 1.17
+2026-12-02_235044: 686 frames, smoothed (sigma 1): point-to-mesh 2.74 mm, jitter 2.15, 5 palm/back switches
+2026-12-02_235128: 1095 frames, smoothed (sigma 1): point-to-mesh 2.85 mm, jitter 3.40, 9 palm/back switches
+2026-12-03_000019: 871 frames, smoothed (sigma 1): point-to-mesh 2.34 mm, jitter 1.44
+
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+WARNING: You are using a MANO model, with only 10 shape coefficients.
+
+session pose           frames surface mm   p90 speed mm/s  jitter vs LeapC mm  centred
+233237  P04 left open still    149       2.57  2.70         34    0.17        15.8      2.3
+233302  P04 left fist still    139       2.19  2.46         61    0.32        16.0      3.1
+233324  P04 left pinch still    147       2.32  2.43         56    0.38        18.4      3.3
+233415  P04 left point still    140       2.64  2.82         42    0.22        19.0      2.0
+233952  P04 left free fast    549       2.93  4.16        463    2.54        16.3     10.0
+234415  P04 left edge of view    380       2.49  2.91         91    1.10        18.6      6.5
+234525  P04 right fist still    143       2.22  2.30         83    0.39        15.3      3.1
+234546  P04 right pinch still    150       2.72  3.18        125    0.64        18.9      9.6
+234607  P04 right spread still    150       2.60  3.31         37    0.22        22.4      2.1
+234822  P04 right pinches each finger    417       2.58  3.13         99    1.04        17.7     12.3
+235044  P04 right free slow    343       2.76  3.45        241    2.01        16.9     12.3
+235128  P04 right free fast    548       2.91  3.99        583    3.16        16.7     14.2
+000019  P04 right finger counting    436       2.35  2.82        171    1.15        20.0      9.5
+
+by hand speed (95th-percentile joint speed):
+      0-50 mm/s:   546 frames, surface 2.53 mm (p90 2.71), vs LeapC centred 2.9 mm
+    50-150 mm/s:  1234 frames, surface 2.44 mm (p90 2.82), vs LeapC centred 6.7 mm
+   150-400 mm/s:   946 frames, surface 2.65 mm (p90 3.29), vs LeapC centred 10.7 mm
+      400+ mm/s:   965 frames, surface 3.00 mm (p90 4.46), vs LeapC centred 13.6 mm
+
+MANO vs LeapC by joint type, all sessions (raw / mean offset removed per session), mm:
+  wrist                           10.6 /   5.2
+  knuckle (MCP; thumb CMC)        17.4 /   7.5
+  middle joint (PIP; thumb MCP)   15.4 /   8.3
+  end joint (DIP; thumb IP)       17.5 /   9.0
+  tip                             24.8 /  13.4
+
+worst frames (surface distance):
+  235128 P04 right free fast frame 60468: 59.75 mm at 2293 mm/s
+  235128 P04 right free fast frame 62339: 53.21 mm at 2590 mm/s
+  233952 P04 left free fast frame 30772: 45.89 mm at 545 mm/s
+  235128 P04 right free fast frame 62323: 45.10 mm at 2575 mm/s
+  235128 P04 right free fast frame 60472: 43.83 mm at 2664 mm/s
+  235128 P04 right free fast frame 61817: 41.53 mm at 4245 mm/s
+  234415 P04 left edge of view frame 37234: 40.31 mm at 2541 mm/s
+  235128 P04 right free fast frame 62846: 34.36 mm at 2536 mm/s
+
+wrote fit_inputs\evaluation_20261203_2355.json
+2026-12-02_233237: 297 labelled pairs -> drive_upload\2026-12-02_233237.zip (93 MB)
+2026-12-02_233302: 278 labelled pairs -> drive_upload\2026-12-02_233302.zip (85 MB)
+2026-12-02_233324: 294 labelled pairs -> drive_upload\2026-12-02_233324.zip (87 MB)
+2026-12-02_233415: 280 labelled pairs -> drive_upload\2026-12-02_233415.zip (85 MB)
+2026-12-02_233952: 1098 labelled pairs -> drive_upload\2026-12-02_233952.zip (332 MB)
+2026-12-02_234415: 760 labelled pairs -> drive_upload\2026-12-02_234415.zip (243 MB)
+2026-12-02_234525: 285 labelled pairs -> drive_upload\2026-12-02_234525.zip (85 MB)
+2026-12-02_234546: 299 labelled pairs -> drive_upload\2026-12-02_234546.zip (89 MB)
+2026-12-02_234607: 299 labelled pairs -> drive_upload\2026-12-02_234607.zip (94 MB)
+2026-12-02_234822: 833 labelled pairs -> drive_upload\2026-12-02_234822.zip (249 MB)
+2026-12-02_235044: 686 labelled pairs -> drive_upload\2026-12-02_235044.zip (205 MB)
+2026-12-02_235128: 1095 labelled pairs -> drive_upload\2026-12-02_235128.zip (327 MB)
+2026-12-03_000019: 871 labelled pairs -> drive_upload\2026-12-03_000019.zip (269 MB)
+
+
+12 zip(s) packed before the "side" key (prose is correct; re-pack when convenient): 2026-11-06_035647, 2026-11-06_035726, 2026-11-06_035752, 2026-11-06_035809, ...
+91 of 91 zips OK in drive_upload
+next: drag these drive_upload/*.zip into the shared Drive's sessions/ folder

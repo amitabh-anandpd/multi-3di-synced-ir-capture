@@ -1,0 +1,24 @@
+{
+ "test": "P04",
+ "frames": 5462,
+ "ultraleap_mm": 18.8023268214548,
+ "cloud_mm": 14.246871464122894,
+ "val_mm": [
+  9.213044166564941,
+  9.20797061920166,
+  9.141867637634277,
+  9.230793952941895,
+  9.254705429077148
+ ],
+ "settings": {
+  "save_model": null,
+  "epochs": 40,
+  "batch": 128,
+  "points": 512,
+  "ensemble": 5,
+  "small": false,
+  "aug_strong": false,
+  "no_leap_features": false,
+  "max_flip": 1
+ }
+}

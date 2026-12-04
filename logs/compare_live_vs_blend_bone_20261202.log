@@ -1,0 +1,18 @@
+35936 frames common to live, blend; per-frame mean joint error (mm), median over frames; 'blend vs live' = median per-frame difference and share of frames where blend is better
+
+person pose                  frames sess  ultraleap       live      blend    blend - live  better
+P01    (all)                  11726   24       17.6       12.2       11.9           -0.27     72%
+P02    (all)                  12023   23       18.6       11.3       11.3           -0.13     59%
+P03    (all)                  12187   22       19.0       12.3       11.9           -0.47     76%
+all    (all)                  35936   69       18.4       12.0       11.7           -0.28     69%
+
+P01    fist still               297    1       21.9       16.8       16.1           -0.64     95%
+P02    fist still               499    2       21.1        8.3        7.3           -0.92     90%
+P03    fist still               557    2       25.2       18.8       17.1           -1.21     97%
+all    fist still              1353    5       21.7       16.2       15.5           -0.88     94%
+
+P01    grasping object          726    2       19.2       17.7       17.1           -0.45     78%   thumb tip 29/27/28  index tip 21/19/20
+P02    grasping object           51    1       21.3       18.6       18.0           -0.29     69%   thumb tip 43/33/34  index tip 19/17/17
+P03    grasping object          211    1       23.9       17.4       15.7           -1.75     98%   thumb tip 56/54/44  index tip 23/17/15
+all    grasping object          988    4       20.6       17.6       16.8           -0.61     82%   thumb tip 34/31/31  index tip 21/19/19
+

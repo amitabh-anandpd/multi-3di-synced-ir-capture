@@ -1,0 +1,5 @@
+35936 frames; joints ensemble spread median 1.60 mm per joint, cloud 3.29 mm
+  P01: inverse variance; mean cloud weight 0.21; mean error joints 13.66, cloud 13.50, average 13.37, disagreement-weighted 13.49 mm
+  P02: inverse variance; mean cloud weight 0.22; mean error joints 12.50, cloud 12.76, average 12.36, disagreement-weighted 12.34 mm
+  P03: inverse variance; mean cloud weight 0.21; mean error joints 13.65, cloud 13.20, average 13.15, disagreement-weighted 13.40 mm
+wrote training_results/blend/disagree_full/pred_<person>.npz

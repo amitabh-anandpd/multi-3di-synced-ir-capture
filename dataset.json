@@ -2090,6 +2090,526 @@
    "evaluation": "fit_inputs\\evaluation_20261201_1949.json",
    "drive_zip": "drive_upload\\2026-12-01_173451.zip",
    "drive_zip_mb": 157
+  },
+  "2026-12-02_233237": {
+   "person": "P04",
+   "hand": "left",
+   "notes": "P04 left open still",
+   "fps": {
+    "cam_A": 89.4,
+    "cam_B": 89.5
+   },
+   "rig_board": "sessions/2026-12-03_002436",
+   "rig_gap_mm": 2.87,
+   "rig_overlap_pct": 61,
+   "fused_frames": 297,
+   "fused_every": 3,
+   "rig_refined": false,
+   "fit_input": "fit_inputs\\2026-12-02_233237.npz",
+   "fit_frames": 297,
+   "smoothing_sigma": 2,
+   "palm_back_switches": 0,
+   "surface_mm": 2.573800662864692,
+   "surface_p90_mm": 2.696481750521233,
+   "vs_leapc_centred_mm": 2.305118187318522,
+   "evaluation": "fit_inputs\\evaluation_20261203_2355.json",
+   "drive_zip": "drive_upload\\2026-12-02_233237.zip",
+   "drive_zip_mb": 93
+  },
+  "2026-12-02_233302": {
+   "person": "P04",
+   "hand": "left",
+   "notes": "P04 left fist still",
+   "fps": {
+    "cam_A": 86.8,
+    "cam_B": 86.4
+   },
+   "rig_board": "sessions/2026-12-02_233151",
+   "rig_gap_mm": 1.83,
+   "rig_overlap_pct": 69,
+   "fused_frames": 278,
+   "fused_every": 3,
+   "rig_refined": false,
+   "fit_input": "fit_inputs\\2026-12-02_233302.npz",
+   "fit_frames": 278,
+   "smoothing_sigma": 2,
+   "palm_back_switches": 0,
+   "surface_mm": 2.18839748114706,
+   "surface_p90_mm": 2.455410563637947,
+   "vs_leapc_centred_mm": 3.1111564509492142,
+   "evaluation": "fit_inputs\\evaluation_20261203_2355.json",
+   "drive_zip": "drive_upload\\2026-12-02_233302.zip",
+   "drive_zip_mb": 85
+  },
+  "2026-12-02_233324": {
+   "person": "P04",
+   "hand": "left",
+   "notes": "P04 left pinch still",
+   "fps": {
+    "cam_A": 89.0,
+    "cam_B": 89.0
+   },
+   "rig_board": "sessions/2026-12-02_233151",
+   "rig_gap_mm": 2.44,
+   "rig_overlap_pct": 70,
+   "fused_frames": 294,
+   "fused_every": 3,
+   "rig_refined": false,
+   "fit_input": "fit_inputs\\2026-12-02_233324.npz",
+   "fit_frames": 294,
+   "smoothing_sigma": 2,
+   "palm_back_switches": 0,
+   "surface_mm": 2.318957525940314,
+   "surface_p90_mm": 2.430714869541282,
+   "vs_leapc_centred_mm": 3.2551802084728014,
+   "evaluation": "fit_inputs\\evaluation_20261203_2355.json",
+   "drive_zip": "drive_upload\\2026-12-02_233324.zip",
+   "drive_zip_mb": 87
+  },
+  "2026-12-02_233348": {
+   "person": "P04",
+   "hand": "left",
+   "notes": "P04 left spread still",
+   "fps": {
+    "cam_A": 87.9,
+    "cam_B": 88.0
+   },
+   "rig_board": "sessions/2026-12-02_233151",
+   "rig_gap_mm": 3.23,
+   "rig_overlap_pct": 67,
+   "fused_frames": 288,
+   "fused_every": 3,
+   "rig_refined": false
+  },
+  "2026-12-02_233415": {
+   "person": "P04",
+   "hand": "left",
+   "notes": "P04 left point still",
+   "fps": {
+    "cam_A": 86.3,
+    "cam_B": 86.4
+   },
+   "rig_board": "sessions/2026-12-03_000112",
+   "rig_gap_mm": 2.78,
+   "rig_overlap_pct": 44,
+   "fused_frames": 280,
+   "fused_every": 3,
+   "rig_refined": false,
+   "fit_input": "fit_inputs\\2026-12-02_233415.npz",
+   "fit_frames": 280,
+   "smoothing_sigma": 2,
+   "palm_back_switches": 0,
+   "surface_mm": 2.6419819705243723,
+   "surface_p90_mm": 2.8189990129714655,
+   "vs_leapc_centred_mm": 2.0133322453469065,
+   "evaluation": "fit_inputs\\evaluation_20261203_2355.json",
+   "drive_zip": "drive_upload\\2026-12-02_233415.zip",
+   "drive_zip_mb": 85
+  },
+  "2026-12-02_233449": {
+   "person": "P04",
+   "hand": "left",
+   "notes": "P04 left open close slow",
+   "fps": {
+    "cam_A": 89.3,
+    "cam_B": 89.3
+   },
+   "rig_board": "sessions/2026-12-03_000112",
+   "rig_gap_mm": 4.38,
+   "rig_overlap_pct": 64,
+   "fused_frames": 887,
+   "fused_every": 3,
+   "rig_refined": false
+  },
+  "2026-12-02_233542": {
+   "person": "P04",
+   "hand": "left",
+   "notes": "P04 left finger counting",
+   "fps": {
+    "cam_A": 86.6,
+    "cam_B": 86.6
+   },
+   "rig_board": "sessions/2026-12-03_000112",
+   "rig_gap_mm": 3.45,
+   "rig_overlap_pct": 55,
+   "fused_frames": 842,
+   "fused_every": 3,
+   "rig_refined": false
+  },
+  "2026-12-02_233627": {
+   "person": "P04",
+   "hand": "left",
+   "notes": "P04 left pinches each finger",
+   "fps": {
+    "cam_A": 89.4,
+    "cam_B": 89.4
+   },
+   "rig_board": "sessions/2026-12-03_000112",
+   "rig_gap_mm": 3.79,
+   "rig_overlap_pct": 68,
+   "fused_frames": 890,
+   "fused_every": 3,
+   "rig_refined": true
+  },
+  "2026-12-02_233710": {
+   "person": "P04",
+   "hand": "left",
+   "notes": "P04 left wrist rotation",
+   "fps": {
+    "cam_A": 89.3,
+    "cam_B": 89.3
+   },
+   "rig_board": "sessions/2026-12-03_000112",
+   "rig_gap_mm": 3.46,
+   "rig_overlap_pct": 38,
+   "fused_frames": 887,
+   "fused_every": 3,
+   "rig_refined": false
+  },
+  "2026-12-02_233812": {
+   "person": "P04",
+   "hand": "left",
+   "notes": "P04 left grasping object",
+   "fps": {
+    "cam_A": 89.5,
+    "cam_B": 89.5
+   },
+   "rig_board": "sessions/2026-12-03_000112",
+   "rig_gap_mm": 3.49,
+   "rig_overlap_pct": 44,
+   "fused_frames": 892,
+   "fused_every": 3,
+   "rig_refined": true
+  },
+  "2026-12-02_233858": {
+   "person": "P04",
+   "hand": "left",
+   "notes": "P04 left free slow",
+   "fps": {
+    "cam_A": 87.3,
+    "cam_B": 87.5
+   },
+   "rig_board": "sessions/2026-12-03_000112",
+   "rig_gap_mm": 3.09,
+   "rig_overlap_pct": 71,
+   "fused_frames": 858,
+   "fused_every": 3,
+   "rig_refined": true
+  },
+  "2026-12-02_233952": {
+   "person": "P04",
+   "hand": "left",
+   "notes": "P04 left free fast",
+   "fps": {
+    "cam_A": 85.8,
+    "cam_B": 85.7
+   },
+   "rig_board": "sessions/2026-12-03_000112",
+   "rig_gap_mm": 2.38,
+   "rig_overlap_pct": 67,
+   "fused_frames": 1239,
+   "fused_every": 2,
+   "rig_refined": true,
+   "fit_input": "fit_inputs\\2026-12-02_233952.npz",
+   "fit_frames": 1098,
+   "smoothing_sigma": 1,
+   "palm_back_switches": 7,
+   "surface_mm": 2.931716845259897,
+   "surface_p90_mm": 4.158710956364216,
+   "vs_leapc_centred_mm": 10.012891033171357,
+   "evaluation": "fit_inputs\\evaluation_20261203_2355.json",
+   "drive_zip": "drive_upload\\2026-12-02_233952.zip",
+   "drive_zip_mb": 332
+  },
+  "2026-12-02_234415": {
+   "person": "P04",
+   "hand": "left",
+   "notes": "P04 left edge of view",
+   "fps": {
+    "cam_A": 86.9,
+    "cam_B": 86.8
+   },
+   "rig_board": "sessions/2026-12-03_000112",
+   "rig_gap_mm": 2.83,
+   "rig_overlap_pct": 60,
+   "fused_frames": 839,
+   "fused_every": 3,
+   "rig_refined": false,
+   "fit_input": "fit_inputs\\2026-12-02_234415.npz",
+   "fit_frames": 760,
+   "smoothing_sigma": 1,
+   "palm_back_switches": 4,
+   "surface_mm": 2.494098217202957,
+   "surface_p90_mm": 2.9148158347638367,
+   "vs_leapc_centred_mm": 6.470616575678832,
+   "evaluation": "fit_inputs\\evaluation_20261203_2355.json",
+   "drive_zip": "drive_upload\\2026-12-02_234415.zip",
+   "drive_zip_mb": 243
+  },
+  "2026-12-02_234525": {
+   "person": "P04",
+   "hand": "right",
+   "notes": "P04 right fist still",
+   "fps": {
+    "cam_A": 87.9,
+    "cam_B": 87.8
+   },
+   "rig_board": "sessions/2026-12-02_233151",
+   "rig_gap_mm": 2.2,
+   "rig_overlap_pct": 85,
+   "fused_frames": 286,
+   "fused_every": 3,
+   "rig_refined": true,
+   "fit_input": "fit_inputs\\2026-12-02_234525.npz",
+   "fit_frames": 285,
+   "smoothing_sigma": 2,
+   "palm_back_switches": 0,
+   "surface_mm": 2.2212829190811805,
+   "surface_p90_mm": 2.304587793114621,
+   "vs_leapc_centred_mm": 3.087975921922699,
+   "evaluation": "fit_inputs\\evaluation_20261203_2355.json",
+   "drive_zip": "drive_upload\\2026-12-02_234525.zip",
+   "drive_zip_mb": 85
+  },
+  "2026-12-02_234546": {
+   "person": "P04",
+   "hand": "right",
+   "notes": "P04 right pinch still",
+   "fps": {
+    "cam_A": 89.9,
+    "cam_B": 89.8
+   },
+   "rig_board": "sessions/2026-12-02_233151",
+   "rig_gap_mm": 1.93,
+   "rig_overlap_pct": 55,
+   "fused_frames": 300,
+   "fused_every": 3,
+   "rig_refined": false,
+   "fit_input": "fit_inputs\\2026-12-02_234546.npz",
+   "fit_frames": 299,
+   "smoothing_sigma": 2,
+   "palm_back_switches": 0,
+   "surface_mm": 2.715519155950704,
+   "surface_p90_mm": 3.1772565975819487,
+   "vs_leapc_centred_mm": 9.632853357370145,
+   "evaluation": "fit_inputs\\evaluation_20261203_2355.json",
+   "drive_zip": "drive_upload\\2026-12-02_234546.zip",
+   "drive_zip_mb": 89
+  },
+  "2026-12-02_234607": {
+   "person": "P04",
+   "hand": "right",
+   "notes": "P04 right spread still",
+   "fps": {
+    "cam_A": 89.9,
+    "cam_B": 89.9
+   },
+   "rig_board": "sessions/2026-12-03_002436",
+   "rig_gap_mm": 1.51,
+   "rig_overlap_pct": 87,
+   "fused_frames": 299,
+   "fused_every": 3,
+   "rig_refined": true,
+   "fit_input": "fit_inputs\\2026-12-02_234607.npz",
+   "fit_frames": 299,
+   "smoothing_sigma": 2,
+   "palm_back_switches": 0,
+   "surface_mm": 2.603876593398697,
+   "surface_p90_mm": 3.3072472675780977,
+   "vs_leapc_centred_mm": 2.1424420731183376,
+   "evaluation": "fit_inputs\\evaluation_20261203_2355.json",
+   "drive_zip": "drive_upload\\2026-12-02_234607.zip",
+   "drive_zip_mb": 94
+  },
+  "2026-12-02_234822": {
+   "person": "P04",
+   "hand": "right",
+   "notes": "P04 right pinches each finger",
+   "fps": {
+    "cam_A": 87.7,
+    "cam_B": 87.9
+   },
+   "rig_board": "sessions/2026-12-02_233151",
+   "rig_gap_mm": 2.41,
+   "rig_overlap_pct": 88,
+   "fused_frames": 862,
+   "fused_every": 3,
+   "rig_refined": true,
+   "fit_input": "fit_inputs\\2026-12-02_234822.npz",
+   "fit_frames": 833,
+   "smoothing_sigma": 1,
+   "palm_back_switches": 0,
+   "surface_mm": 2.5784863858677647,
+   "surface_p90_mm": 3.1307314568798046,
+   "vs_leapc_centred_mm": 12.30153746774171,
+   "evaluation": "fit_inputs\\evaluation_20261203_2355.json",
+   "drive_zip": "drive_upload\\2026-12-02_234822.zip",
+   "drive_zip_mb": 249
+  },
+  "2026-12-02_234909": {
+   "person": "P04",
+   "hand": "right",
+   "notes": "P04 right wrist rotation",
+   "fps": {
+    "cam_A": 88.6,
+    "cam_B": 88.6
+   },
+   "rig_board": "sessions/2026-12-02_233151",
+   "rig_gap_mm": 3.03,
+   "rig_overlap_pct": 64,
+   "fused_frames": 873,
+   "fused_every": 3,
+   "rig_refined": true
+  },
+  "2026-12-02_234957": {
+   "person": "P04",
+   "hand": "right",
+   "notes": "P04 right grasping object",
+   "fps": {
+    "cam_A": 87.0,
+    "cam_B": 87.1
+   },
+   "rig_board": "sessions/2026-12-03_000112",
+   "rig_gap_mm": 4.06,
+   "rig_overlap_pct": 45,
+   "fused_frames": 847,
+   "fused_every": 3,
+   "rig_refined": false
+  },
+  "2026-12-02_235044": {
+   "person": "P04",
+   "hand": "right",
+   "notes": "P04 right free slow",
+   "fps": {
+    "cam_A": 88.9,
+    "cam_B": 88.7
+   },
+   "rig_board": "sessions/2026-12-02_233151",
+   "rig_gap_mm": 2.43,
+   "rig_overlap_pct": 72,
+   "fused_frames": 875,
+   "fused_every": 3,
+   "rig_refined": true,
+   "fit_input": "fit_inputs\\2026-12-02_235044.npz",
+   "fit_frames": 686,
+   "smoothing_sigma": 1,
+   "palm_back_switches": 5,
+   "surface_mm": 2.760312918566753,
+   "surface_p90_mm": 3.453698067949773,
+   "vs_leapc_centred_mm": 12.253131861350765,
+   "evaluation": "fit_inputs\\evaluation_20261203_2355.json",
+   "drive_zip": "drive_upload\\2026-12-02_235044.zip",
+   "drive_zip_mb": 205
+  },
+  "2026-12-02_235128": {
+   "person": "P04",
+   "hand": "right",
+   "notes": "P04 right free fast",
+   "fps": {
+    "cam_A": 87.6,
+    "cam_B": 87.7
+   },
+   "rig_board": "sessions/2026-12-03_000112",
+   "rig_gap_mm": 2.38,
+   "rig_overlap_pct": 77,
+   "fused_frames": 1289,
+   "fused_every": 2,
+   "rig_refined": true,
+   "fit_input": "fit_inputs\\2026-12-02_235128.npz",
+   "fit_frames": 1095,
+   "smoothing_sigma": 1,
+   "palm_back_switches": 9,
+   "surface_mm": 2.911523916548333,
+   "surface_p90_mm": 3.9869640140280174,
+   "vs_leapc_centred_mm": 14.246659002950967,
+   "evaluation": "fit_inputs\\evaluation_20261203_2355.json",
+   "drive_zip": "drive_upload\\2026-12-02_235128.zip",
+   "drive_zip_mb": 327
+  },
+  "2026-12-02_235219": {
+   "person": "P04",
+   "hand": "right",
+   "notes": "P04 right edge of view",
+   "fps": {
+    "cam_A": 85.4,
+    "cam_B": 85.0
+   },
+   "rig_board": "sessions/2026-12-03_002436",
+   "rig_gap_mm": 3.69,
+   "rig_overlap_pct": 47,
+   "fused_frames": 801,
+   "fused_every": 3,
+   "rig_refined": true
+  },
+  "2026-12-02_235308": {
+   "person": "P04",
+   "hand": "right",
+   "notes": "P04 right depth sweep",
+   "fps": {
+    "cam_A": 89.2,
+    "cam_B": 89.2
+   },
+   "rig_board": "sessions/2026-12-03_002436",
+   "rig_gap_mm": 3.07,
+   "rig_overlap_pct": 81,
+   "fused_frames": 882,
+   "fused_every": 3,
+   "rig_refined": true
+  },
+  "2026-12-02_235808": {
+   "person": "P04",
+   "hand": "left",
+   "notes": "P04 left depth sweep",
+   "fps": {
+    "cam_A": 89.6,
+    "cam_B": 89.6
+   },
+   "rig_board": "sessions/2026-12-03_000112",
+   "rig_gap_mm": 4.57,
+   "rig_overlap_pct": 50,
+   "fused_frames": 880,
+   "fused_every": 3,
+   "rig_refined": false
+  },
+  "2026-12-03_000019": {
+   "person": "P04",
+   "hand": "right",
+   "notes": "P04 right finger counting",
+   "fps": {
+    "cam_A": 89.5,
+    "cam_B": 89.5
+   },
+   "rig_board": "sessions/2026-12-03_000112",
+   "rig_gap_mm": 2.13,
+   "rig_overlap_pct": 79,
+   "fused_frames": 873,
+   "fused_every": 3,
+   "rig_refined": true,
+   "fit_input": "fit_inputs\\2026-12-03_000019.npz",
+   "fit_frames": 871,
+   "smoothing_sigma": 1,
+   "palm_back_switches": 0,
+   "surface_mm": 2.345167748487458,
+   "surface_p90_mm": 2.8158243124015208,
+   "vs_leapc_centred_mm": 9.518281630734787,
+   "evaluation": "fit_inputs\\evaluation_20261203_2355.json",
+   "drive_zip": "drive_upload\\2026-12-03_000019.zip",
+   "drive_zip_mb": 269
+  },
+  "2026-12-03_000454": {
+   "person": "P04",
+   "hand": "right",
+   "notes": "P04 right open still",
+   "fps": {
+    "cam_A": 88.7,
+    "cam_B": 88.6
+   },
+   "rig_board": "sessions/2026-12-02_233151",
+   "rig_gap_mm": 5.32,
+   "rig_overlap_pct": 78,
+   "fused_frames": 290,
+   "fused_every": 3,
+   "rig_refined": false
   }
  }
 }

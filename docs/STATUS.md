@@ -1634,3 +1634,355 @@ frame from a model that never saw its person; per-frame mean joint error, median
   the frames are at 200-250 mm. The protocol should cover near and far.
 - **Frames tracked only by cam_B** (right hands, moved over through the rig) are the weakest: 15.6 mm, gain 3.6
   (cam_A left 10.9, cam_A right 10.8).
+
+## Per-person shape features and an anatomical bone-length loss (2026-12-02)
+
+From the literature review: (1) condition on the person's hand shape (identity-aware hand models; MEgATrack's per-user
+scale), here the median of Ultraleap's own 20 bone lengths over the recording, `leap_correct.py --shape-feats`;
+(2) an anatomical prior (Spurr et al., ECCV 2020), here a bone-length loss on the corrected hand, `--bone-w`.
+Dataset v2, leave one person out; results in `training_results/leap_correct_v2/shape_bone/`:
+
+| model | P01 | P02 | P03 | median metric | mean metric | wrist-rel | vs clicks |
+|---|---|---|---|---|---|---|---|
+| one network (reference) | 11.3 | 9.2 | 10.8 | 10.45 | 12.77 | 11.38 | 12.35 |
+| + shape features | 11.4 | 9.7 | 11.1 | 10.74 | 12.86 | 11.75 | 12.97 |
+| + bone loss 0.3 | 11.7 | 9.6 | 10.7 | 10.63 | 12.93 | 11.53 | 12.41 |
+| + bone loss 1 | 11.2 | 9.4 | 10.4 | 10.35 | 12.62 | 11.54 | 12.37 |
+| + both | 11.4 | 9.3 | 11.6 | 10.78 | 12.97 | 11.89 | 12.56 |
+| ensemble of 5 (live model until now) | 10.9 | 9.2 | 10.5 | 10.20 | 12.35 | 11.25 | 12.24 |
+| **ensemble of 5 + bone loss 1** | 10.9 | **8.7** | **10.4** | **10.00** | 12.39 | **11.07** | **12.03** |
+| blend (joints ensemble + cloud ensemble) | 10.7 | 8.9 | 10.3 | 9.98 | 12.16 | 11.18 | 12.14 |
+| **blend with the bone-loss ensemble** | **10.5** | **8.8** | 10.3 | **9.87** | 12.15 | 11.18 | 12.15 |
+
+- **Shape features over-fit**: with two training people per fold the model sees two hand shapes, so the bone lengths
+  only identify the person. Per-person conditioning needs many people.
+- **The bone-length loss helps at ensemble scale** (single networks are too noisy to tell): live model 10.20 -> 10.00,
+  finger pose 11.25 -> 11.07, **hand clicks 12.24 -> 12.03**; blend 9.98 -> 9.87. Frame by frame the gain is small:
+  -0.05 mm per frame, 54 % of frames, 38 of 69 sessions (`logs/compare_bone_live_20261202.log`); mostly P02 (-0.13),
+  P03 about even. **Adopted**: the live and blend models are retrained with `--bone-w 1` (no cost at run time).
+- On the clicks the bone-loss live model (12.03) now edges the blend (12.15) while the blend wins on the labels (9.87
+  vs 10.00); the click set is small (74 moments), so both are within its noise. The blend stays the recordings model.
+
+## Uncertainty-weighted blending: tried, the plain average stays (2026-12-03)
+
+Item 3 of the literature review: weight the joints and cloud corrections per frame and per joint by how reliable each
+is, instead of 50/50. Both models with the bone-length loss; mean per-frame joint error (mm), each person scored with
+nothing chosen on them (`logs/gate_blend_20261203.log`, `logs/disagree_blend_*_20261203.log`):
+
+| combination | P01 | P02 | P03 |
+|---|---|---|---|
+| **plain average (kept)** | **13.37** | 12.36 | **13.15** |
+| learned gate (mixture of experts; Ultraleap features + model disagreement; `tools/gate_blend.py`) | 13.50 | 12.52 | 13.45 |
+| joints-ensemble disagreement, constant chosen on the other two (`tools/disagree_blend.py`) | 13.42 | 12.50 | 13.19 |
+| inverse variance from both ensembles' disagreement (deep ensembles, Lakshminarayanan et al. 2017; Ada job 112708) | 13.49 | **12.34** | 13.40 |
+
+- The **gate** switches hard between the models (weights 0.01-1.00) on patterns from two people and loses the error
+  cancellation of averaging.
+- **Ensemble disagreement does not track the error here**: the joints ensemble's five networks agree within 1.6 mm per
+  joint (the cloud's within 3.3 mm) while the error is ~13 mm. Most of the error is shared by all the networks (label
+  noise, what Ultraleap cannot see), so inverse variance gives the cloud only 21 % weight although it is not less
+  accurate. With three people the plain average remains the best combination.
+
+## Hand-size augmentation ("virtual people"): worse (2026-12-03)
+
+`leap_correct.py --size-aug S`: training copies of each recording with the hand (Ultraleap's joints and the label)
+scaled about Ultraleap's wrist by one factor per recording in [1-S, 1+S], as other people's hand sizes. Ada job 112786
+(`tools/ada_leap.sbatch`, CPU; `training_results/leap_ada/`), one network each:
+
+| variant | P01 | P02 | P03 | median metric | mean metric | wrist-rel |
+|---|---|---|---|---|---|---|
+| reference (no augmentation) | 11.7 | 9.6 | 10.8 | **10.68** | **12.71** | **11.59** |
+| +-10 % | 11.5 | 9.9 | 11.3 | 10.90 | 13.19 | 12.37 |
+| +-15 % | 11.9 | 10.1 | 11.1 | 11.05 | 13.13 | 12.51 |
+| +-10 %, two copies | 11.5 | 10.1 | 11.4 | 11.00 | 13.24 | 12.19 |
+
+- Worse on every measure: Ultraleap's error does not scale with the hand, so a scaled hand is not a believable person.
+  Not adopted.
+- The same reference gives 10.68 on Ada and 10.45 on the PC (PyTorch versions and threads): single networks differ by
+  ~0.2 mm between runs, which is why every adopted change was confirmed with the 5-network ensemble and frame by frame.
+- With three people the joint-level ideas are used up (bone loss and the blend kept; shape features, size augmentation,
+  gating and uncertainty weighting not). The next real test is dataset v3 (P04): three training people per fold.
+  `tools/ada_cloud.sbatch` now takes any number of people (`PEOPLE`, `DATA`).
+
+## Is a person's shape measurable? Diagnostic from the review in docs/prompt.md (2026-12-03)
+
+The review asked for a check before any shape conditioning: are Ultraleap's bone lengths stable and person-specific?
+`tools/shape_diag.py` on the held-out predictions (69 sessions, P01-P03; `logs/shape_diag_20261203.log`):
+
+| | Ultraleap bones | label (MANO fit) bones |
+|---|---|---|
+| spread of a session's median bone length within one person | 2.67 mm | 1.05 mm |
+| spread between the three people's means | 0.56 mm | 0.59 mm |
+| ratio between / within | 0.2 | 0.6 |
+
+- **Ultraleap's bone lengths do not identify the person**: the session-to-session spread within one person is 5x the
+  difference between people, and they track the MANO lengths across sessions at r = 0.10 only. The total hand size
+  agrees with the label's at r = 0.07. It reports a hand size that moves with pose and view, not the anatomy (it is
+  also a constant 0.85 of the MANO size for every person). This is why the earlier shape features only over-fitted.
+- **The three people have almost the same hand**: label bone totals 888 / 868 / 878 mm (2 % apart), and even the MANO
+  lengths differ between people by little more than between one person's sessions. Shape is not yet an axis the data
+  can teach; per-person MANO shape (the review's fallback: one beta per person from fused clouds) would give the model
+  three nearly equal numbers.
+- **Decision**: no shape conditioning now. Revisit when the people differ more (P04 first: check its label bone totals
+  against these; ideally a child or very large hand). The review's zero-shot vs personalised evaluation protocol is
+  kept for that experiment. The anatomical loss is already in (bone-length, adopted); joint-angle and palm terms are
+  the remaining part of Spurr et al. and a possible small experiment.
+
+## Joint-angle and palm-structure losses: no gain (2026-12-03)
+
+Priority 1 of the second review (`docs/prompt1.md`): extend the adopted bone-length loss with the other two soft
+priors of Spurr et al. (ECCV 2020): `--angle-w` (degrees the 15 finger-joint bend angles fall outside the range the
+training labels span, 0.5-99.5 percentile) and `--palm-w` (the 15 wrist/knuckle distances kept as in the label). Each is
+added to the adopted 5-network ensemble with bone loss 1 (dropout 0.3, wd 1e-2), leave one person out, Ada job 112833
+(`training_results/leap_ada/e*.json`, `logs/ada_leap_112833_*.log`). Mean of the three people's session medians (mm):
+
+| variant | P01 | P02 | P03 | mean | wrist-rel |
+|---|---|---|---|---|---|
+| E1 bone loss only (reference) | 10.73 | 8.69 | 10.27 | **9.90** | **11.07** |
+| E2 + angle limits, weight 0.1 | 10.79 | 8.69 | 10.30 | 9.93 | 11.09 |
+| E2 + angle limits, weight 0.5 | 10.78 | 8.66 | 10.28 | 9.91 | 11.07 |
+| E3 + palm structure, weight 1 | 10.94 | 8.74 | 10.39 | 10.02 | 11.17 |
+| E3 + palm structure, weight 3 | 11.26 | 8.79 | 10.54 | 10.20 | 11.38 |
+| E4 angle 0.1 + palm 1 | 10.90 | 8.75 | 10.39 | 10.01 | 11.21 |
+
+- **Angle limits do nothing**: the corrected hand already stays inside the range the labels span, so the penalty is almost
+  never active (9.90 -> 9.91-9.93 is noise).
+- **Palm structure hurts, more with more weight**: the labels' palm is not perfectly rigid (MANO fit noise), so matching
+  it pulls the correction away from the label elsewhere.
+- **Not adopted.** The bone-length loss stays the only anatomical term. The remaining structure error is in the
+  fingertips (the label's finger lengths vs the clicked landmarks), which a prior on the same labels cannot fix:
+  better labels (more clicked tips and distal joints) are the next lever.
+
+## HaMeR (RGB hand-mesh transformer) on our IR images, off the shelf: not better (2026-12-03)
+
+Feasibility test of step 1 of the HaMeR plan (Pavlakos et al., CVPR 2024, MIT; ViT-H, trained on RGB): 1,696 labelled
+frames of dataset v2 (up to 25 per session, from all 69 sessions), the rectified left IR image of the camera the hand
+faces, cropped from a box around Ultraleap's joints (no label used), run through the released checkpoint on Ada
+(`tools/hamer_crops.py`, `hamer_infer.py`, `ada_hamer.sbatch`, `mano_np1.py`; scored by `tools/hamer_score.py`,
+`logs/hamer_score_20261203.log`). Scored the standard way for hand pose: **PA-MPJPE** (each predicted hand rotated,
+scaled and moved onto the label first, so it measures the articulation only), median over frames, mm. Our models are
+held-out, HaMeR never saw any of our data:
+
+| | Ultraleap | our live model | our blend | HaMeR |
+|---|---|---|---|---|
+| all | 11.9 | 9.7 | **9.6** | 12.5 |
+| P01 / P02 / P03 | 11.8 / 12.0 / 11.8 | 9.5 / 9.6 / 9.9 | 9.5 / 9.6 / 9.7 | 12.4 / 11.7 / 13.3 |
+| knuckle / middle / end joint | 10.4 / 9.5 / 10.0 | 6.9 / 8.0 / 8.5 | 6.6 / 8.0 / 8.4 | 9.2 / 9.3 / 10.2 |
+| tip | 16.4 | 13.2 | 13.3 | 18.5 |
+| fist still / grasping object | 15.6 / 15.6 | 11.6 / 13.8 | 12.2 / 13.3 | 15.4 / 16.7 |
+
+- **HaMeR is about as good as Ultraleap (12.5 vs 11.9) and clearly worse than our corrections (9.6)**, on every person
+  and on every joint type; it is better than our blend on 14 % of frames. Even where Ultraleap is weakest (fists,
+  grasps) it only matches Ultraleap, and its tips (18.5) are the worst of the four.
+- **As a third expert**: aligned onto our blend (rigid and scale, no label used) and averaged with it, weight 0.2 gives
+  11.83 -> 11.66 mm (the weight was picked on the same frames, so an upper bound) and 0.5 is worse (12.21). That is
+  inside the noise, for a ViT-H that is far too heavy for the live path.
+- **Decision: stop here.** Step 2 (a third expert) is not worth building, and step 3 (fine-tuning the head on our labels)
+  would train a 600 M-parameter model on three people. An IR-trained or synthetic-pretrained model (item 4) is the
+  better use of effort once P04 is in. HaMeR stays on the list of baselines for the paper: the RGB-trained
+  state of the art is no better than the sensor's own tracking on this IR data.
+
+## P04 fusion finished; waiting for the shape clicks (2026-12-03)
+
+`process.py --refine` on the 26 kept takes with their per-take rigs (`logs/process_P04_20261203.log`): 13 pass the rig
+check (gap <= 3 mm: left 6, right 7; the right hand is the cleaner side, 1.5-2.4 mm on the stills) and are fused,
+waiting for the hand-shape clicks; 13 are over 3 mm (left spread, open-close, counting, pinches, wrist rotation, grasp,
+free slow, depth sweep; right open still, wrist rotation, grasp, ...) and are not packed. Next: the user clicks the open
+and spread stills of each hand (`tools/click_joints.py --person P04 --hand left|right --poses open spread --per 8`),
+then `process.py --no-fuse` on the fused sessions fits the shapes and packs them.
+
+P04 shapes fitted and 13 takes packed (2026-12-03, `logs/process_P04_pack*_20261203.log`): left shape from 26 clicked
+moments (cloud distance 2.57 mm), right from 16 (2.84 mm). **P04 has the broadest hand so far**: palm width 79.7 mm
+(left) / 86.4 mm (right) against P01 68.9 / 70.4, P02 68.8 / 73.7, P03 76.3 / 82.8, so the shape range is now real, and
+the shape-conditioning experiment (zero-shot vs personalised, `docs/prompt.md`) can be rerun once dataset v3 exists.
+Packed: left 6 (open, fist, pinch, point stills, free fast, edge of view), right 7 (fist, pinch, spread, counting,
+pinches, free slow, free fast); the 13 takes with a rig gap over 3 mm stay out for now. The 13 fit inputs are staged
+in `kaggle_upload_p04/` (git-ignored) for the Kaggle MANO fit.
+
+## Per-person offset calibration: a constant offset does not help (2026-12-04)
+
+The blend leaves a steady per-joint offset per person and hand (2.3-5.4 mm in the hand frame, tips 3.0-8.2 mm). Could a
+short calibration remove it? `tools/personal_calib.py` on the held-out predictions: take the mean leftover offset (label
+minus prediction, in the hand's own frame) from one calibration take, subtract it from the same person's and hand's
+other sessions, score only those other sessions (`logs/personal_calib_v2_20261204.log`). Labels for the calibration come
+from our own stereo pipeline, so a new user would need a fused take, not clicks.
+
+- Open still only, no shrinkage: P01/P02/P03 10.55/8.89/10.84 -> 13.49/11.82/13.39, clearly **worse**; with shrinkage
+  (k = 300) back to about equal. Open + spread stills: worse or equal at every shrinkage. A moving take (open-close
+  slow) with k = 300: -0.5 mm for P03 only, +0.5 for P01, 0 for P02: noise.
+- Why: the leftover offset is not constant, it depends on the pose (the same reason the correction is a pose-dependent
+  network and not one offset per joint). An offset measured at an open hand is wrong for a fist.
+- **Decision: no per-person offset calibration.** A calibration that carries over would have to be pose-dependent, i.e.
+  a per-person adapter on the network itself (few-shot adaptation) which needs far more calibration frames than a still.
+  Shape conditioning with P04 (broadest hand) is the remaining personalisation test, after dataset v3 models exist.
+
+## Literature and code surveyed for the next gains (2026-12-04)
+
+Matched to the measured error sources (fingertips 35 % of the rest, label noise 10.6 mm from clicks and 108 palm/back
+flips, curled hands, cam_B-only frames). Search results only, none of these is run yet:
+
+| source of error | idea | references |
+|---|---|---|
+| labels from the cloud alone (flips, hidden fingers) | add the learned correction's joints as a pose prior in the MANO fit, refit, retrain; check against the clicks to catch circularity | multiview bootstrapping (Simon et al. 2017, arXiv 1704.07809); HaMuCo (Zheng et al., ICCV 2023) learns from noisy multi-view pseudo labels with MANO as decoder; Ren et al. (CVPR 2022) learned cross-view fusion instead of a median; UST-Hand (arXiv 2605.17742) |
+| joint offsets can be anatomically invalid | predict MANO pose + a per-person shape instead of 63 free offsets (IK network): bones fixed by the shape, tips follow the pose | IKNet (Zhou et al., CVPR 2020); biomechanical IK net (arXiv 2303.14838); HybrIK (arXiv 2011.14672) |
+| point cloud network over-fits 3 people | point-wise regression (offsets/heat-maps per point) instead of one global vector | Hand PointNet (Ge et al., CVPR 2018), point-to-point regression PointNet (Ge et al.), HandFoldingNet (ICCV 2021; github cwc1260/HandFold), HandDAGT (github cwc1260/HandDAGT), IPNet (github PengfeiRen96/IPNet) |
+| per-user and per-session drift | test-time adaptation with a self-supervised consistency loss; here the two cameras' own tracking give a free consistency signal | V-HPOT (WACV 2026, egocentric 3D hand pose, test-time optimisation); body-pose online TTA (AAAI 2026) |
+| fingertip definition | label/click disagreement on tip and finger length is a convention gap, not a model gap | MANO tip vertices differ between datasets (DexYCB, InterHand2.6M annotate the tip themselves) |
+
+## First four-person run (dataset v3) and a flipped P04 label found (2026-12-04)
+
+Adopted joints ensemble (5 networks, bone loss 1), leave one person out over four people (`logs/leap_correct_v3_ens5_bone1_20261204.log`,
+median per person, mm): P01 11.03, P02 8.89, P03 10.05, **P04 13.13** (Ultraleap 16.5 / 16.7 / 18.2 / 17.7). Mean of P01-P03
+9.99 vs 9.90 with two training people: a third person did not help the other three (inside the 0.2 mm noise), and P04
+is the hardest person. P04's gain is concentrated where it is large (left open/edge/point stills 41-43 %) and near zero
+on the right spread still (24.5 -> 24.3) and the pinch stills.
+- **Cause of the right spread still: its label is flipped.** `tools/eval_clicks.py` (now skips clicked sessions that have
+  no fit) puts P04's right spread still at 61 mm from the hand clicks (P03's right open/spread stills: 4.0 / 12.4 mm; P04's
+  left open still 11.8 mm). Overlaying the label on the image shows the thumb tip on the pinky side of the hand: palm and
+  back are swapped for the whole take. The fit looked fine (2.6 mm from the cloud, 0 palm/back switches) because a
+  flat spread hand is almost mirror-symmetric to the cloud, and Ultraleap, which seeds the fit, agrees with the flipped
+  hand. A contact sheet of the other 12 packed P04 takes (mid-take frame each) shows the thumb tip on the thumb in all of them.
+- **Fix**: that take is left out of `dataset_v3.json` (now 83 sessions, 46,771 frames; P04 12 sessions: left 6, right 6)
+  and listed in its excluded sessions; the four-person run is repeated without it. Its zip stays on the Drive (as v2's
+  excluded takes did). A check to add to every new person: overlay the label on a mid-take frame of each session, and
+  score the clicked stills against the labels, before training.
+
+Repeated without the flipped take (`logs/leap_correct_v3_ens5_bone1_b_20261204.log`, `training_results/leap_correct_v3/`):
+P01 11.03, P02 8.98, P03 10.12, **P04 12.78** (Ultraleap 16.5 / 16.7 / 18.2 / 17.2); mean of P01-P03 10.04 vs 9.90 when trained
+on two people. **A third training person does not help the other three** (within noise, slightly worse), and P04, the
+broadest hand, is corrected least (25 % vs 33-46 %). Clicks (now 91 moments with P04's 17): model 13.1, labels 11.2,
+Ultraleap 20.7 mm. Reading: the correction has stopped gaining from more of the same kind of data; the leftover is
+person-specific (P04's hand is outside the training range) and in the label floor, which is why the fingertip refiner
+reads the fused cloud directly, and why shape conditioning is retested now that the shape range is real.
+
+## Fingertip refiner on the fused cloud: every person's tips improve (2026-12-04)
+
+The fingertips are 35 % of what the correction leaves, and the whole-hand cloud model sees 1,024 points for the entire
+hand. Option A of the review (`docs/prompt1.md`: joint-conditioned local point-cloud features), for the five tips:
+`tools/tip_cloud_prep.py` takes the fused-cloud points within 60 mm of each tip the held-out correction model predicts
+(5,000-24,000 points there; 512 kept), relative to that tip in the hand frame; `tools/tip_cloud_refiner.py` (a small
+PointNet, last layer starting at zero = no change) predicts the 3D offset to the label's tip. Training moves the tip by a
+random error (6 mm per axis) on two thirds of the steps, so the net has to find the tip in the cloud rather than learn one
+offset. Leave one person out over the four people, 200 frames per session (77,035 tips), Ada job 115337
+(`logs/ada_tips_115337.log`, `training_results/tips_ada/`). Mean tip error per held-out person (mm):
+
+| | P01 | P02 | P03 | P04 | mean |
+|---|---|---|---|---|---|
+| correction model (live, v3) | 19.73 | 19.27 | 18.91 | 21.46 | 19.84 |
+| + cloud tip refiner | 17.43 | 16.27 | 16.12 | 19.27 | 17.27 |
+| + cloud tip refiner, no camera id | 17.41 | 15.90 | 16.19 | 19.23 | **17.18** |
+| median tip error, correction / refined (no camera id) | 16.1 / 12.1 | 16.3 / 11.6 | 15.6 / 12.2 | 17.0 / 14.7 | |
+
+- **Every person and every finger improves** (62-68 % of tips better); the median tip error falls by about a quarter
+  (P04, the broadest hand, by 14 %). Full strength beats half strength (17.71), so it is not over-correcting.
+- The per-point camera id adds nothing: the variant without it is kept (fewer inputs).
+- Still to check before adoption: the whole-hand metric and the hand clicks (does it find the real fingertip or the
+  label's tip convention?). For that every frame is refined by the fold that never saw its person (`--apply`) and scored
+  with `leap_correct.py --external` (`tools/tip_external.py` builds the files).
+
+### Point-wise voting, whole-hand score and the hand clicks: adopted (2026-12-04)
+
+Point-wise regression (`--vote`, after Ge et al., Point-to-Point, ECCV 2018: every point predicts its own offset to the
+tip and a weight; the tip is the weighted average of the votes), Ada job 115363: mean tip error 19.84 -> **16.81 mm**
+(pooled 17.18); median per person 11.1 / 10.7 / 11.1 / 13.9 (pooled 12.1 / 11.6 / 12.2 / 14.7). Trained against 10 mm
+random errors instead of 6: 16.79, the same (6 mm kept). Every frame refined by the fold that never saw its person (`--apply`,
+jobs 115367 pooled / 115368 vote), turned into prediction files (`tools/tip_external.py`) and scored by
+`leap_correct.py --external` (`logs/tip_score_{pooled,vote}_20261204.log`, `training_results/tips/`):
+
+| model (four people, held out) | P01 | P02 | P03 | P04 | mean | clicks, all joints | clicks, fingertips |
+|---|---|---|---|---|---|---|---|
+| Ultraleap | 16.5 | 16.7 | 18.2 | 17.2 | 17.1 | 20.7 | 33.7 |
+| joints correction (live model, v3) | 11.03 | 8.98 | 10.12 | 12.78 | 10.73 | 13.1 | 18.2 |
+| + cloud tip refiner, pooled | 10.24 | 8.45 | 9.23 | 12.52 | 10.11 | 12.4 | 12.7 |
+| **+ cloud tip refiner, point voting** | **10.07** | **8.43** | **9.15** | **12.43** | **10.02** | **12.1** | **11.4** |
+| the labels themselves | | | | | | 11.2 | 10.9 |
+
+- **Every person's whole hand improves** (P01 -0.96, P02 -0.55, P03 -0.97, P04 -0.35 mm), and so does the finger pose
+  (wrist-relative P01 11.6 -> 11.4, P03 11.1 -> 10.4, P04 14.8 -> 14.1; P02 9.7 -> 9.3).
+- **The hand clicks confirm it, strongly: the clicked fingertips go from 18.2 to 11.4 mm**, almost the labels' own
+  10.9 (Ultraleap 33.7). The refiner finds the real fingertip in the cloud, not just the label's convention; the
+  click metric over all joints falls 13.1 -> 12.1.
+- **Adopted for recordings**: correction model + point-voting tip refiner (needs the fused cloud, like the blend).
+  The biggest single gain since the correction itself; the fingertip, 35 % of the leftover, is now near the label floor.
+- Next: the same local voting for all 21 joints (knuckles 13.0 and middle/end joints 11.6 mm from the clicks are now the
+  larger share); a final model trained on all four people with a saved checkpoint, applied in `tools/apply_correction.py`;
+  the cloud ensemble retrained on v3 and the order blend / refiner decided; live use needs the cloud (about 4 fps).
+
+## 2026-12-04: v3 cloud ensemble, and the local voting refiner on all 21 joints
+
+Ada: cloud ensemble (5 nets, full settings) retrained on dataset v3, four people held out (job 115502; final model on all
+four people, `models/cloud_correct_v3.pt`, job 115503); the voting refiner on all 21 joints, every frame refined by the
+fold that never saw its person (job 115504, `training_results/tips_ada/j21_vote_all/`). Scored on the saved held-out
+predictions with `tools/score_variants.py` (headline metric; `logs/score_variants_20261204.log`). The 5-fingertip row
+reproduces the earlier full scoring exactly (10.02).
+
+| variant (mm) | P01 | P02 | P03 | P04 | mean | wrist | knuckle | middle | end | tip |
+|---|---|---|---|---|---|---|---|---|---|---|
+| joints correction (v3) | 11.03 | 8.98 | 10.12 | 12.78 | 10.73 | 6.4 | 8.7 | 9.7 | 10.9 | 15.9 |
+| cloud ensemble (v3) | 10.38 | 9.38 | 9.76 | 12.75 | 10.57 | 6.1 | 8.5 | 9.7 | 10.9 | 15.9 |
+| blend (50/50) | 10.66 | 8.94 | 9.64 | 12.66 | 10.48 | 6.1 | 8.4 | 9.6 | 10.6 | 15.5 |
+| joints + 5-tip refiner (previous best) | 10.07 | 8.43 | 9.15 | 12.43 | 10.02 | 6.4 | 8.7 | 9.7 | 10.9 | 11.2 |
+| blend + 5-tip refiner | 9.96 | 8.31 | 9.04 | 12.35 | 9.92 | 6.1 | 8.4 | 9.6 | 10.6 | 11.8 |
+| joints + 21-joint refiner, finger joints (15) | 8.95 | 7.84 | 8.53 | 11.45 | 9.19 | 6.4 | 8.7 | 9.1 | 9.2 | 11.5 |
+| blend + 21-joint refiner, finger joints | 9.12 | 7.99 | 8.61 | 11.31 | 9.26 | 6.1 | 8.4 | 9.2 | 9.5 | 12.1 |
+| blend + 21-joint refiner, all joints | 8.97 | 8.24 | 8.63 | 11.04 | 9.22 | 6.7 | 8.9 | 9.2 | 9.5 | 12.1 |
+| **blend + 21-joint refiner, all joints, half strength** | **8.66** | **7.94** | **8.47** | **11.34** | **9.10** | 5.7 | 8.1 | 8.9 | 9.3 | 12.7 |
+
+- **With four people the cloud ensemble now beats the joints model on its own** (10.57 vs 10.73; P01 -0.65, P03 -0.36),
+  where with three it only tied: more people is what the richer model needed. The blend is still better (10.48).
+- **The 21-joint refiner is the largest step since the correction itself**: 10.02 -> 9.1-9.3 mm, better for every
+  person. The gain is on the middle and end joints (end joint 10.9 -> 9.2), on top of the tips.
+- The refiner's offsets were computed around the joints model's prediction; on the blend they are applied to slightly
+  different positions (within the 6 mm training jitter), which is why the tip is a little worse on the blend rows.
+- **The hand clicks disagree with the labels at the fingertips** (91 moments, P01-P03; median mm):
+
+| vs clicks | all | wrist | knuckle | middle | end | tip |
+|---|---|---|---|---|---|---|
+| joints + 5-tip refiner (previous best) | **12.1** | 19.8 | 13.0 | 11.6 | 11.6 | **11.4** |
+| blend + 21-joint, all joints, half | 12.2 | **18.2** | **11.7** | **11.3** | 10.8 | 13.7 |
+| joints + 21-joint, finger joints | 12.3 | 19.8 | 13.0 | 11.7 | **10.7** | 12.6 |
+| blend + 21-joint, finger joints | 12.5 | 19.1 | 12.6 | 11.9 | 11.2 | 13.2 |
+
+  The 21-joint refiner helps every joint but the tip; at the tip the 5-tip refiner stays closest to the real fingertip
+  (it was trained on tips only, with every point voting for one joint). Combined: the 21-joint refiner on the 16 non-tip
+  joints (half strength) + the 5-tip refiner on the tips: **8.79 mm** on the labels (joints base; blend base 8.94),
+  P01 8.52, P02 7.66, P03 8.26, P04 10.72.
+- **Adopted: joints correction + 21-joint refiner (non-tips, half) + 5-tip refiner**, confirmed by the clicks:
+
+| | labels, 4 people | clicks, all | wrist | knuckle | middle | end | tip |
+|---|---|---|---|---|---|---|---|
+| joints + 5-tip refiner (previous) | 10.02 | 12.1 | 19.8 | 13.0 | 11.6 | 11.6 | 11.4 |
+| **joints + 21-joint (non-tips, x0.5) + 5-tip** | **8.79** | **11.6** | 18.7 | 12.0 | 11.3 | **10.3** | **11.4** |
+| blend + 21-joint (non-tips, x0.5) + 5-tip | 8.94 | 11.7 | 18.2 | 11.7 | 11.3 | 10.8 | 11.8 |
+| the labels themselves | | 11.2 | 20.6 | 12.3 | 11.0 | 9.4 | 10.9 |
+
+  The corrected hand is now 0.4 mm from the labels' own distance to the clicks (Ultraleap 20.7). With the local
+  refiners reading the cloud, the whole-hand cloud blend no longer adds anything (it is slightly worse at the tips), so
+  it is off by default.
+- `tools/apply_correction.py`: joints correction, then `joint_refiner_v3.pt` on the 16 non-tip joints (x0.5,
+  `--joint-scale`) and `tip_refiner_v3.pt` on the tips, both offsets computed around the same hand (as scored),
+  interpolated between cloud frames; `--blend` puts the whole-hand cloud model (`cloud_correct_v3.pt`) back in.
+
+## 2026-12-04: how much the correction depends on Ultraleap (`tools/leap_loss.py`, `tools/side_check.py`)
+
+`logs/leap_loss_20261204.log`. Dataset v3: **Ultraleap gives no hand of the recording's side in 10.7 % of the labelled
+frames** (P01 11.8 %, P02 9.3 %, P03 4.8 %, P04 21.8 %). By pose: grasping 38.8 %, spread still 37.3 %, open still
+23.9 %, edge of view 15.1 %, free slow 12.7 %, counting 11.6 %, wrist rotation 11.1 %; fist, pinch and pinching each
+finger almost never. Stills lose whole takes (median gap 185 labelled frames for spread still): not a lost hand but a
+wrong side.
+
+**What the two cameras say on those frames** (68 sessions on disk, 37,820 labelled frames): cam_A right side 66.5 %,
+cam_A nothing + cam_B right side 21.6 %, **cam_A wrong side + cam_B right side 3.7 %**, **cam_A nothing + cam_B wrong
+side 7.7 %**, other wrong-side cases 0.5 %, **no camera seeing anything: 0** (labels only exist where the segmentation,
+guided by Ultraleap, found a hand). So the loss is almost entirely Ultraleap naming the side wrong, not losing the hand.
+
+- **cam_B fallback (3.7 %):** `leap21` gave up when cam_A named the wrong side, without trying cam_B (live mode already
+  falls back). New `b_fallback=True` in `tools/apply_correction.py`: P02 right open still 46 -> 742 corrected frames,
+  spread still 0 -> 716 (both ~8 mm from the labels; P02 is in training, so not a held-out figure). Training on the
+  rescued frames: `tools/leap_correct.py --b-fallback` (own cache) running.
+- **Wrong-side hands (7.7 %, mostly cam_B seeing the left hand from behind and calling it right):** the skeleton is a
+  mirrored pose near the hand. Next: give the correction these frames with a "named wrong side" input (or mirror them)
+  and let it learn the fix; the local cloud refiners then pull the joints onto the surface.
+- **Badly wrong but present** (Ultraleap >= 40 mm; 480 frames, 369 of them edge of view): best model 54.4 -> 45.9 mm,
+  still bad in 99.8 %; 25-40 mm: 26.8 -> 21.4, a quarter still >= 25 mm. Next: refiners trained from 15-25 mm starting
+  errors, and a cloud model trained with Ultraleap's input corrupted.

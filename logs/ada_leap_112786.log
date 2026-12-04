@@ -1,0 +1,13 @@
+job 112786 on gnode035: 4 variants, 5 threads each
+base: done
+size10: done
+size15: done
+size10x2: done
+== base
+  mlp                     10.7       11.6           12.7       13.9
+== size10
+  mlp                     10.9       12.4           13.2       14.5
+== size15
+  mlp                     11.0       12.5           13.1       14.4
+== size10x2
+  mlp                     11.0       12.2           13.2       14.5

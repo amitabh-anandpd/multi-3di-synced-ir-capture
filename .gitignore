@@ -12,5 +12,6 @@ raw_archive/
 training_results/**/*.pt
 training_results/**/*.npz
 kaggle_upload_v1_1/
+kaggle_upload_p04/
 docs/demo/*.mp4
 logs/live_*.csv

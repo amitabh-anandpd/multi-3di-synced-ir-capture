@@ -1,0 +1,35 @@
+1696 of 1696 crops with a HaMeR hand
+
+PA-MPJPE (articulation only; mean over joints, median over frames, mm):
+                                     Ultraleap        our live model             our blend HaMeR (off the shelf)
+all                                       11.9                   9.7                   9.6                  12.5
+P01                                       11.8                   9.5                   9.5                  12.4
+P02                                       12.0                   9.6                   9.6                  11.7
+P03                                       11.8                   9.9                   9.7                  13.3
+rigid only (scale kept)                   12.8                   9.8                   9.8                  13.1
+
+by joint type (PA, median):
+                                     Ultraleap        our live model             our blend HaMeR (off the shelf)
+wrist                                     10.8                   7.8                   7.8                  12.4
+knuckle                                   10.4                   6.9                   6.6                   9.2
+middle joint                               9.5                   8.0                   8.0                   9.3
+end joint                                 10.0                   8.5                   8.4                  10.2
+tip                                       16.4                  13.2                  13.3                  18.5
+
+by pose (PA, median):
+                                     Ultraleap        our live model             our blend HaMeR (off the shelf)  frames
+finger counting                           12.8                  10.8                  10.7                  13.1     150
+pinches each finger                       11.6                   9.7                   9.6                  13.3     150
+open close slow                           10.4                   8.5                   8.4                  10.8     150
+free fast                                 10.9                   8.5                   8.3                  12.3     150
+free slow                                 10.4                   8.3                   8.2                  11.3     150
+open still                                 8.9                   7.1                   7.0                   9.5     146
+edge of view                              12.0                  11.4                  11.1                  13.5     125
+pinch still                               12.4                   9.5                   9.6                  13.2     125
+fist still                                15.6                  11.6                  12.2                  15.4     125
+spread still                              10.2                   8.0                   7.8                   9.8     125
+point still                               15.5                  13.9                  13.6                  16.6     100
+wrist rotation                            18.0                  14.9                  15.3                  18.7     100
+grasping object                           15.6                  13.8                  13.3                  16.7     100
+
+HaMeR better than our blend (articulation) in 14% of frames

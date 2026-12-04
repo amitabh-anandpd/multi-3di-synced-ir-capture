@@ -67,6 +67,13 @@ ap.add_argument("--huber", type=float, default=0, help="robust loss: Huber on ea
 ap.add_argument("--train-hand", choices=["left", "right"], help="train on this hand only (tests whether --mirror-aug " "transfers to the other hand)")
 ap.add_argument("--save-pred", help="also write every test frame's Ultraleap and MLP joints (rows of the cache, sess, frame, person) to this .npz, for per-frame comparisons between models")
 ap.add_argument("--external", help="folder of pred_<person>.npz (rows, joints) from another model, e.g. tools/cloud_correct.py: scored as 'mlp' instead of this script's MLP (frames it has no prediction for keep the MLP's)")
+ap.add_argument("--size-aug", type=float, default=0, help="also train on copies of every recording with the whole hand (Ultraleap's joints and the label, about Ultraleap's wrist) scaled by one factor per recording in [1-S, 1+S]: virtual people of other hand sizes")
+ap.add_argument("--size-copies", type=int, default=1, help="with --size-aug: scaled copies per frame")
+ap.add_argument("--shape-feats", action="store_true", help="also give the network the hand's bone lengths as Ultraleap measures them, the median over the recording (per-person hand shape, from Ultraleap alone)")
+ap.add_argument("--angle-w", type=float, default=0, help="weight of a joint-angle range loss on the corrected hand (degrees outside the training labels' range)")
+ap.add_argument("--palm-w", type=float, default=0, help="weight of a palm-structure loss (wrist and knuckle distances kept as in the label)")
+ap.add_argument("--b-fallback", action="store_true", help="when cam_A calls the hand the other side, use cam_B's tracking (as live mode and apply_correction.py do); separate cache")
+ap.add_argument("--bone-w", type=float, default=0, help="weight of a bone-length loss on the corrected hand (anatomical prior)")
 ap.add_argument("--mirror-aug", action="store_true", help="also train on every frame mirrored left-right about cam_A's centre (a left hand seen by cam_A becomes a right hand seen by cam_A): covers poses one hand was never recorded in from cam_A")
 ap.add_argument("--smooth", type=float, default=0, help="smooth the corrected joints over time (Gaussian sigma, in labelled frames; recordings only, not live)")
 args = ap.parse_args()
@@ -97,7 +104,7 @@ def session_dir(s):
 # ---- 1. pair Ultraleap's joints with the labels, frame by frame
 OFFS = (-8, -4, -2, 2, 4, 8)  # neighbouring cam_A frames kept in the cache (~88 FPS: +-23-91 ms)
 WIN = [OFFS.index(int(o)) for o in args.window.split(",")] if args.window else []
-cache = os.path.join(args.cache, f"pairs_{os.path.basename(args.manifest)}.npz")
+cache = os.path.join(args.cache, f"pairs_{os.path.basename(args.manifest)}{'_bfb' if args.b_fallback else ''}.npz")
 D = dict(np.load(cache)) if os.path.exists(cache) else {}
 if "LW" in D:
     print(f"paired joints from {cache}")
@@ -109,7 +116,7 @@ else:
         d = session_dir(s)
         meta = json.load(open(f"{d}/session.json"))
         z = np.load(f"{d}/mano/smoothed.npz")
-        get = leap21(d, meta, side)
+        get = leap21(d, meta, side, b_fallback=args.b_fallback)
         fd = z["flip_dist"] if "flip_dist" in z.files else np.full(len(z["frames"]), np.nan)
         n = len(z["frames"])
         for i, fa in enumerate(z["frames"].astype(int)):
@@ -143,11 +150,28 @@ print(f"{len(Y)} labelled frames; {flip_ok.sum()} after the flip rule; Ultraleap
 # ---- 2. inputs from Ultraleap's joints, in the hand's own frame (tools/leap_features.py)
 FEAT_CFG = {"second_view": args.second_view, "window": [OFFS[k] for k in WIN], "scale": args.scale_norm,
             "pose_only": args.pose_only}
-NET_CFG = {"width": args.width, "dropout": args.dropout, "wd": args.wd, "huber": args.huber}
+NET_CFG = {"width": args.width, "dropout": args.dropout, "wd": args.wd, "huber": args.huber, "bone_w": args.bone_w, "angle_w": args.angle_w, "palm_w": args.palm_w}
 FEAT_CFG["mirror_aug"] = args.mirror_aug  # a training option, recorded with the model
+FEAT_CFG["shape_feats"] = args.shape_feats
+# per recording: the median of Ultraleap's own bone lengths over the frames it tracks (no labels involved)
+SHAPE = np.zeros((len(L), 20))
+if args.shape_feats:
+    from leap_features import bone_lengths
+    for s_ in dict.fromkeys(D["sess"]):
+        k_ = (D["sess"] == s_) & has
+        if k_.any():
+            SHAPE[D["sess"] == s_] = np.median(bone_lengths(L[k_]), 0)
+
 
 
 def features(idx):
+    X, F = features_raw(idx)
+    if args.shape_feats:
+        X = np.concatenate([X, SHAPE[idx] / 50], 1)
+    return X, F
+
+
+def features_raw(idx):
     return features_of(L[idx], D["left"][idx], D["src"][idx], D["conf"][idx], D["pw"][idx],
                        P2=D["L2"][idx].astype(np.float64) if args.second_view else None,
                        conf2=D["conf2"][idx] if args.second_view else None,
@@ -163,9 +187,10 @@ def to_cam(idx, F, d_local):  # corrected joints, camera frame
     return to_cam_of(L[idx], F, d_local)
 
 
-_m0 = json.load(open(f"{session_dir(man['list'][0]['session'])}/session.json"))
-MIR_R1 = Unit(_m0["cameras"]["cam_A"]).R1
-MIR_B = _m0["calibration"]["cam_A"]["right"]["extrinsic"][0][3] - _m0["calibration"]["cam_A"]["left"]["extrinsic"][0][3]
+if args.mirror_aug:  # the mirror needs cam_A's rectification and baseline (from any session of the manifest)
+    _m0 = json.load(open(f"{session_dir(man['list'][0]['session'])}/session.json"))
+    MIR_R1 = Unit(_m0["cameras"]["cam_A"]).R1
+    MIR_B = _m0["calibration"]["cam_A"]["right"]["extrinsic"][0][3] - _m0["calibration"]["cam_A"]["left"]["extrinsic"][0][3]
 
 
 def mirror(P):
@@ -176,17 +201,45 @@ def mirror(P):
     return Q @ MIR_R1.T
 
 
+def size_aug(idx, X, T, Lloc):
+    """Append --size-copies copies of the frames idx, the hand scaled about Ultraleap's wrist by one factor per recording
+    (virtual people of other hand sizes); the palm width input scales with it."""
+    rng = np.random.default_rng(len(idx))
+    Xs, Ts, Ls = [X], [T], [Lloc]
+    for c in range(args.size_copies):
+        sess = D["sess"][idx]
+        fac = {s_: rng.uniform(1 - args.size_aug, 1 + args.size_aug) for s_ in dict.fromkeys(sess)}
+        k = np.array([fac[s_] for s_ in sess])[:, None, None]
+        W = L[idx][:, :1]
+        Lsc, Ysc = W + k * (L[idx] - W), W + k * (Y[idx] - W)
+        Xc, Fc = features_of(Lsc, D["left"][idx], D["src"][idx], D["conf"][idx], D["pw"][idx] * k[:, 0, 0],
+                             scale=args.scale_norm, pose_only=args.pose_only)
+        if args.shape_feats:
+            Xc = np.concatenate([Xc, SHAPE[idx] * k[:, 0] / 50], 1)
+        Xs.append(Xc)
+        Ts.append(to_local_of(Fc, Ysc, Lsc).reshape(-1, 63))
+        Ls.append(np.einsum("nij,nkj->nki", Fc, Lsc - Lsc[:, :1]).reshape(-1, 63))
+    return np.concatenate(Xs), np.concatenate(Ts), np.concatenate(Ls)
+
+
 def train_set(idx):
     """MLP inputs and targets (n, 63); with --mirror-aug every frame also mirrored, as the other hand."""
     X, F = features(idx)
     T = to_local(idx, F).reshape(-1, 63)
+    Lloc = np.einsum("nij,nkj->nki", F, L[idx] - L[idx][:, :1]).reshape(-1, 63)  # Ultraleap, hand frame
+    if args.size_aug:
+        X, T, Lloc = size_aug(idx, X, T, Lloc)
     if not args.mirror_aug:
-        return X, T
+        return X, T, Lloc
     assert not (args.second_view or WIN), "--mirror-aug with --second-view / --window is not implemented"
     Lm, Ym = mirror(L[idx]), mirror(Y[idx])
     Xm, Fm = features_of(Lm, ~D["left"][idx], D["src"][idx], D["conf"][idx], D["pw"][idx], scale=args.scale_norm,
                          pose_only=args.pose_only)
-    return np.concatenate([X, Xm]), np.concatenate([T, to_local_of(Fm, Ym, Lm).reshape(-1, 63)])
+    if args.shape_feats:
+        Xm = np.concatenate([Xm, SHAPE[idx] / 50], 1)  # bone lengths do not change under mirroring
+    Lmloc = np.einsum("nij,nkj->nki", Fm, Lm - Lm[:, :1]).reshape(-1, 63)
+    return (np.concatenate([X, Xm]), np.concatenate([T, to_local_of(Fm, Ym, Lm).reshape(-1, 63)]),
+            np.concatenate([Lloc, Lmloc]))
 
 
 if args.export:
@@ -201,10 +254,10 @@ if args.export:
 if args.save_model:
     keep = use & (D["person"] != args.exclude_person)
     trn, val = np.where(keep & ~D["ht"])[0], np.where(keep & D["ht"])[0]
-    (Xtr, Ttr), (Xva, Tva) = train_set(trn), train_set(val)
+    (Xtr, Ttr, Ltr), (Xva, Tva, _) = train_set(trn), train_set(val)
     people = sorted(str(p) for p in set(D["person"][keep]))
     corrs = [train_mlp(Xtr, Ttr, Xva, Tva,
-                       args.epochs, seed=k, **NET_CFG) for k in range(args.ensemble)]
+                       args.epochs, seed=k, Ltr=Ltr, **NET_CFG) for k in range(args.ensemble)]
     vbest = float(np.mean([b for _, b in corrs]))
     corr = Correction.ensemble([c for c, _ in corrs], meta={
         "manifest": man["name"], "people": people, "train_frames": int(len(trn)), "checkpoint_frames": int(len(val)),
@@ -236,13 +289,16 @@ def ridge(Xtr, Ttr, lam=1.0):
     return lambda X: np.c_[X, np.ones(len(X))] @ W
 
 
-def mlp(Xtr, Ttr, Xva, Tva, epochs):
-    corrs = [train_mlp(Xtr, Ttr, Xva, Tva, epochs, seed=k, **NET_CFG) for k in range(args.ensemble)]
-    return (lambda X: np.mean([c.local(X) for c, _ in corrs], 0).reshape(len(X), -1)), np.mean([b for _, b in corrs])
+def mlp(Xtr, Ttr, Ltr, Xva, Tva, _Lva, epochs):
+    corrs = [train_mlp(Xtr, Ttr, Xva, Tva, epochs, seed=k, Ltr=Ltr, **NET_CFG) for k in range(args.ensemble)]
+    pred = lambda X: np.mean([c.local(X) for c, _ in corrs], 0).reshape(len(X), -1)  # noqa: E731
+    pred.members = lambda X: np.stack([c.local(X) for c, _ in corrs])  # (members, n, 21, 3), hand frame
+    return pred, np.mean([b for _, b in corrs])
 
 
 # ---- 3. leave one person out
 RES = {}
+MEMBERS = {}
 METHODS = ("ultraleap", "offset", "linear", "mlp")
 PRED = {k: np.full_like(L, np.nan) for k in METHODS}  # each frame predicted by the fold that tests its person
 for test in sorted(set(D["person"])):
@@ -263,6 +319,9 @@ for test in sorted(set(D["person"])):
     PRED["offset"][te] = to_cam(te, Fte, np.broadcast_to(off, (len(te), 21, 3)))
     PRED["linear"][te] = to_cam(te, Fte, lin(Xte).reshape(-1, 21, 3))
     PRED["mlp"][te] = to_cam(te, Fte, net(Xte).reshape(-1, 21, 3))
+    if args.save_pred:  # each ensemble member's corrected joints, for disagreement-based weighting
+        MEMBERS.setdefault("rows", []).append(te)
+        MEMBERS.setdefault("joints", []).append(np.stack([to_cam(te, Fte, d) for d in net.members(Xte)], 1))
     if args.external:
         ext = np.load(os.path.join(args.external, f"pred_{test}.npz"))
         k_ = np.isin(ext["rows"], te)
@@ -372,7 +431,9 @@ if args.save_pred:
     np.savez_compressed(args.save_pred, rows=np.where(ok_)[0], ultraleap=PRED["ultraleap"][ok_].astype(np.float32),
                         mlp=PRED["mlp"][ok_].astype(np.float32), linear=PRED["linear"][ok_].astype(np.float32),
                         offset=PRED["offset"][ok_].astype(np.float32), label=Y[ok_].astype(np.float32),
-                        sess=D["sess"][ok_], frame=D["frame"][ok_], person=D["person"][ok_], use=use[ok_])
+                        sess=D["sess"][ok_], frame=D["frame"][ok_], person=D["person"][ok_], use=use[ok_],
+                        member_rows=np.concatenate(MEMBERS["rows"]),
+                        members=np.concatenate(MEMBERS["joints"]).astype(np.float32))  # (n, members, 21, 3)
     print(f"wrote {args.save_pred}")
 json.dump({"manifest": man["name"], "max_flip": args.max_flip, "epochs": args.epochs, "results": RES,
            "clicks_3d": CLICKS, "where_it_helps": BREAK}, open(args.out, "w"), indent=1)

@@ -1,0 +1,4 @@
+board: 742 groups sampled, seen by both in 96, still enough in 24, positions span 19 x 88 x 56 mm
+cam_B -> cam_A: 24 views, rotation 93.6 deg, translation 306 mm
+corner residual: median 1.53 mm, p95 4.95 mm  (N1 exit: median <= 2 mm)
+wrote sessions/2026-12-03_002436\rig.json and rig.json

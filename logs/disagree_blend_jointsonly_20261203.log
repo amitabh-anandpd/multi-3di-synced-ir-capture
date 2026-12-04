@@ -1,0 +1,5 @@
+35936 frames; joints ensemble spread median 1.60 mm per joint (no cloud members: nested constant)
+  P01: c = 2.65 mm^2 (chosen on the other two); mean cloud weight 0.48; mean error joints 13.66, cloud 13.50, average 13.37, disagreement-weighted 13.42 mm
+  P02: c = 1.39 mm^2 (chosen on the other two); mean cloud weight 0.65; mean error joints 12.50, cloud 12.76, average 12.36, disagreement-weighted 12.50 mm
+  P03: c = 4.74 mm^2 (chosen on the other two); mean cloud weight 0.38; mean error joints 13.65, cloud 13.20, average 13.15, disagreement-weighted 13.19 mm
+wrote training_results/blend/disagree_jointsonly/pred_<person>.npz

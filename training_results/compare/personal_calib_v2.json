@@ -1,0 +1,236 @@
+{
+ "open k=0": {
+  "P01": {
+   "zero_shot": 10.55,
+   "personalised": 13.49,
+   "zero_shot_mean": 11.99,
+   "personalised_mean": 14.74
+  },
+  "P02": {
+   "zero_shot": 8.89,
+   "personalised": 11.82,
+   "zero_shot_mean": 11.42,
+   "personalised_mean": 13.6
+  },
+  "P03": {
+   "zero_shot": 10.84,
+   "personalised": 13.39,
+   "zero_shot_mean": 11.99,
+   "personalised_mean": 14.34
+  },
+  "all": {
+   "zero_shot": 10.51,
+   "personalised": 12.83,
+   "zero_shot_mean": 11.79,
+   "personalised_mean": 14.25
+  }
+ },
+ "open k=100": {
+  "P01": {
+   "zero_shot": 10.55,
+   "personalised": 12.14,
+   "zero_shot_mean": 11.99,
+   "personalised_mean": 13.45
+  },
+  "P02": {
+   "zero_shot": 8.89,
+   "personalised": 9.35,
+   "zero_shot_mean": 11.42,
+   "personalised_mean": 11.34
+  },
+  "P03": {
+   "zero_shot": 10.84,
+   "personalised": 10.81,
+   "zero_shot_mean": 11.99,
+   "personalised_mean": 12.13
+  },
+  "all": {
+   "zero_shot": 10.51,
+   "personalised": 10.89,
+   "zero_shot_mean": 11.79,
+   "personalised_mean": 12.34
+  }
+ },
+ "open k=300": {
+  "P01": {
+   "zero_shot": 10.55,
+   "personalised": 11.91,
+   "zero_shot_mean": 11.99,
+   "personalised_mean": 12.55
+  },
+  "P02": {
+   "zero_shot": 8.89,
+   "personalised": 8.82,
+   "zero_shot_mean": 11.42,
+   "personalised_mean": 11.25
+  },
+  "P03": {
+   "zero_shot": 10.84,
+   "personalised": 10.84,
+   "zero_shot_mean": 11.99,
+   "personalised_mean": 11.96
+  },
+  "all": {
+   "zero_shot": 10.51,
+   "personalised": 10.44,
+   "zero_shot_mean": 11.79,
+   "personalised_mean": 11.94
+  }
+ },
+ "open+spread k=0": {
+  "P01": {
+   "zero_shot": 11.07,
+   "personalised": 12.65,
+   "zero_shot_mean": 12.26,
+   "personalised_mean": 13.57
+  },
+  "P02": {
+   "zero_shot": 9.13,
+   "personalised": 12.02,
+   "zero_shot_mean": 11.53,
+   "personalised_mean": 13.49
+  },
+  "P03": {
+   "zero_shot": 11.19,
+   "personalised": 12.87,
+   "zero_shot_mean": 12.18,
+   "personalised_mean": 13.21
+  },
+  "all": {
+   "zero_shot": 10.68,
+   "personalised": 12.63,
+   "zero_shot_mean": 11.97,
+   "personalised_mean": 13.4
+  }
+ },
+ "open+spread k=100": {
+  "P01": {
+   "zero_shot": 11.07,
+   "personalised": 12.13,
+   "zero_shot_mean": 12.26,
+   "personalised_mean": 13.14
+  },
+  "P02": {
+   "zero_shot": 9.13,
+   "personalised": 9.35,
+   "zero_shot_mean": 11.53,
+   "personalised_mean": 11.38
+  },
+  "P03": {
+   "zero_shot": 11.19,
+   "personalised": 12.16,
+   "zero_shot_mean": 12.18,
+   "personalised_mean": 12.48
+  },
+  "all": {
+   "zero_shot": 10.68,
+   "personalised": 10.93,
+   "zero_shot_mean": 11.97,
+   "personalised_mean": 12.31
+  }
+ },
+ "open+spread k=300": {
+  "P01": {
+   "zero_shot": 11.07,
+   "personalised": 11.51,
+   "zero_shot_mean": 12.26,
+   "personalised_mean": 12.67
+  },
+  "P02": {
+   "zero_shot": 9.13,
+   "personalised": 9.14,
+   "zero_shot_mean": 11.53,
+   "personalised_mean": 11.26
+  },
+  "P03": {
+   "zero_shot": 11.19,
+   "personalised": 11.65,
+   "zero_shot_mean": 12.18,
+   "personalised_mean": 12.2
+  },
+  "all": {
+   "zero_shot": 10.68,
+   "personalised": 10.66,
+   "zero_shot_mean": 11.97,
+   "personalised_mean": 12.04
+  }
+ },
+ "any1 k=0": {
+  "P01": {
+   "zero_shot": 10.54,
+   "personalised": 11.6,
+   "zero_shot_mean": 12.02,
+   "personalised_mean": 12.79
+  },
+  "P02": {
+   "zero_shot": 8.8,
+   "personalised": 8.86,
+   "zero_shot_mean": 11.38,
+   "personalised_mean": 11.28
+  },
+  "P03": {
+   "zero_shot": 10.28,
+   "personalised": 10.53,
+   "zero_shot_mean": 12.0,
+   "personalised_mean": 12.81
+  },
+  "all": {
+   "zero_shot": 9.98,
+   "personalised": 10.3,
+   "zero_shot_mean": 11.81,
+   "personalised_mean": 12.3
+  }
+ },
+ "any1 k=100": {
+  "P01": {
+   "zero_shot": 10.54,
+   "personalised": 11.28,
+   "zero_shot_mean": 12.02,
+   "personalised_mean": 12.48
+  },
+  "P02": {
+   "zero_shot": 8.8,
+   "personalised": 8.97,
+   "zero_shot_mean": 11.38,
+   "personalised_mean": 11.1
+  },
+  "P03": {
+   "zero_shot": 10.28,
+   "personalised": 10.32,
+   "zero_shot_mean": 12.0,
+   "personalised_mean": 12.43
+  },
+  "all": {
+   "zero_shot": 9.98,
+   "personalised": 10.27,
+   "zero_shot_mean": 11.81,
+   "personalised_mean": 12.03
+  }
+ },
+ "any1 k=300": {
+  "P01": {
+   "zero_shot": 10.54,
+   "personalised": 11.06,
+   "zero_shot_mean": 12.02,
+   "personalised_mean": 12.17
+  },
+  "P02": {
+   "zero_shot": 8.8,
+   "personalised": 8.82,
+   "zero_shot_mean": 11.38,
+   "personalised_mean": 10.92
+  },
+  "P03": {
+   "zero_shot": 10.28,
+   "personalised": 10.04,
+   "zero_shot_mean": 12.0,
+   "personalised_mean": 12.03
+  },
+  "all": {
+   "zero_shot": 9.98,
+   "personalised": 9.68,
+   "zero_shot_mean": 11.81,
+   "personalised_mean": 11.74
+  }
+ }
+}

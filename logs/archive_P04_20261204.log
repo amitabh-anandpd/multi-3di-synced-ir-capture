@@ -1,0 +1,421 @@
+== 2026-12-02_232325 08:28:41
+== 2026-12-02_233151 08:33:33
+== 2026-12-02_233237 08:40:07
+== 2026-12-02_233302 08:42:28
+== 2026-12-02_233324 08:44:47
+== 2026-12-02_233348 08:47:31
+== 2026-12-02_233415 08:50:25
+== 2026-12-02_233449 08:52:52
+== 2026-12-02_233542 08:59:55
+== 2026-12-02_233627 09:06:39
+== 2026-12-02_233710 09:13:53
+== 2026-12-02_233812 09:24:24
+== 2026-12-02_233858 09:30:54
+== 2026-12-02_233952 09:37:28
+== 2026-12-02_234415 09:45:32
+== 2026-12-02_234525 09:52:45
+== 2026-12-02_234546 09:55:39
+== 2026-12-02_234607 09:58:44
+== 2026-12-02_234822 10:02:35
+== 2026-12-02_234909 10:13:35
+== 2026-12-02_234957 10:26:12
+2026/12/04 13:21:55 ERROR : fused/hands.npz: Failed to copy: Post "https://www.googleapis.com/upload/drive/v3/files?alt=json&fields=id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey&supportsAllDrives=true&uploadType=resumable&upload_id=AFy3sg1Y5jZVPg7jTxe_63EsRlUwHaCUU6m8a4i6AY5aGAZro9caN8PA0_6u7uQTN-0QE48bHebp8xfdmN2DzipeyDVDhvlEkx4x-AOlzukPaQ&session_crd=AHSoBRXoFKEhXfBa0-R1VWT-BSC62Dx3hagVz1tUJAB1AYYDSuc3sw7LKu7D2xytlu2tOJFBJx3z6xIwNfA": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:44:44 ERROR : Attempt 1/3 failed with 1 errors and: Post "https://www.googleapis.com/upload/drive/v3/files?alt=json&fields=id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey&supportsAllDrives=true&uploadType=resumable&upload_id=AFy3sg1Y5jZVPg7jTxe_63EsRlUwHaCUU6m8a4i6AY5aGAZro9caN8PA0_6u7uQTN-0QE48bHebp8xfdmN2DzipeyDVDhvlEkx4x-AOlzukPaQ&session_crd=AHSoBRXoFKEhXfBa0-R1VWT-BSC62Dx3hagVz1tUJAB1AYYDSuc3sw7LKu7D2xytlu2tOJFBJx3z6xIwNfA": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:47:01 ERROR : Attempt 2/3 succeeded
+== 2026-12-02_235044 13:47:01
+2026/12/04 13:54:56 ERROR : cam_B/frames.bin: Failed to copy: Post "https://www.googleapis.com/upload/drive/v3/files?alt=json&fields=id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey&supportsAllDrives=true&uploadType=resumable&upload_id=AFy3sg2foh28z25pO9VBM7VbaVI9KCwKdSs68iTd-7pFw7BVBmTbIV_-xrJOh_JesAO0x1S5Q9b9ENErfKKw0f2s_NOWGBUvmrhbLTkFPlk0oA&session_crd=AHSoBRVpgjmkHWm0_NrAH0yzUdqoqciAcTXv1LfsoRl8R8tiVNcEWmyzUdP0iZ469ePqdaYWhqId86FZR60": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 ERROR : cam_A/frames.bin: Failed to copy: Post "https://www.googleapis.com/upload/drive/v3/files?alt=json&fields=id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey&supportsAllDrives=true&uploadType=resumable&upload_id=AFy3sg1U_D8UYpWTsEk43656dHXjJkkTrKSQr7a9aK2lu614YcBHwawhiVsgBdoQgi1iFOJYtqL1gkf8aoCJcccD_PQLcYPNwYUDYpLyp5Gedg&session_crd=AHSoBRU3a9DGwopEDvg6Zf9ogMAp0QCA2lyd8Fi1Mfkxv3x96AUGpC2gVEaJt_NIXTR4cOFTCMQOPld3Q9g": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 ERROR : cam_A: Failed to update directory timestamp or metadata: Patch "https://www.googleapis.com/drive/v3/files/1axa61MD9oFgVcNubmIqbUp3_S6iKZZSQ?alt=json&fields=id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey&prettyPrint=false&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 ERROR : fused: Failed to update directory timestamp or metadata: Patch "https://www.googleapis.com/drive/v3/files/1SlY24aS6I9HN7PgaAFtlmEYKD9urlnG_?alt=json&fields=id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey&prettyPrint=false&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 ERROR : mano: Failed to update directory timestamp or metadata: Patch "https://www.googleapis.com/drive/v3/files/1NMYNVJGrPilhdvq83vxNEelIRrFS2TGz?alt=json&fields=id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey&prettyPrint=false&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 ERROR : cam_B: Failed to update directory timestamp or metadata: Patch "https://www.googleapis.com/drive/v3/files/1a7VkWPFuX4maspiat__3zcGPRCV_kD27?alt=json&fields=id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey&prettyPrint=false&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 ERROR : Attempt 1/3 failed with 7 errors and: failed to set directory modtime: 4 errors: last error: Patch "https://www.googleapis.com/drive/v3/files/1a7VkWPFuX4maspiat__3zcGPRCV_kD27?alt=json&fields=id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey&prettyPrint=false&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 ERROR : Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235044': error reading destination root directory: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271WAKsL13ycFyo4i3dLyuOeyMJuMsKWDTj%27+in+parents%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 ERROR : rig_prev.json: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271WAKsL13ycFyo4i3dLyuOeyMJuMsKWDTj%27+in+parents%29+and+%28name%3D%27rig_prev.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 ERROR : rig.json: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271WAKsL13ycFyo4i3dLyuOeyMJuMsKWDTj%27+in+parents%29+and+%28name%3D%27rig.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 ERROR : session.json: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271WAKsL13ycFyo4i3dLyuOeyMJuMsKWDTj%27+in+parents%29+and+%28name%3D%27session.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 ERROR : groups.json: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271WAKsL13ycFyo4i3dLyuOeyMJuMsKWDTj%27+in+parents%29+and+%28name%3D%27groups.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 ERROR : Attempt 2/3 failed with 5 errors and: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271WAKsL13ycFyo4i3dLyuOeyMJuMsKWDTj%27+in+parents%29+and+%28name%3D%27groups.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 ERROR : Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235044': error reading destination root directory: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271WAKsL13ycFyo4i3dLyuOeyMJuMsKWDTj%27+in+parents%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 ERROR : groups.json: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271WAKsL13ycFyo4i3dLyuOeyMJuMsKWDTj%27+in+parents%29+and+%28name%3D%27groups.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 ERROR : rig_prev.json: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271WAKsL13ycFyo4i3dLyuOeyMJuMsKWDTj%27+in+parents%29+and+%28name%3D%27rig_prev.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 ERROR : session.json: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271WAKsL13ycFyo4i3dLyuOeyMJuMsKWDTj%27+in+parents%29+and+%28name%3D%27session.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 ERROR : rig.json: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271WAKsL13ycFyo4i3dLyuOeyMJuMsKWDTj%27+in+parents%29+and+%28name%3D%27rig.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 ERROR : Attempt 3/3 failed with 5 errors and: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271WAKsL13ycFyo4i3dLyuOeyMJuMsKWDTj%27+in+parents%29+and+%28name%3D%27rig.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 13:54:58 NOTICE: Failed to copy with 5 errors: last error was: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271WAKsL13ycFyo4i3dLyuOeyMJuMsKWDTj%27+in+parents%29+and+%28name%3D%27rig.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+COPY FAILED 2026-12-02_235044
+== 2026-12-02_235128 13:54:58
+2026/12/04 13:54:59 CRITICAL: Failed to create file system for "gdrive:3d fist reconstruction/raw_archive/P04/2026-12-02_235128": couldn't find root directory ID: Get "https://www.googleapis.com/drive/v3/files/root?alt=json&fields=id&prettyPrint=false&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+COPY FAILED 2026-12-02_235128
+== 2026-12-02_235219 13:54:59
+2026/12/04 13:54:59 CRITICAL: Failed to create file system for "gdrive:3d fist reconstruction/raw_archive/P04/2026-12-02_235219": couldn't find root directory ID: Get "https://www.googleapis.com/drive/v3/files/root?alt=json&fields=id&prettyPrint=false&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+COPY FAILED 2026-12-02_235219
+== 2026-12-02_235308 13:54:59
+2026/12/04 13:55:00 CRITICAL: Failed to create file system for "gdrive:3d fist reconstruction/raw_archive/P04/2026-12-02_235308": couldn't find root directory ID: Get "https://www.googleapis.com/drive/v3/files/root?alt=json&fields=id&prettyPrint=false&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+COPY FAILED 2026-12-02_235308
+== 2026-12-02_235808 13:55:00
+2026/12/04 14:46:25 CRITICAL: Failed to create file system for "gdrive:3d fist reconstruction/raw_archive/P04/2026-12-02_235808": couldn't find root directory ID: Get "https://www.googleapis.com/drive/v3/files/root?alt=json&fields=id&prettyPrint=false&supportsAllDrives=true": couldn't fetch token: Post "https://oauth2.googleapis.com/token": dial tcp: lookup oauth2.googleapis.com: no such host
+COPY FAILED 2026-12-02_235808
+== 2026-12-03_000019 14:46:26
+2026/12/04 14:57:01 ERROR : cam_B/frames.bin: Failed to copy: Post "https://www.googleapis.com/upload/drive/v3/files?alt=json&fields=id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey&supportsAllDrives=true&uploadType=resumable&upload_id=AFy3sg2n0PJ6Khgk54ZujSL6FvWl4aa9ThMWXkHFtcVvjAQ5zPq79UH2ND5cQeGpb4cQnl_--jPG05-Rp4yi4s4ND31F2d3BqDnvxr8hkbXtYA&session_crd=AHSoBRVjpzpqOGRESogiHdhE8RyDFmncDml6qsanWSgj0QBb5ecv_p0qa6s3wDzDY1fF-oRM4yTUIH0ajE4": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:01 ERROR : fused/85073.ply: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271KLo3gECSVO7Ivwcjv0k27bhDdGMzQdzr%27+in+parents%29+and+%28name%3D%2785073.ply%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:01 ERROR : fused/85165.ply: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271KLo3gECSVO7Ivwcjv0k27bhDdGMzQdzr%27+in+parents%29+and+%28name%3D%2785165.ply%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:01 ERROR : fused/85255.ply: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271KLo3gECSVO7Ivwcjv0k27bhDdGMzQdzr%27+in+parents%29+and+%28name%3D%2785255.ply%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:01 ERROR : fused/85352.ply: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271KLo3gECSVO7Ivwcjv0k27bhDdGMzQdzr%27+in+parents%29+and+%28name%3D%2785352.ply%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:01 ERROR : fused/85442.ply: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271KLo3gECSVO7Ivwcjv0k27bhDdGMzQdzr%27+in+parents%29+and+%28name%3D%2785442.ply%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:01 ERROR : fused/hands.npz: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271KLo3gECSVO7Ivwcjv0k27bhDdGMzQdzr%27+in+parents%29+and+%28name%3D%27hands.npz%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:01 ERROR : fused/playback.mp4: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271KLo3gECSVO7Ivwcjv0k27bhDdGMzQdzr%27+in+parents%29+and+%28name%3D%27playback.mp4%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:01 ERROR : fused/refine.json: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271KLo3gECSVO7Ivwcjv0k27bhDdGMzQdzr%27+in+parents%29+and+%28name%3D%27refine.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : fused/84983.ply: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271KLo3gECSVO7Ivwcjv0k27bhDdGMzQdzr%27+in+parents%29+and+%28name%3D%2784983.ply%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : cam_A/frames.bin: Failed to copy: Post "https://www.googleapis.com/upload/drive/v3/files?alt=json&fields=id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey&supportsAllDrives=true&uploadType=resumable&upload_id=AFy3sg3qEcA6xoSveBc5w8SvQvyJspUpf_vjGXDFcWwFV0b6PD-OuqkclcWkd_GKpWmWOxMGRWwL9sGJk1hEbuQgzpMVZpPSTl0bu2n3QIk43g&session_crd=AHSoBRUQVY0XwtL50FfRmaq1uVowG47HX6oqDeAkFDJvbpJEZiRu-Z3GvcAVqMgMQkJzr2ag_WK0wJ9kr0E": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : mano/overlay.mp4: Failed to copy: Post "https://www.googleapis.com/upload/drive/v3/files?alt=json&fields=id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey&supportsAllDrives=true&uploadType=resumable&upload_id=AFy3sg1FptuuOR8lL8DH-kWZDkXyhQpQpI7daJR5kxE-yMsmJNp0IiDzSXdpwPLoXYugvGsU6fxgXHrLArniT2Xr9GeIRtO287jrLUV-cRXQfA&session_crd=AHSoBRWbcoi6X03EH47xvYiX47BwUfaUCUfaMJyxN0afr3-d6Z46CeY6yX-YHdMPtssEwMMwSvcoMhVXkoU": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : cam_A: Failed to update directory timestamp or metadata: Patch "https://www.googleapis.com/drive/v3/files/1qQjZRjkNQGB0X4JF5GkC5v6-Yy_qn6_I?alt=json&fields=id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey&prettyPrint=false&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : fused: Failed to update directory timestamp or metadata: Patch "https://www.googleapis.com/drive/v3/files/1KLo3gECSVO7Ivwcjv0k27bhDdGMzQdzr?alt=json&fields=id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey&prettyPrint=false&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : mano: Failed to update directory timestamp or metadata: Patch "https://www.googleapis.com/drive/v3/files/1ekpCXplZclM8pGO4657UZAW2WpsIjVxh?alt=json&fields=id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey&prettyPrint=false&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : cam_B: Failed to update directory timestamp or metadata: Patch "https://www.googleapis.com/drive/v3/files/1Yxj_k3OKJCflCKBokhrgkAJafasJDwNp?alt=json&fields=id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey&prettyPrint=false&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : Attempt 1/3 failed with 17 errors and: failed to set directory modtime: 4 errors: last error: Patch "https://www.googleapis.com/drive/v3/files/1Yxj_k3OKJCflCKBokhrgkAJafasJDwNp?alt=json&fields=id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey&prettyPrint=false&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000019': error reading destination root directory: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271ATf-OXLGeD632voKcnHq5jrQFug0wmiG%27+in+parents%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : rig.json: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271ATf-OXLGeD632voKcnHq5jrQFug0wmiG%27+in+parents%29+and+%28name%3D%27rig.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : session.json: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271ATf-OXLGeD632voKcnHq5jrQFug0wmiG%27+in+parents%29+and+%28name%3D%27session.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : rig_prev.json: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271ATf-OXLGeD632voKcnHq5jrQFug0wmiG%27+in+parents%29+and+%28name%3D%27rig_prev.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : groups.json: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271ATf-OXLGeD632voKcnHq5jrQFug0wmiG%27+in+parents%29+and+%28name%3D%27groups.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : Attempt 2/3 failed with 5 errors and: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271ATf-OXLGeD632voKcnHq5jrQFug0wmiG%27+in+parents%29+and+%28name%3D%27groups.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000019': error reading destination root directory: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271ATf-OXLGeD632voKcnHq5jrQFug0wmiG%27+in+parents%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : rig.json: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271ATf-OXLGeD632voKcnHq5jrQFug0wmiG%27+in+parents%29+and+%28name%3D%27rig.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : session.json: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271ATf-OXLGeD632voKcnHq5jrQFug0wmiG%27+in+parents%29+and+%28name%3D%27session.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : rig_prev.json: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271ATf-OXLGeD632voKcnHq5jrQFug0wmiG%27+in+parents%29+and+%28name%3D%27rig_prev.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : groups.json: Failed to copy: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271ATf-OXLGeD632voKcnHq5jrQFug0wmiG%27+in+parents%29+and+%28name%3D%27groups.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 ERROR : Attempt 3/3 failed with 5 errors and: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271ATf-OXLGeD632voKcnHq5jrQFug0wmiG%27+in+parents%29+and+%28name%3D%27groups.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+2026/12/04 14:57:03 NOTICE: Failed to copy with 5 errors: last error was: couldn't list directory: Get "https://www.googleapis.com/drive/v3/files?alt=json&fields=files%28id%2Cname%2Csize%2Cmd5Checksum%2Csha1Checksum%2Csha256Checksum%2Ctrashed%2CexplicitlyTrashed%2CmodifiedTime%2CcreatedTime%2CmimeType%2Cparents%2CwebViewLink%2CshortcutDetails%2CexportLinks%2CresourceKey%29%2CnextPageToken%2CincompleteSearch&includeItemsFromAllDrives=true&pageSize=1000&prettyPrint=false&q=trashed%3Dfalse+and+%28%271ATf-OXLGeD632voKcnHq5jrQFug0wmiG%27+in+parents%29+and+%28name%3D%27groups.json%27%29&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+COPY FAILED 2026-12-03_000019
+== 2026-12-03_000112 14:57:03
+2026/12/04 14:57:04 CRITICAL: Failed to create file system for "gdrive:3d fist reconstruction/raw_archive/P04/2026-12-03_000112": couldn't find root directory ID: Get "https://www.googleapis.com/drive/v3/files/root?alt=json&fields=id&prettyPrint=false&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+COPY FAILED 2026-12-03_000112
+== 2026-12-03_000454 14:57:04
+2026/12/04 14:57:04 CRITICAL: Failed to create file system for "gdrive:3d fist reconstruction/raw_archive/P04/2026-12-03_000454": couldn't find root directory ID: Get "https://www.googleapis.com/drive/v3/files/root?alt=json&fields=id&prettyPrint=false&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+COPY FAILED 2026-12-03_000454
+== 2026-12-03_002436 14:57:04
+2026/12/04 14:57:04 CRITICAL: Failed to create file system for "gdrive:3d fist reconstruction/raw_archive/P04/2026-12-03_002436": couldn't find root directory ID: Get "https://www.googleapis.com/drive/v3/files/root?alt=json&fields=id&prettyPrint=false&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+COPY FAILED 2026-12-03_002436
+2026/12/04 14:57:05 CRITICAL: Failed to create file system for "gdrive:3d fist reconstruction/raw_archive/P04/2026-12-02_232325": couldn't find root directory ID: Get "https://www.googleapis.com/drive/v3/files/root?alt=json&fields=id&prettyPrint=false&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+CHECK FAILED 2026-12-02_232325
+2026/12/04 14:57:05 CRITICAL: Failed to create file system for "gdrive:3d fist reconstruction/raw_archive/P04/2026-12-02_233151": couldn't find root directory ID: Get "https://www.googleapis.com/drive/v3/files/root?alt=json&fields=id&prettyPrint=false&supportsAllDrives=true": dial tcp: lookup www.googleapis.com: no such host
+CHECK FAILED 2026-12-02_233151
+2026/12/04 15:01:02 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233237': 0 differences found
+2026/12/04 15:01:02 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233237': 28 matching files
+2026/12/04 15:01:07 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233302': 0 differences found
+2026/12/04 15:01:07 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233302': 28 matching files
+2026/12/04 15:01:12 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233324': 0 differences found
+2026/12/04 15:01:12 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233324': 28 matching files
+2026/12/04 15:01:17 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233348': 0 differences found
+2026/12/04 15:01:17 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233348': 25 matching files
+2026/12/04 15:01:22 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233415': 0 differences found
+2026/12/04 15:01:22 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233415': 28 matching files
+2026/12/04 15:01:29 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233449': 0 differences found
+2026/12/04 15:01:29 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233449': 45 matching files
+2026/12/04 15:01:36 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233542': 0 differences found
+2026/12/04 15:01:36 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233542': 44 matching files
+2026/12/04 15:01:45 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233627': 0 differences found
+2026/12/04 15:01:45 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233627': 45 matching files
+2026/12/04 15:01:53 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233710': 0 differences found
+2026/12/04 15:01:53 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233710': 44 matching files
+2026/12/04 15:02:00 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233812': 0 differences found
+2026/12/04 15:02:00 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233812': 38 matching files
+2026/12/04 15:02:08 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233858': 0 differences found
+2026/12/04 15:02:08 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233858': 40 matching files
+2026/12/04 15:02:16 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233952': 0 differences found
+2026/12/04 15:02:16 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_233952': 54 matching files
+2026/12/04 15:02:23 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_234415': 0 differences found
+2026/12/04 15:02:23 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_234415': 44 matching files
+2026/12/04 15:02:28 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_234525': 0 differences found
+2026/12/04 15:02:28 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_234525': 27 matching files
+2026/12/04 15:02:33 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_234546': 0 differences found
+2026/12/04 15:02:33 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_234546': 27 matching files
+2026/12/04 15:02:38 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_234607': 0 differences found
+2026/12/04 15:02:38 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_234607': 28 matching files
+2026/12/04 15:02:45 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_234822': 0 differences found
+2026/12/04 15:02:45 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_234822': 46 matching files
+2026/12/04 15:02:52 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_234909': 0 differences found
+2026/12/04 15:02:52 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_234909': 41 matching files
+2026/12/04 15:03:01 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_234957': 0 differences found
+2026/12/04 15:03:01 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_234957': 26 matching files
+2026/12/04 15:03:05 ERROR : cam_B/frames.bin: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235044'
+2026/12/04 15:03:05 ERROR : cam_A/frames.bin: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235044'
+2026/12/04 15:03:06 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235044': 2 files missing
+2026/12/04 15:03:06 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235044': 2 differences found
+2026/12/04 15:03:06 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235044': 2 errors while checking
+2026/12/04 15:03:06 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235044': 41 matching files
+2026/12/04 15:03:06 NOTICE: Failed to check with 2 errors: last error was: 2 differences found
+CHECK FAILED 2026-12-02_235044
+2026/12/04 15:03:11 ERROR : groups.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : rig.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : rig_prev.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : session.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : cam_A/distortion_v13.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : cam_A/frames.bin: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : cam_A/frames.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : cam_A/tracking.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : cam_B/distortion_v9.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : cam_B/frames.bin: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : cam_B/frames.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : cam_B/tracking.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : mano/overlay.mp4: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : mano/params.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : mano/smoothed.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/60334.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/60396.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/60516.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/60576.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/60756.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/60816.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/60876.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/60936.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/60999.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/61060.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/61120.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/61305.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/61365.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/61429.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/61489.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/61549.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/61609.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/61670.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/61794.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/61865.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/61926.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/61986.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/62046.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/62107.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/62167.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/62227.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/62287.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/62349.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/62409.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/62469.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/62535.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/62598.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/62719.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/62785.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/62846.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/62906.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/hands.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/playback.mp4: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 ERROR : fused/refine.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128'
+2026/12/04 15:03:11 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128': 54 files missing
+2026/12/04 15:03:11 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128': 54 differences found
+2026/12/04 15:03:11 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235128': 54 errors while checking
+2026/12/04 15:03:11 NOTICE: Failed to check with 54 errors: last error was: 54 differences found
+CHECK FAILED 2026-12-02_235128
+2026/12/04 15:03:15 ERROR : groups.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : rig.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : rig_prev.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : session.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : cam_B/distortion_v9.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : cam_B/frames.bin: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : cam_B/frames.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : cam_B/tracking.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : cam_A/distortion_v13.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : cam_A/frames.bin: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : cam_A/frames.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : cam_A/tracking.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : fused/63069.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : fused/63166.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : fused/63257.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : fused/63347.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : fused/63535.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : fused/63744.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : fused/63842.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : fused/63934.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : fused/64123.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : fused/64220.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : fused/64534.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : fused/64650.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : fused/64746.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : fused/65196.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : fused/65567.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : fused/hands.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : fused/playback.mp4: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 ERROR : fused/refine.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219'
+2026/12/04 15:03:15 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219': 30 files missing
+2026/12/04 15:03:15 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219': 30 differences found
+2026/12/04 15:03:15 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235219': 30 errors while checking
+2026/12/04 15:03:15 NOTICE: Failed to check with 30 errors: last error was: 30 differences found
+CHECK FAILED 2026-12-02_235219
+2026/12/04 15:03:20 ERROR : groups.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : rig.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : rig_prev.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : session.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : cam_B/distortion_v9.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : cam_B/frames.bin: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : cam_B/frames.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : cam_B/tracking.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : cam_A/distortion_v13.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : cam_A/frames.bin: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : cam_A/frames.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : cam_A/tracking.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/65821.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/65911.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/66001.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/66091.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/66181.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/66271.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/66361.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/66466.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/66556.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/66648.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/66738.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/66828.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/66918.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/67008.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/67098.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/67190.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/67280.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/67370.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/67460.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/67550.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/67640.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/67730.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/67821.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/67911.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/68001.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/68091.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/68190.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/68280.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/68370.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/hands.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/playback.mp4: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 ERROR : fused/refine.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308'
+2026/12/04 15:03:20 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308': 44 files missing
+2026/12/04 15:03:20 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308': 44 differences found
+2026/12/04 15:03:20 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235308': 44 errors while checking
+2026/12/04 15:03:20 NOTICE: Failed to check with 44 errors: last error was: 44 differences found
+CHECK FAILED 2026-12-02_235308
+2026/12/04 15:03:27 ERROR : groups.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : rig.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : rig_prev.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : session.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : cam_B/distortion_v9.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : cam_B/frames.bin: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : cam_B/frames.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : cam_B/tracking.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : cam_A/distortion_v13.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : cam_A/frames.bin: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : cam_A/frames.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : cam_A/tracking.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/75228.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/75325.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/75418.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/75510.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/75602.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/75694.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/75786.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/75879.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/75973.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/76073.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/76163.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/76253.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/76348.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/76439.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/76529.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/76619.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/76709.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/76799.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/76889.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/76979.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/77070.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/77160.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/77251.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/77341.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/77432.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/77522.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/77612.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/77702.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/77797.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/77891.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/hands.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/playback.mp4: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 ERROR : fused/refine.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808'
+2026/12/04 15:03:27 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808': 45 files missing
+2026/12/04 15:03:27 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808': 45 differences found
+2026/12/04 15:03:27 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-02_235808': 45 errors while checking
+2026/12/04 15:03:27 NOTICE: Failed to check with 45 errors: last error was: 45 differences found
+CHECK FAILED 2026-12-02_235808
+2026/12/04 15:03:31 ERROR : mano/overlay.mp4: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000019'
+2026/12/04 15:03:31 ERROR : fused/84983.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000019'
+2026/12/04 15:03:31 ERROR : fused/85073.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000019'
+2026/12/04 15:03:31 ERROR : fused/85165.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000019'
+2026/12/04 15:03:31 ERROR : fused/85255.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000019'
+2026/12/04 15:03:31 ERROR : fused/85352.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000019'
+2026/12/04 15:03:31 ERROR : fused/85442.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000019'
+2026/12/04 15:03:31 ERROR : fused/hands.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000019'
+2026/12/04 15:03:31 ERROR : fused/playback.mp4: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000019'
+2026/12/04 15:03:31 ERROR : fused/refine.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000019'
+2026/12/04 15:03:31 ERROR : cam_A/frames.bin: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000019'
+2026/12/04 15:03:31 ERROR : cam_B/frames.bin: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000019'
+2026/12/04 15:03:31 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000019': 12 files missing
+2026/12/04 15:03:31 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000019': 12 differences found
+2026/12/04 15:03:31 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000019': 12 errors while checking
+2026/12/04 15:03:31 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000019': 35 matching files
+2026/12/04 15:03:31 NOTICE: Failed to check with 12 errors: last error was: 12 differences found
+CHECK FAILED 2026-12-03_000019
+2026/12/04 15:03:36 ERROR : groups.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000112'
+2026/12/04 15:03:36 ERROR : rig.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000112'
+2026/12/04 15:03:36 ERROR : rig_corners2d_s2_800_1.5.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000112'
+2026/12/04 15:03:36 ERROR : rig_corners2d_s6_800_1.5.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000112'
+2026/12/04 15:03:36 ERROR : session.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000112'
+2026/12/04 15:03:36 ERROR : cam_A/distortion_v13.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000112'
+2026/12/04 15:03:36 ERROR : cam_B/distortion_v9.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000112'
+2026/12/04 15:03:36 ERROR : cam_B/frames.bin: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000112'
+2026/12/04 15:03:36 ERROR : cam_B/frames.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000112'
+2026/12/04 15:03:36 ERROR : cam_B/tracking.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000112'
+2026/12/04 15:03:36 ERROR : cam_A/frames.bin: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000112'
+2026/12/04 15:03:36 ERROR : cam_A/frames.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000112'
+2026/12/04 15:03:36 ERROR : cam_A/tracking.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000112'
+2026/12/04 15:03:36 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000112': 13 files missing
+2026/12/04 15:03:36 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000112': 13 differences found
+2026/12/04 15:03:36 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000112': 13 errors while checking
+2026/12/04 15:03:36 NOTICE: Failed to check with 13 errors: last error was: 13 differences found
+CHECK FAILED 2026-12-03_000112
+2026/12/04 15:03:41 ERROR : groups.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : rig.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : rig_prev.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : session.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : cam_B/distortion_v9.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : cam_B/frames.bin: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : cam_B/frames.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : cam_B/tracking.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : cam_A/distortion_v13.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : cam_A/frames.bin: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : cam_A/frames.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : cam_A/tracking.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : fused/90906.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : fused/90996.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : fused/91093.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : fused/91187.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : fused/91277.ply: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : fused/hands.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : fused/playback.mp4: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 ERROR : fused/refine.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454'
+2026/12/04 15:03:41 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454': 20 files missing
+2026/12/04 15:03:41 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454': 20 differences found
+2026/12/04 15:03:41 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_000454': 20 errors while checking
+2026/12/04 15:03:41 NOTICE: Failed to check with 20 errors: last error was: 20 differences found
+CHECK FAILED 2026-12-03_000454
+2026/12/04 15:03:46 ERROR : groups.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_002436'
+2026/12/04 15:03:46 ERROR : rig.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_002436'
+2026/12/04 15:03:46 ERROR : rig_corners2d_s2_800_1.5.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_002436'
+2026/12/04 15:03:46 ERROR : rig_pooled_p04.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_002436'
+2026/12/04 15:03:46 ERROR : session.json: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_002436'
+2026/12/04 15:03:46 ERROR : cam_B/distortion_v9.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_002436'
+2026/12/04 15:03:46 ERROR : cam_B/frames.bin: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_002436'
+2026/12/04 15:03:46 ERROR : cam_B/frames.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_002436'
+2026/12/04 15:03:46 ERROR : cam_B/tracking.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_002436'
+2026/12/04 15:03:46 ERROR : cam_A/distortion_v13.npz: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_002436'
+2026/12/04 15:03:46 ERROR : cam_A/frames.bin: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_002436'
+2026/12/04 15:03:46 ERROR : cam_A/frames.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_002436'
+2026/12/04 15:03:46 ERROR : cam_A/tracking.csv: file not in Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_002436'
+2026/12/04 15:03:46 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_002436': 13 files missing
+2026/12/04 15:03:46 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_002436': 13 differences found
+2026/12/04 15:03:46 NOTICE: Google drive root '3d fist reconstruction/raw_archive/P04/2026-12-03_002436': 13 errors while checking
+2026/12/04 15:03:46 NOTICE: Failed to check with 13 errors: last error was: 13 differences found
+CHECK FAILED 2026-12-03_002436

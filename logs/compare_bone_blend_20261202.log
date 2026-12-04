@@ -1,0 +1,23 @@
+35936 frames common to blend, blend_bone; per-frame mean joint error (mm), median over frames; 'blend_bone vs blend' = median per-frame difference and share of frames where blend_bone is better
+
+person pose                  frames sess  ultraleap      blend blend_boneblend_bone - blend  better
+P01    (all)                  11726   24       17.6       11.9       11.9           -0.04     56%
+P02    (all)                  12023   23       18.6       11.4       11.3           -0.08     64%
+P03    (all)                  12187   22       19.0       11.9       11.9           -0.00     50%
+all    (all)                  35936   69       18.4       11.7       11.7           -0.04     57%
+
+P01    fist still               297    1       21.9       16.4       16.1           -0.27     80%
+P02    fist still               499    2       21.1        7.3        7.3           +0.02     34%
+P03    fist still               557    2       25.2       16.9       17.1           +0.22     27%
+all    fist still              1353    5       21.7       15.6       15.5           +0.03     42%
+
+P01    grasping object          726    2       19.2       17.3       17.1           -0.28     72%   thumb tip 29/28/28  index tip 21/21/20
+P02    grasping object           51    1       21.3       18.1       18.0           -0.06     63%   thumb tip 43/34/34  index tip 19/17/17
+P03    grasping object          211    1       23.9       15.4       15.7           +0.34      6%   thumb tip 56/42/44  index tip 23/13/15
+all    grasping object          988    4       20.6       16.8       16.8           -0.10     57%   thumb tip 34/30/31  index tip 21/19/19
+
+P01    wrist rotation           618    2       24.3       21.7       21.9           +0.09     34%
+P02    wrist rotation           721    1       21.1       16.5       16.6           +0.05     44%
+P03    wrist rotation           551    1       20.8       19.4       19.1           -0.20     64%
+all    wrist rotation          1890    4       21.6       18.2       18.3           +0.03     46%
+

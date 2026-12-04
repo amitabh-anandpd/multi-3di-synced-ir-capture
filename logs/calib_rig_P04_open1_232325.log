@@ -1,0 +1,4 @@
+board: 391 groups sampled, seen by both in 28, still enough in 5, positions span 35 x 29 x 29 mm
+cam_B -> cam_A: 4 views, rotation 92.1 deg, translation 298 mm
+corner residual: median 1.90 mm, p95 6.55 mm  (N1 exit: median <= 2 mm)
+wrote sessions/2026-12-02_232325\rig.json; NOT copied to ./rig.json: weak board session (4 views, positions span 35 mm; want >= 20 views over >= 50 mm). --force copies it anyway.

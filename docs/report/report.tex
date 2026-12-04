@@ -25,14 +25,15 @@
 \begin{abstract}
 Two Ultraleap 3Di cameras record the same hand from two sides, frame-synchronised. From their infrared stereo
 images we build a fused 3D point cloud of the hand in every frame and fit the MANO hand model to it, producing a
-dataset of 71 recordings of three people (both hands, 13 poses each) with 39{,}695 labelled frames. Against joints
-clicked by hand in both cameras, the labels are 10.6\mm{} off and Ultraleap's own tracking 19.1\mm. On this dataset
-we train a small network that corrects Ultraleap's joints. Tested only on people it never saw, it reduces
-Ultraleap's error from 17.1\mm{} to 10.2\mm{} (live, from Ultraleap's joints alone) and to \best{9.98\mm} when
-averaged with a second network that also reads the fused point cloud (for recordings). Against the hand clicks,
-which never involved Ultraleap or the training, the error falls from 19.1\mm{} to 12.1\mm. A model predicting the
-hand from the infrared images alone does not beat Ultraleap with three people (32.7\mm{} vs 18.9\mm). The
-correction runs in about 1\,ms per frame and works live with both cameras.
+dataset of 83 recordings of four people (both hands, 13 poses each) with 46{,}771 labelled frames. Against joints
+clicked by hand in both cameras, the labels are 11.2\mm{} off and Ultraleap's own tracking 20.7\mm. On this dataset
+we train a small network that corrects Ultraleap's joints, then two local networks that move each joint to the fused
+cloud around it (every nearby point votes for the joint's position). Tested only on people it never saw, the
+correction alone (live) reaches 10.7\mm{} against the labels, and with the local refiners (recordings)
+\best{8.8\mm}, better for every person. Against the hand clicks, which never involved Ultraleap or the training, the
+error falls from 20.7\mm{} to 11.6\mm, within 0.4\mm{} of the labels' own; at the fingertips from 33.7\mm{} to
+11.4\mm. A model predicting the hand from the infrared images alone does not beat Ultraleap. The live correction runs
+in about 1\,ms per frame with both cameras.
 \end{abstract}
 
 \section{Goal}
@@ -147,6 +148,8 @@ Instead of predicting the hand from scratch, the model corrects what Ultraleap a
         starts at zero, so an untrained model is Ultraleap itself.
   \item \textbf{Network:} two hidden layers of 256 units; five such networks, averaged (dropout 0.3, weight decay
         $10^{-2}$). About 1\,ms per frame on a laptop CPU; this is the live model.
+  \item \textbf{Loss:} mean joint distance plus an anatomical term, the error of the corrected hand's 20 bone
+        lengths (after Spurr et al., ECCV 2020): a prior that holds for every person.
 \end{itemize}
 
 \subsection{Point-cloud correction, and the two-stage blend}
@@ -168,9 +171,9 @@ three people: headline, mean metric, wrist-relative (finger pose) and the indepe
  & P01 & P02 & P03 & mean & mean metric & wrist-rel. & vs clicks \\
 \midrule
 Ultraleap & 16.5 & 16.7 & 18.2 & 17.1 & 18.9 & 16.9 & 19.1 \\
-joints correction (live) & 10.9 & 9.2 & 10.5 & 10.2 & 12.4 & 11.3 & 12.2 \\
+joints correction (live) & 10.9 & 8.7 & 10.4 & 10.0 & 12.4 & 11.1 & \best{12.0} \\
 point-cloud correction & 10.8 & 9.2 & 10.6 & 10.2 & 12.4 & 11.5 & 12.4 \\
-\best{blend of both (recordings)} & \best{10.7} & \best{8.9} & \best{10.3} & \best{9.98} & \best{12.2} & \best{11.2} & \best{12.1} \\
+\best{blend of both (recordings)} & \best{10.5} & \best{8.8} & \best{10.3} & \best{9.87} & \best{12.2} & \best{11.2} & 12.15 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -179,10 +182,10 @@ point-cloud correction & 10.8 & 9.2 & 10.6 & 10.2 & 12.4 & 11.5 & 12.4 \\
   \item \textbf{Both corrections beat Ultraleap for every person}, by about 40\,\% against the labels and 37\,\% against
         the hand clicks. The clicks confirm that the correction is not learning the labels' own quirks: it gets within
         about 1.6\mm{} of the labels it learned from (10.6\mm).
-  \item \textbf{The blend beats the joints-only correction on every measure and for every person.} Frame by frame it
-        is better in 70\,\% of frames and in 53 of the 69 test recordings.
-  \item \textbf{Fingertips gain most:} against the clicks, Ultraleap 31.3\mm, joints correction 16.5\mm, blend
-        16.0\mm.
+  \item \textbf{On the labels the blend beats the live model for every person}: better in 69\,\% of frames and in
+        55 of the 69 test recordings. Against the 74 clicked moments the two are level (12.0 vs 12.15\mm), within
+        the noise of that small set.
+  \item \textbf{Fingertips gain most:} against the clicks, Ultraleap 31.3\mm, live model 16.7\mm, blend 16.2\mm.
 \end{itemize}
 
 \begin{table}[h]
@@ -194,19 +197,19 @@ frames where the blend is better than Ultraleap.}
 \toprule
 pose & frames & Ultraleap & joints & blend & blend better \\
 \midrule
-open still & 1{,}349 & 19.3 & 8.6 & \best{8.4} & 97\,\% \\
-spread still & 1{,}109 & 18.8 & 10.0 & \best{9.5} & 100\,\% \\
-pinch still & 1{,}397 & 18.3 & \best{10.3} & 10.4 & 100\,\% \\
-free fast & 6{,}543 & 17.1 & 10.7 & \best{10.4} & 99\,\% \\
-free slow & 4{,}264 & 17.3 & 11.2 & \best{10.9} & 97\,\% \\
-open--close slow & 4{,}239 & 18.6 & 11.4 & \best{10.9} & 98\,\% \\
-finger counting & 4{,}457 & 18.4 & 12.3 & \best{12.1} & 98\,\% \\
-pinching each finger & 4{,}482 & 18.8 & 12.4 & \best{12.2} & 98\,\% \\
-edge of view & 2{,}573 & 17.2 & 15.2 & \best{14.5} & 85\,\% \\
-point still & 1{,}292 & 19.0 & 15.5 & \best{14.7} & 99\,\% \\
-fist still & 1{,}353 & 21.7 & 16.3 & \best{15.6} & 100\,\% \\
+open still & 1{,}349 & 19.3 & 8.5 & \best{8.3} & 97\,\% \\
+spread still & 1{,}109 & 18.8 & 9.8 & \best{9.5} & 100\,\% \\
+pinch still & 1{,}397 & 18.3 & \best{10.4} & 10.5 & 100\,\% \\
+free fast & 6{,}543 & 17.1 & 10.6 & \best{10.3} & 99\,\% \\
+free slow & 4{,}264 & 17.3 & 11.1 & \best{10.9} & 97\,\% \\
+open--close slow & 4{,}239 & 18.6 & 11.3 & \best{10.9} & 98\,\% \\
+finger counting & 4{,}457 & 18.4 & 12.3 & \best{12.0} & 97\,\% \\
+pinching each finger & 4{,}482 & 18.8 & 12.3 & \best{12.1} & 98\,\% \\
+edge of view & 2{,}573 & 17.2 & 15.0 & \best{14.5} & 84\,\% \\
+point still & 1{,}292 & 18.9 & 15.1 & \best{14.4} & 99\,\% \\
+fist still & 1{,}353 & 21.7 & 16.2 & \best{15.5} & 100\,\% \\
 grasping an object & 988 & 20.6 & 17.6 & \best{16.8} & 81\,\% \\
-wrist rotation & 1{,}890 & 21.6 & \best{18.1} & 18.3 & 84\,\% \\
+wrist rotation & 1{,}890 & 21.6 & 18.3 & 18.3 & 84\,\% \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -232,7 +235,7 @@ hand clicks.
 
 \begin{table}[h]
 \centering
-\caption{The improvement path (mm, people never trained on). Rows 1--4 on dataset v1.1, rows 5--7 on dataset v2.}
+\caption{The improvement path (mm, people never trained on). Rows 1--3 on dataset v1.1, rows 4--7 on dataset v2.}
 \label{tab:path}
 \begin{tabular}{rp{8.4cm}rr}
 \toprule
@@ -247,7 +250,8 @@ hand clicks.
 3 & a small neural network (two layers of 256) & 10.7 & 13.0 \\
 4 & dataset v2: P01's missing poses added (stills, wrist rotation, grasping, edge of view)$^{\dagger}$ & 10.4 & 12.3 \\
 5 & an ensemble of five networks, stronger regularisation & 10.2 & 12.2 \\
-6 & \best{averaged with a point-cloud ensemble (recordings)} & \best{9.98} & \best{12.1} \\
+6 & an anatomical bone-length loss in training (live model) & 10.0 & \best{12.0} \\
+7 & \best{averaged with a point-cloud ensemble (recordings)} & \best{9.87} & 12.15 \\
 \bottomrule
 \multicolumn{4}{p{14.5cm}}{\footnotesize $^{*}$Mean metric, against Ultraleap's 18.9 on the same frames.
 $^{\dagger}$Adding P01's sessions also made P01's test set harder, so this step mixes more training data with a
@@ -269,7 +273,11 @@ harder test; for P02 and P03, whose test sets did not change, it lowered the err
   \item \textbf{Average several networks} (10.4 $\to$ 10.2\mm). Five networks trained from different starting points,
         with more dropout and weight decay, make partly independent errors; their average is steadier, especially on
         the hard poses.
-  \item \textbf{Add a model that sees the geometry} (10.2 $\to$ 9.98\mm). A point-cloud network alone over-fits the
+  \item \textbf{Teach anatomy} (10.2 $\to$ 10.0\mm, clicks 12.2 $\to$ 12.0). A loss on the corrected hand's bone
+        lengths, a prior that holds for every person (Spurr et al., ECCV 2020), helps at ensemble scale; per frame the
+        gain is small ($-$0.05\mm, 54\,\% of frames), mostly on P02. Giving the model the person's bone lengths as
+        inputs instead over-fits: two training people are only two hand shapes.
+  \item \textbf{Add a model that sees the geometry} (10.0 $\to$ 9.87\mm). A point-cloud network alone over-fits the
         three people, but its errors differ from the joints model's (it sees curled fingers that Ultraleap mislocates),
         so the average of the two is better than either, for every person.
 \end{enumerate}
@@ -297,9 +305,11 @@ hand-size normalisation; no position/orientation & 10.87; 11.14 & worse: positio
 training only on labels far from flips; robust loss; smoothing & 10.68; 10.76; 10.34 & within noise \\
 mirror augmentation (left hand mirrored = right hand) & 10.80 & partly transfers, hurts with the real data \\
 point cloud, one network; smaller network; stronger augmentation & 10.50; 10.81; 10.69 & over-fits; capacity and augmentation do not help \\
-ensemble of 5 + more regularisation (joints) & 10.20 & \best{kept} (live model) \\
+ensemble of 5 + more regularisation (joints) & 10.20 & superseded by the bone loss \\
 point-cloud ensemble of 5 & 10.19 & ties; different errors \\
-\best{average of the two ensembles} & \best{9.98} & \best{kept} (recordings) \\
+per-person shape features (Ultraleap's bone lengths over the recording) & 10.74 & over-fits: two training people are two shapes \\
+bone-length loss (ensemble of 5) & 10.00 & \best{kept} (live model; clicks 12.0) \\
+\best{average of the two ensembles, both with the bone loss} & \best{9.87} & \best{kept} (recordings) \\
 tuned blend weights (global, per joint, by hand curl; + linear model), chosen without the test person & 9.96--10.02 & ties the plain average; not worth the extra tuning \\
 \bottomrule
 \end{tabular}
@@ -310,7 +320,8 @@ only about 1\mm{} worse. Richer inputs (images, clouds, a second view) fed into 
 people; the point cloud helps only as a separate model whose errors differ.
 
 \section{Where the remaining error is}
-Breaking down the final blend's held-out error (Table~\ref{tab:left}) shows what is left and where.
+Breaking down the blend's held-out error (Table~\ref{tab:left}; measured before the bone-length loss was added,
+which changes these numbers by about 0.1\mm) shows what is left and where.
 
 \begin{table}[h]
 \centering
@@ -348,6 +359,43 @@ tracked only by cam\_B (right hand) & 7{,}663 & 19.2 & 15.6 \\
   \item \textbf{Frames only cam\_B tracks are the weakest} (15.6\mm): its view of the back of the hand plus the rig
         between the cameras. More right-hand data seen by cam\_A, as planned for P04, addresses it.
 \end{itemize}
+
+\section{Four people and local point-cloud refiners}
+Dataset v3 adds a fourth person (P04; 83 recordings, 46{,}771 frames). One P04 take had its palm/back labels
+flipped (a flat spread hand is nearly mirror-symmetric to the cloud, and Ultraleap seeds the fit); it was found with
+an overlay and the clicks and excluded. With four people the whole-hand point-cloud model beats the joints model on
+its own (10.57 vs 10.73\mm), where with three it only tied.
+
+The largest gain came from looking at the cloud \emph{locally}. For each corrected joint, the fused-cloud points
+within 50\mm{} are expressed in the hand frame; a PointNet lets every point predict an offset to the joint and a
+weight, and the answer is the weighted average of the votes (Point-to-Point regression, Ge et al., ECCV 2018).
+Training moves the starting joint by a random error, so the network learns to pull a wrong joint onto the surface.
+Two refiners are used: one trained on the five fingertips, and one on all 21 joints, applied to the 16 non-tip joints
+at half strength (Table~\ref{tab:refine}).
+
+\begin{table}[h]
+\centering
+\caption{Four people never trained on (headline metric, mm) and the hand clicks (median, mm; 91 moments).}
+\label{tab:refine}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & P01 & P02 & P03 & P04 & mean & clicks & clicked tips \\
+\midrule
+Ultraleap & & & & & 17--19 & 20.7 & 33.7 \\
+joints correction (live) & 11.03 & 8.98 & 10.12 & 12.78 & 10.73 & 13.1 & 18.2 \\
++ whole-hand cloud blend & 10.66 & 8.94 & 9.64 & 12.66 & 10.48 & & \\
++ fingertip refiner & 10.07 & 8.43 & 9.15 & 12.43 & 10.02 & 12.1 & 11.4 \\
+\best{+ 21-joint refiner (non-tips) + fingertip refiner} & \best{8.52} & \best{7.66} & \best{8.26} & \best{10.72} & \best{8.79} & \best{11.6} & \best{11.4} \\
+the labels themselves & & & & & & 11.2 & 10.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 21-joint refiner on every joint scores better on the labels (9.10\mm) but is worse at the clicked fingertips
+(13.7 vs 11.4\mm): the labels and the clicks disagree at the tip, and the clicks decide. Once the local refiners read
+the cloud, averaging with the whole-hand cloud model adds nothing (clicks 11.7 vs 11.6\mm), so it is off by default.
+The refiners need the fused cloud (about 240\,ms per frame), so they are used for recordings; live mode keeps the
+joints correction.
 
 \section{Live system}
 \begin{itemize}
@@ -387,7 +435,7 @@ improvement & evidence & expected effect \\
 \textbf{More people} (P04, P05; same protocol, plus right-hand stills facing cam\_A) &
 on frames of the training people every model reaches $\sim$9--10\mm, on a new person $\sim$1\mm{} worse; the image and
 point-cloud models over-fit three people &
-lowers the 9.98\mm{} directly, and is what lets the richer models work on their own \\
+lowers the 9.87\mm{} directly, and is what lets the richer models work on their own \\
 \addlinespace
 \textbf{Better labels}: repair the 108 palm/back flips from clicks; retake grasping and wrist rotation &
 labels are 21--31\mm{} from the clicks within 20 steps of a flip, 8--13\mm{} elsewhere; grasping and wrist rotation are
@@ -412,7 +460,7 @@ needs a tracker that reads the images or the cloud directly, i.e.\ more people f
 All code is in the repository; the data are on the project's shared drive. The main commands:
 \begin{verbatim}
 python tools/leap_correct.py --manifest dataset_v2.json \
-    --ensemble 5 --dropout 0.3 --wd 1e-2                  # joints correction, evaluation
+    --ensemble 5 --dropout 0.3 --wd 1e-2 --bone-w 1      # joints correction, evaluation
 python tools/cloud_prep.py --pairs <cache>/pairs_dataset_v2.json.npz
 sbatch tools/ada_cloud.sbatch                             # point-cloud models (Ada cluster)
 python tools/leap_correct.py ... --external <predictions>  # score any model the same way

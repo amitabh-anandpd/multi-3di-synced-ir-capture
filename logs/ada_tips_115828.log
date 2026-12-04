@@ -1,0 +1,14 @@
+job 115828 on gnode008, GPU: NVIDIA GeForce GTX 1080 Ti
+torch 2.6.0+cu118 cuda ok
+== final_j21  [13:53:13]  --no-cam --vote --sub 128 --final models/joint_refiner_v3.pt
+323973 tips, 81 sessions, people [np.str_('P01'), np.str_('P02'), np.str_('P03'), np.str_('P04')], device cuda; tip error of the correction model 13.66 mm (mean)
+  (none): epoch 5/40 validation tip error 11.19 mm (best 10.52, unrefined 11.94)
+  (none): epoch 10/40 validation tip error 10.24 mm (best 10.24, unrefined 11.94)
+  (none): epoch 15/40 validation tip error 10.30 mm (best 10.19, unrefined 11.94)
+  (none): epoch 20/40 validation tip error 10.02 mm (best 9.94, unrefined 11.94)
+  (none): epoch 25/40 validation tip error 9.96 mm (best 9.94, unrefined 11.94)
+  (none): epoch 30/40 validation tip error 9.97 mm (best 9.88, unrefined 11.94)
+  (none): epoch 35/40 validation tip error 9.92 mm (best 9.88, unrefined 11.94)
+  (none): epoch 40/40 validation tip error 9.90 mm (best 9.88, unrefined 11.94)
+saved models/joint_refiner_v3.pt: trained on ['P01', 'P02', 'P03', 'P04'], validation error 11.94 -> 9.88 mm
+done [14:13:56]

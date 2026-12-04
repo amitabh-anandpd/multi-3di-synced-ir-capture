@@ -1,0 +1,11 @@
+69 sessions, people [np.str_('P01'), np.str_('P02'), np.str_('P03')]
+
+Ultraleap          mean bone  37.4 mm | spread within a person (session to session) 2.67 mm | between the people's means 0.56 mm | ratio 0.2
+label (MANO fit)   mean bone  43.9 mm | spread within a person (session to session) 1.05 mm | between the people's means 0.59 mm | ratio 0.6
+
+per-person mean total of 20 bones (mm):  P01: Ultraleap 760, label 888  P02: Ultraleap 737, label 868  P03: Ultraleap 750, label 878
+frame-to-frame spread of Ultraleap's bone length within a session: 1.36 mm
+across sessions, Ultraleap vs label bone length, correlation: mean 0.10 (min -0.21, max 0.41)
+total hand size, Ultraleap vs label across sessions: r = 0.07; label total explained by person alone: R2 = 0.28
+session error vs Ultraleap total size: r = -0.42;  vs label total size: r = 0.21
+Ultraleap size / label size per person: P01 0.856  P02 0.849  P03 0.855

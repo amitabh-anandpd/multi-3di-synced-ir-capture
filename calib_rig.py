@@ -30,6 +30,9 @@ ap.add_argument("--still", type=float, default=0.3, help="mm the board may move 
 ap.add_argument("--overlap", type=float, default=15)
 ap.add_argument("--frames", type=int, default=10, help="--check: frames fused per camera")
 ap.add_argument("--force", action="store_true", help="make this the current rig.json even from a weak board session")
+ap.add_argument("--also", nargs="*", default=[], help="more board sessions of the same camera placement: their still "
+                "views are pooled with the first board's (wider coverage when each board alone is narrow)")
+ap.add_argument("--out", help="write the rig here instead of <board>/rig.json (e.g. a pooled rig)")
 args = ap.parse_args()
 
 meta = json.load(open(os.path.join(args.board, "session.json")))
@@ -44,38 +47,51 @@ cams = {n: Cam(args.board, n, size, slope) for n in names}
 if not all(c.dense for c in cams.values()):
     print("WARNING: no dense map for some camera (tools/dense_map.py); the units were fitted on dense maps")
 
-# --- board corners, both cameras, per sampled group (2D cached: finding them takes minutes)
-groups = json.load(open(os.path.join(args.board, "groups.json")))["groups"][::args.stride]
-cache = os.path.join(args.board, f"rig_corners2d_s{args.stride}_{size}_{slope}.npz")
-if os.path.exists(cache):
-    c2 = np.load(cache)["c"]
-else:
-    c2 = np.full((len(groups), 2, 2, GRID[0] * GRID[1], 2), np.nan, np.float32)  # group, cam (ref, other), L/R
-    for i, g in enumerate(groups):
-        a = board_2d(cams[args.ref], g["frames"][args.ref])
-        b = board_2d(cams[other], g["frames"][other]) if a is not None else None
-        if b is not None:
-            c2[i] = [np.stack(a), np.stack(b)]
-    np.savez_compressed(cache, c=c2)
-seen = np.isfinite(c2[:, 0, 0, 0, 0])
-pts = np.full((len(groups), 2, GRID[0] * GRID[1], 3), np.nan)
-for i in np.flatnonzero(seen):
-    pts[i, 0] = units[args.ref].triangulate(*c2[i, 0])
-    pts[i, 1] = units[other].triangulate(*c2[i, 1])
+
+def board_pairs(board):
+    """Still board views of one board session: [(corners in ref's frame, corners in other's frame)], and their span."""
+    bcams = cams if board == args.board else {n: Cam(board, n, size, slope) for n in names}
+    # --- board corners, both cameras, per sampled group (2D cached: finding them takes minutes)
+    groups = json.load(open(os.path.join(board, "groups.json")))["groups"][::args.stride]
+    cache = os.path.join(board, f"rig_corners2d_s{args.stride}_{size}_{slope}.npz")
+    if os.path.exists(cache):
+        c2 = np.load(cache)["c"]
+    else:
+        c2 = np.full((len(groups), 2, 2, GRID[0] * GRID[1], 2), np.nan, np.float32)  # group, cam (ref, other), L/R
+        for i, g in enumerate(groups):
+            a = board_2d(bcams[args.ref], g["frames"][args.ref])
+            b = board_2d(bcams[other], g["frames"][other]) if a is not None else None
+            if b is not None:
+                c2[i] = [np.stack(a), np.stack(b)]
+        np.savez_compressed(cache, c=c2)
+    seen = np.isfinite(c2[:, 0, 0, 0, 0])
+    pts = np.full((len(groups), 2, GRID[0] * GRID[1], 3), np.nan)
+    for i in np.flatnonzero(seen):
+        pts[i, 0] = units[args.ref].triangulate(*c2[i, 0])
+        pts[i, 1] = units[other].triangulate(*c2[i, 1])
+    out = []
+    for i in range(1, len(groups)):
+        if not (seen[i] and seen[i - 1]):
+            continue
+        (pa, pb), (qa, qb) = pts[i], pts[i - 1]
+        move = max(np.median(np.linalg.norm(pa - qa, axis=1)),
+                   min(np.median(np.linalg.norm(pb - qb, axis=1)), np.median(np.linalg.norm(pb[::-1] - qb, axis=1))))
+        slip = move * abs(groups[i]["gap_us"][other]) / (groups[i]["t_us"] - groups[i - 1]["t_us"])
+        if slip < args.still:
+            out.append((pa, pb))
+    span = np.ptp(np.array([q[0].mean(0) for q in out]), axis=0) if out else np.zeros(3)
+    print(f"board {os.path.basename(board)}: {len(groups)} groups sampled, seen by both in {seen.sum()}, still enough in "
+          f"{len(out)}, positions span {span[0]:.0f} x {span[1]:.0f} x {span[2]:.0f} mm")
+    return out
+
 
 pairs = []
-for i in range(1, len(groups)):
-    if not (seen[i] and seen[i - 1]):
-        continue
-    (pa, pb), (qa, qb) = pts[i], pts[i - 1]
-    move = max(np.median(np.linalg.norm(pa - qa, axis=1)),
-               min(np.median(np.linalg.norm(pb - qb, axis=1)), np.median(np.linalg.norm(pb[::-1] - qb, axis=1))))
-    slip = move * abs(groups[i]["gap_us"][other]) / (groups[i]["t_us"] - groups[i - 1]["t_us"])
-    if slip < args.still:
-        pairs.append((pa, pb))
+for b in [args.board] + list(args.also):
+    pairs += board_pairs(b)
 spread = np.ptp(np.array([p[0].mean(0) for p in pairs]), axis=0) if pairs else np.zeros(3)
-print(f"board: {len(groups)} groups sampled, seen by both in {seen.sum()}, still enough in {len(pairs)}, "
-      f"positions span {spread[0]:.0f} x {spread[1]:.0f} x {spread[2]:.0f} mm")
+if args.also:
+    print(f"pooled: {len(pairs)} still views from {1 + len(args.also)} boards, positions span "
+          f"{spread[0]:.0f} x {spread[1]:.0f} x {spread[2]:.0f} mm")
 if len(pairs) < 5:
     raise SystemExit("too few still board views")
 
@@ -104,12 +120,12 @@ res = np.linalg.norm(np.concatenate(src) @ R.T + t - np.concatenate(dst), axis=1
 print(f"{other} -> {args.ref}: {len(src)} views, rotation {angle_deg(R):.1f} deg, translation {np.linalg.norm(t):.0f} mm")
 print(f"corner residual: median {np.median(res):.2f} mm, p95 {np.percentile(res, 95):.2f} mm  (N1 exit: median <= 2 mm)")
 
-rig = {"board_session": args.board, "reference": args.ref, "views": len(src),
+rig = {"board_session": args.board, "also_boards": list(args.also), "reference": args.ref, "views": len(src),
        "corner_residual_median_mm": float(np.median(res)), "corner_residual_p95_mm": float(np.percentile(res, 95)),
        "cameras": {args.ref: {"serial": meta["cameras"][args.ref], "R": np.eye(3).tolist(), "t_mm": [0, 0, 0]},
                    other: {"serial": meta["cameras"][other], "R": R.tolist(), "t_mm": t.tolist()}},
        "note": "X_ref = R @ X_cam + t, each X in its unit's rectified-left frame (stereo.Unit), mm"}
-path = os.path.join(args.board, "rig.json")
+path = args.out or os.path.join(args.board, "rig.json")
 json.dump(rig, open(path, "w"), indent=2)
 weak = len(src) < 20 or spread.max() < 50
 if weak and not args.force:

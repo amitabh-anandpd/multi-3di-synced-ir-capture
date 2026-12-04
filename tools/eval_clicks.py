@@ -54,6 +54,8 @@ for f in sorted(glob.glob(os.path.join(LABELS, "joints", "*", "*", "*.json"))):
         continue
     s = os.path.join("sessions", c["session"])
     uv = np.array([p if p is not None else [np.nan, np.nan] for p in c["uv"]], float)
+    if not os.path.exists(os.path.join(s, "mano", "smoothed.npz")):
+        continue  # clicked but not fitted (a take over the rig limit that only served the shape clicks)
     z = np.load(os.path.join(s, "mano", "smoothed.npz"))
     k = np.nonzero(z["frames"].astype(int) == c["cam_A_frame"])[0]
     if not len(k):
@@ -115,6 +117,8 @@ for (sess, fa), cc in sorted(clicked_pairs(wanted).items()):
     if len(cc) < 2:
         continue
     s = os.path.join("sessions", sess)
+    if not os.path.exists(os.path.join(s, "mano", "smoothed.npz")):
+        continue  # clicked but not fitted (a take over the rig limit that only served the shape clicks)
     z = np.load(os.path.join(s, "mano", "smoothed.npz"))
     k = np.nonzero(z["frames"].astype(int) == fa)[0]
     if not len(k):

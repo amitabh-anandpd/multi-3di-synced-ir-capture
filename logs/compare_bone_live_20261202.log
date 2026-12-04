@@ -1,0 +1,38 @@
+35936 frames common to ensemble, ens_bone; per-frame mean joint error (mm), median over frames; 'ens_bone vs ensemble' = median per-frame difference and share of frames where ens_bone is better
+
+person pose                  frames sess  ultraleap   ensemble   ens_boneens_bone - ensemble  better
+P01    (all)                  11726   24       17.6       12.2       12.2           -0.04     53%
+P02    (all)                  12023   23       18.6       11.6       11.3           -0.13     62%
+P03    (all)                  12187   22       19.0       12.3       12.3           +0.04     47%
+all    (all)                  35936   69       18.4       12.0       12.0           -0.05     54%
+
+P01    fist still               297    1       21.9       17.3       16.8           -0.50     80%
+P02    fist still               499    2       21.1        8.5        8.3           -0.09     57%
+P03    fist still               557    2       25.2       17.9       18.8           +0.66     21%
+all    fist still              1353    5       21.7       16.3       16.2           +0.07     47%
+
+P01    grasping object          726    2       19.2       18.1       17.7           -0.39     69%   thumb tip 29/28/27  index tip 21/21/19
+P02    grasping object           51    1       21.3       18.4       18.6           -0.13     63%   thumb tip 43/33/33  index tip 19/17/17
+P03    grasping object          211    1       23.9       16.6       17.4           +0.83      3%   thumb tip 56/49/54  index tip 23/16/17
+all    grasping object          988    4       20.6       17.6       17.6           -0.11     54%   thumb tip 34/31/31  index tip 21/19/19
+
+P01    wrist rotation           618    2       24.3       21.8       21.9           +0.18     35%
+P02    wrist rotation           721    1       21.1       16.4       16.8           +0.23     35%
+P03    wrist rotation           551    1       20.8       19.1       18.9           -0.18     57%
+all    wrist rotation          1890    4       21.6       18.1       18.3           +0.15     41%
+
+P01    point still              294    1       18.3       14.8       13.7           -1.06     99%
+P02    point still              721    2       19.1       15.1       15.0           -0.12     72%
+P03    point still              277    1       20.2       18.5       19.0           +0.53      0%
+all    point still             1292    4       18.9       15.5       15.1           -0.12     63%
+
+P01    pinch still              288    1       18.3       12.7       12.6           +0.07     25%   thumb tip 29/13/10  index tip 20/18/18
+P02    pinch still              541    2       19.3       10.3       10.3           -0.18     56%   thumb tip 27/12/11  index tip 32/22/23
+P03    pinch still              568    2       16.0        9.9       10.0           +0.23     41%   thumb tip 33/20/18  index tip 21/22/23
+all    pinch still             1397    5       18.3       10.3       10.4           +0.04     44%   thumb tip 29/17/14  index tip 28/22/22
+
+P01    free fast               1879    2       15.8       10.1       10.0           +0.01     49%
+P02    free fast               2169    2       17.0       10.0        9.8           -0.21     72%
+P03    free fast               2495    2       17.9       11.6       11.4           -0.15     64%
+all    free fast               6543    6       17.1       10.7       10.6           -0.13     62%
+

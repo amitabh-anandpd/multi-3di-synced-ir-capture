@@ -330,7 +330,7 @@ they limit the labels.
 | P2 label quality | **done** | 3D, 74 moments clicked in both cameras: MANO labels 10.6 mm from the triangulated clicks, Ultraleap 19.1 mm. Wrist ~20 mm for every method (a different landmark), still open. |
 | P3 one command per step | done | `process.py` / Kaggle `fit_kaggle.ipynb` / `finish.py`; `dataset.json`; frozen manifests `dataset_v1.json`, `dataset_v1_1.json`, `dataset_v2.json`. |
 | P4 people | **3 of 5** | Dataset v2: 71 sessions, 39,695 labelled frames (P01 25 / 13,375, P02 24 / 13,468, P03 22 / 12,852), both hands each. Frame target met, people target not. |
-| P5 model | **exit met** (by correcting Ultraleap) | On people never trained on: Ultraleap 17.1 mm -> Ultraleap + learned correction **10.2 mm** live, **9.98 mm** for recordings averaged with a point-cloud correction (12.1 vs 19.1 mm against the clicks); joints ensemble of 5, dataset v2; 12.2 mm vs 19.1 mm against the clicked joints), better for every person. Image-only model (ResNet-18, 4 IR views) 32.7 mm: not there; adding the images to the correction: no gain. Limited by the number of people. |
+| P5 model | **exit met** (by correcting Ultraleap) | On people never trained on: Ultraleap 17.1 mm -> Ultraleap + learned correction **10.0 mm** live, **9.87 mm** for recordings averaged with a point-cloud correction (12.0-12.15 vs 19.1 mm against the clicks); joints ensemble of 5 with a bone-length loss, dataset v2; 12.2 mm vs 19.1 mm against the clicked joints), better for every person. Image-only model (ResNet-18, 4 IR views) 32.7 mm: not there; adding the images to the correction: no gain. Limited by the number of people. |
 | P6 disk | done | Raw recordings of P01, P02, P03 archived on the Drive (`raw_archive/`, hash-checked) and pruned locally; 121 GB free. |
 | Use | done | `tools/apply_correction.py` (corrects any recording -> CSV, also in Ultraleap's own coordinates), `models/leap_correct_v2.pt`, `tools/live_correct.py` (live and replay demo; replays use a model that never saw that person). |
 
@@ -344,21 +344,55 @@ Rules learned, which every later step follows:
   image model and Ultraleap were once compared on different metrics: 32.7 vs 17.4 mm should have been 32.7 vs 18.9).
 - **Check against the hand clicks**, not only against the labels: the labels start from Ultraleap's joints.
 
-### Plan, in order
+### Plan, in order (updated 2026-12-03, after the P04 sitting)
 
-1. **Live demo with the camera** (2 min): `python tools/live_correct.py` with cam_A plugged in. Built and checked
-   offline; reading from the camera itself not yet run.
-2. **P4/P5: P04 and P05**, each one sitting with the frozen protocol (P4 above) plus right-hand stills facing cam_A; both hands, every pose (pinch, fist, grasp, wrist rotation, open), a spread of distances; a board at the start and the end, then `process.py`, one Kaggle fit,
-   `finish.py`, upload. Then a dataset v3 manifest, `tools/leap_correct.py --manifest dataset_v3.json` (evaluation,
-   CPU, minutes) and `--ensemble 5 --dropout 0.3 --wd 1e-2 --save-model models/leap_correct_v3.pt`; image models on
-   Ada with `tools/ada_folds.sbatch` (~1 h). The most direct way to lower 10.2 mm: on held-out frames of the training
-   people the correction reaches ~9.5 mm, a new person ~10.2.
-3. **Retakes** (the weakest poses): P02 left grasping object (required: both tries failed), P02 left wrist rotation
-   (optional, recorded at 44 FPS); P03 left grasping object (failed), P03 left wrist rotation and right grasping
-   object (thin: 37 % and 29 % tracked).
-4. **P0: decide each flip's side from clicks, then repair** (`tools/click_joints.py --switches N`, then
-   `tools/eval_clicks.py`): cleaner labels near flips, the other lever on the remaining error.
-5. **The wrist question**: clicked wrist crease vs MANO's joint centre (~20 mm for every method, labels included).
+Done since the last update: the live demo ran with both cameras; the bone-length loss was adopted (live 10.0 mm,
+recordings 9.87 mm); **P04 was recorded** (2026-12-02/03 night: 26 takes kept of 42, list and reasons in MEMORY.md
+and `logs/p04_sessions_keep.txt`).
+
+**A. P04 into the dataset** (who: me unless marked *you*)
+1. **Rig.** The cameras moved since the Dec-1 board (51 mm, 8°) and P04's four boards were weak or unusable (the board
+   moved too fast: 0-10 still views); a fifth board (2026-12-03_002436) was recorded after the sitting. Pick the best
+   rig, pin it to the 26 takes (`tools/set_rig.py`), check a left and a right take with `tools/rig_check.py`
+   (gap <= 3 mm); if worse, `process.py --refine` corrects the rig from the hand clouds. Also make it `./rig.json`:
+   the live demo's cam_B fallback uses it.
+2. `python process.py $(cat logs/p04_sessions_keep.txt)`: pair, fuse, rig check per take; stops before fitting (new
+   person, no hand shape yet). About an hour of CPU.
+3. *You*: click P04's open and spread stills for the hand shape, per hand
+   (`tools/click_joints.py --person P04 --hand left --poses open spread --per 8`, then `--hand right`), ~30 min each.
+4. `process.py --no-fuse` on the 26: shape from the clicks, pack the fit inputs.
+5. *You*: one Kaggle MANO fit run (upload the fit inputs, run `fit_kaggle.ipynb`, download `params.zip` into
+   `fit_inputs/`), ~1-2 h of GPU.
+6. `python finish.py`: smooth, evaluate, pack the Drive zips; exclude takes with bad fits (surface > ~4 mm, many
+   palm/back flips), as for P03.
+7. Upload the zips to the Drive's `sessions/`, the raw recordings to `raw_archive/P04/`, `rclone check`, then
+   `tools/prune_raw.py P04`.
+
+**B. Dataset v3 and retraining** (CPU minutes for the joints model, Ada for the cloud model)
+8. Freeze `dataset_v3.json` = v2 + P04's kept takes. v2 and its models stay frozen as the reference.
+9. Joints correction, leave one person out over **four** people (three to train on per fold):
+   `tools/leap_correct.py --manifest dataset_v3.json --ensemble 5 --dropout 0.3 --wd 1e-2 --bone-w 1 --save-pred ...`;
+   compare frame by frame with the v2 model on the same P01-P03 frames (`tools/compare_models.py`), and score P04 as
+   a new person.
+10. Cloud correction on Ada: `tools/cloud_prep.py` for v3, `tools/ada_cloud.sbatch` (set `PEOPLE` to four, 4 GPUs or
+    two passes), then the blend; retry per-person shape features (three training people now, still few).
+11. Ship the winners (`--save-model`, held-out models for fair replays), update apply/live, docs and the report.
+
+**C. Model experiments waiting**
+12. Uncertainty-weighted blending: the joints-ensemble half is being tested now (members' disagreement); the
+    cloud half needs Ada (`ONLY=full_ens5_members sbatch tools/ada_cloud.sbatch`). A learned gate lost to the plain
+    average for every person (it switches hard between models on patterns from two people).
+13. Synthetic MANO pretraining for the cloud model (random shapes rendered as partial two-view clouds), about a day:
+    the direct attack on the few-people limit.
+
+**D. Data**
+14. **P05** with the same protocol plus the depth sweep; drop the "right hand facing cam_A" block (cam_A does not track
+    a right palm facing it in this rig: no frames on two sittings). Boards: **hold each position 2 s**, and check the
+    board right after recording (still views >= 20) before the hand takes. Do not run heavy jobs during recording
+    (the last board fell to 50 FPS).
+15. **Retakes**: P02 and P03 left grasping (required), thin wrist-rotation and grasp takes; P04 right open-close,
+    point still (both cameras called the right hand "left" twice).
+16. Repair the palm/back flips from clicks; the wrist landmark question.
 
 **After P04 (2026-12-02 review): a controlled retry of the point-cloud model.** Keep dataset v2 and
 `models/leap_correct_v2.pt` frozen; add P04 as dataset v3. Same leave-one-person-out protocol, compared frame by frame
@@ -381,3 +415,18 @@ latency (depth + fusion per frame) and tracking loss against the fast model alon
 
 **Later:** a second-camera input to the correction once there are more people (it helped fists and pointing but
 over-fitted with two training people per fold); P01's 12 old left zips lack the `side` key (prose correct).
+
+**Done 2026-12-04 (four people, dataset v3):** joints correction retrained (`models/leap_correct_v3.pt`, 10.73 mm held
+out); whole-hand cloud model retrained (`models/cloud_correct_v3.pt`, 10.57 alone, now better than the joints model);
+local point-voting refiners on the fused cloud (`models/tip_refiner_v3.pt` fingertips, `models/joint_refiner_v3.pt` 21
+joints): joints + 21-joint refiner on non-tips (x0.5) + fingertip refiner = **8.79 mm, hand clicks 11.6** (labels 11.2),
+the recordings default in `tools/apply_correction.py`; the cloud blend no longer adds (off, `--blend`).
+
+**Next, ranked:**
+1. Ultraleap dependence: count lost / mis-sided frames per pose and person (`tools/leap_loss.py`); then a whole-hand
+   cloud model trained with Ultraleap's joints corrupted (noise, dropout, swapped poses) so it places the hand from the
+   cloud; refiners trained from 15-25 mm starting errors; MANO fit without the Ultraleap seed as the recordings fallback,
+   with a palm/back flip check.
+2. P05; label repair (palm/back flips, a flip check for every new person); recover P04's 13 takes held back by the 3 mm
+   rig limit.
+3. Point-wise finger segmentation of the cloud; synthetic MANO pretraining for the refiners.

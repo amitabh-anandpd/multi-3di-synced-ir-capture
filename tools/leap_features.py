@@ -23,10 +23,12 @@ def leap_baseline(meta, cam):
     return cal["right"]["extrinsic"][0][3] - cal["left"]["extrinsic"][0][3]
 
 
-def leap21(s_dir, meta, side):
+def leap21(s_dir, meta, side, b_fallback=False):
     """frame_id (cam_A) -> (Ultraleap's 21 joints in cam_A's frame, MANO order; source 0 cam_A / 1 cam_B; row), or None.
     cam_A's own tracking, else cam_B's moved over with the rig (as tools/evaluate.py and segment.Segmenter do); the
-    first hand only, and only when Ultraleap calls it `side` (the other side is a mirrored, wrong pose)."""
+    first hand only, and only when Ultraleap calls it `side` (the other side is a mirrored, wrong pose).
+    b_fallback: when cam_A calls the hand the other side, try cam_B (as live mode does; 3.7 % of dataset v3's labelled
+    frames; off by default so the dataset v3 training pairs stay as evaluated)."""
     from depth import hand_joints, leap_to_unit, tracking_rows
     from fit_mano import MANO_TO_LEAP
     from stereo import Unit, rig_path
@@ -46,6 +48,8 @@ def leap21(s_dir, meta, side):
                 continue
             r = rows[0]
             if r["type"] != side:
+                if b_fallback and src == 0:
+                    continue
                 return None
             J, _, wrist = hand_joints(r)
             P = leap_to_unit(np.vstack([J, wrist]), units[c], base[c])
@@ -66,6 +70,17 @@ def leap21(s_dir, meta, side):
     get.frames = sorted(tr["cam_A"].keys() | set(a2b))  # every cam_A frame id with any tracking or a cam_B partner
     get.other = other
     return get
+
+
+# the 20 bones of the 21-joint MANO order: wrist -> knuckle -> middle -> end joint -> tip, per finger
+BONES = [(0, 1), (1, 2), (2, 3), (3, 17), (0, 4), (4, 5), (5, 6), (6, 18), (0, 7), (7, 8), (8, 9), (9, 20),
+         (0, 10), (10, 11), (11, 12), (12, 19), (0, 13), (13, 14), (14, 15), (15, 16)]
+
+
+def bone_lengths(P):
+    """(..., 21, 3) joints -> (..., 20) bone lengths (mm)."""
+    a, b = [i for i, _ in BONES], [j for _, j in BONES]
+    return np.linalg.norm(P[..., b, :] - P[..., a, :], axis=-1)
 
 
 def hand_frame(P, left):
@@ -172,8 +187,14 @@ def make_mlp(n_in, width=256, dropout=0.1):
                          nn.Dropout(dropout), nn.Linear(width, 63))
 
 
-def train_mlp(Xtr, Ttr, Xva, Tva, epochs, meta=None, seed=0, width=256, dropout=0.1, wd=1e-3, huber=0):
-    """Train on (Xtr, Ttr) (targets (n, 63), hand frame, mm); keep the epoch best on (Xva, Tva). -> (Correction, best)."""
+def train_mlp(Xtr, Ttr, Xva, Tva, epochs, meta=None, seed=0, width=256, dropout=0.1, wd=1e-3, huber=0, bone_w=0.0,
+              Ltr=None, angle_w=0.0, palm_w=0.0):
+    """Train on (Xtr, Ttr) (targets (n, 63), hand frame, mm); keep the epoch best on (Xva, Tva). -> (Correction, best).
+    bone_w > 0: add bone_w x the mean bone-length error of the corrected hand (Ltr: Ultraleap's joints in the hand frame,
+    (n, 63), so corrected joints = Ltr + output): an anatomical prior, the same for every person.
+    angle_w > 0: add angle_w x how far (degrees) the 15 finger-joint bend angles of the corrected hand fall outside the
+    range the training labels span (0.5 to 99.5 percentile); palm_w > 0: add palm_w x the mean error of the 15 distances
+    between the wrist and the five knuckles, which a hand keeps whatever it does (Spurr et al., ECCV 2020)."""
     import torch
     torch.manual_seed(seed)
     mx, sx = Xtr.mean(0), Xtr.std(0) + 1e-6
@@ -187,13 +208,50 @@ def train_mlp(Xtr, Ttr, Xva, Tva, epochs, meta=None, seed=0, width=256, dropout=
     def train_loss(o, t):  # mean joint distance, or Huber on it (quadratic below `huber` mm: bad labels pull less)
         d = (o.view(-1, 21, 3) - t.view(-1, 21, 3)).norm(dim=-1)
         return (torch.where(d < huber, 0.5 * d ** 2 / huber, d - huber / 2) if huber else d).mean()
+    ia = torch.tensor([i for i, _ in BONES])
+    ib = torch.tensor([j for _, j in BONES])
+    lt = torch.tensor(Ltr, dtype=torch.float32).view(-1, 21, 3) if (bone_w or angle_w or palm_w) and Ltr is not None else None
+
+    def bone_loss(o, t, li):  # |bone length of the corrected hand - bone length of the label|, mm
+        q, y = li + o.view(-1, 21, 3), li + t.view(-1, 21, 3)
+        return ((q[:, ib] - q[:, ia]).norm(dim=-1) - (y[:, ib] - y[:, ia]).norm(dim=-1)).abs().mean()
+
+    pj = [0, 1, 4, 7, 10, 13]
+    pa = torch.tensor([pj[i] for i in range(6) for j in range(i + 1, 6)])
+    pb = torch.tensor([pj[j] for i in range(6) for j in range(i + 1, 6)])
+
+    def bend(q):  # (n, 21, 3) -> (n, 15) degrees between consecutive bones of each finger
+        v = q[:, ib] - q[:, ia]
+        v = (v / (v.norm(dim=-1, keepdim=True) + 1e-6)).view(-1, 5, 4, 3)
+        return torch.rad2deg(torch.acos(((v[:, :, :-1] * v[:, :, 1:]).sum(-1)).clamp(-0.999, 0.999))).reshape(-1, 15)
+
+    if angle_w and lt is not None:
+        ba = bend(lt + tt.view(-1, 21, 3))
+        lo, hi = torch.quantile(ba, 0.005, dim=0), torch.quantile(ba, 0.995, dim=0)
+
+    def angle_loss(o, li):
+        a = bend(li + o.view(-1, 21, 3))
+        return (torch.relu(lo - a) + torch.relu(a - hi)).mean()
+
+    def palm_loss(o, t, li):
+        q, y = li + o.view(-1, 21, 3), li + t.view(-1, 21, 3)
+        return ((q[:, pa] - q[:, pb]).norm(dim=-1) - (y[:, pa] - y[:, pb]).norm(dim=-1)).abs().mean()
+
     best, state = 1e9, None
     for ep in range(epochs):
         net.train()
         perm = torch.randperm(len(xt))
         for b in range(spe):
             i = perm[b * 256:(b + 1) * 256]
-            loss = train_loss(net(xt[i]), tt[i])
+            o = net(xt[i])
+            loss = train_loss(o, tt[i])
+            if lt is not None:
+                if bone_w:
+                    loss = loss + bone_w * bone_loss(o, tt[i], lt[i])
+                if angle_w:
+                    loss = loss + angle_w * angle_loss(o, lt[i])
+                if palm_w:
+                    loss = loss + palm_w * palm_loss(o, tt[i], lt[i])
             opt.zero_grad(); loss.backward(); opt.step(); sched.step()
         net.eval()
         with torch.no_grad():

@@ -11,8 +11,8 @@ a labelled dataset: **71 recordings of 3 people (both hands, 13 poses each), 39,
 labels are **10.6 mm** from joints clicked by hand in both cameras, where Ultraleap's own tracking is **19.1 mm** away.
 
 On top of that dataset, a small network learns to **correct Ultraleap's tracking**. Tested on people it never saw,
-it brings Ultraleap from **17.1 to 10.2 mm** from the labels (−40 %), and from **19.1 to 12.2 mm** from the
-hand-clicked joints, which never involved Ultraleap or the training. For recordings, averaging it with a second correction that also reads the fused point cloud lowers this to **9.98 mm** (12.1 mm against the clicks), better for every person. It is better for every person and, on the
+it brings Ultraleap from **17.1 to 10.0 mm** from the labels (−42 %), and from **19.1 to 12.0 mm** from the
+hand-clicked joints, which never involved Ultraleap or the training. For recordings, averaging it with a second correction that also reads the fused point cloud lowers this to **9.87 mm** (12.15 mm against the clicks), better for every person. It is better for every person and, on the
 median, for every one of the 13 poses (least for grasping an object: 69 % of frames better), runs in about 1 ms per
 frame, and works live (`tools/live_correct.py`).
 
@@ -148,7 +148,9 @@ people; the reference single network is 10.45 mm, the shipped ensemble 10.20.
 | training only on labels far from flips; robust loss; smoothing | 10.68 / 10.76 / 10.34 | within noise |
 | mirror augmentation (a left hand mirrored = a right hand) | 10.80 | partly transfers (17.1 → 14.7 on right hands from left data alone) but hurts with the real data |
 | averaging both cameras' corrected hands, live | 13.1 vs 10.8 for cam_A alone | the camera seeing the back of the hand is much worse |
-| **ensemble of 5 + more regularisation** | **10.20** | **kept** (the live model; averaged with the cloud ensemble for recordings: 9.98, section 3.4) |
+| ensemble of 5 + more regularisation | 10.20 | superseded by the bone-length loss |
+| per-person shape features (Ultraleap's bone lengths over the recording) | 10.74 | over-fits: two training people = two shapes |
+| **ensemble of 5 + more regularisation + bone-length loss** | **10.00** | **kept** (the live model; clicks 12.03; averaged with the cloud ensemble for recordings: 9.87) |
 
 The common thread: on held-out frames of the training people every model reaches ~9–10 mm, and on a new person only
 ~1 mm worse. What remains is label noise and what Ultraleap's joints cannot show. Inputs that could show more (images,
@@ -166,13 +168,40 @@ fist, worse on wrist rotation and finger pose. A smaller network or stronger aug
 | joints ensemble (live model) | 10.9 | 9.2 | 10.5 | 10.20 | 12.35 | 11.25 | 12.24 |
 | cloud ensemble | 10.8 | 9.2 | 10.6 | 10.19 | 12.39 | 11.45 | 12.40 |
 | **average of both** | **10.7** | **8.9** | **10.3** | **9.98** | **12.16** | **11.18** | **12.14** |
+| **the same, both trained with a bone-length loss (current)** | **10.5** | **8.8** | **10.3** | **9.87** | **12.15** | **11.18** | **12.15** |
 
-Frame by frame it is better in 70 % of frames and in 53 of the 69 test sessions; fist −0.9 mm, grasping −0.8, point
+Frame by frame it is better in 70 % of frames and in 53 of the 69 test sessions (with the bone-length loss added to both: 9.87 mm, better than the live model in 69 % of frames, 55 of 69 sessions; level against the clicks, 12.15 vs 12.03); fist −0.9 mm, grasping −0.8, point
 −0.6, edge −0.4; wrist rotation and pinch unchanged. It needs the fused cloud, so it is used for recordings
 (`tools/apply_correction.py`, default; the cloud adjustment is interpolated between the fused frames, with no added
 jitter), while live mode keeps the joints-only correction (the cloud would need stereo depth and fusion per frame).
 With three people, the cloud on its own still over-fits; combined with the joints model, its errors on curled hands
 are what it adds.
+
+### 3.5 Four people and local point-cloud refiners (best, for recordings)
+
+Dataset v3 adds P04 (83 sessions, 46,771 frames). One P04 take had its palm/back labels flipped (a flat spread hand is
+nearly mirror-symmetric to the cloud and Ultraleap seeds the fit); it was found with an overlay and the clicks and is
+excluded. A second stage, `tools/tip_cloud_refiner.py`, looks only at the fused-cloud points within 50 mm of each
+corrected joint (in the hand frame) and lets every point vote an offset plus a weight (Point-to-Point regression, Ge et
+al. 2018). Two such refiners are used: one trained on the five fingertips, one on all 21 joints (used on the 16 non-tip
+joints at half strength). Held-out people, mm:
+
+| | P01 | P02 | P03 | P04 | mean | clicks, all | clicks, tips |
+|---|---|---|---|---|---|---|---|
+| Ultraleap | | | | | 17-19 | 20.7 | 33.7 |
+| joints correction | 11.03 | 8.98 | 10.12 | 12.78 | 10.73 | 13.1 | 18.2 |
+| blend with the whole-hand cloud model | 10.66 | 8.94 | 9.64 | 12.66 | 10.48 | | |
+| joints + fingertip refiner | 10.07 | 8.43 | 9.15 | 12.43 | 10.02 | 12.1 | 11.4 |
+| **joints + 21-joint refiner (non-tips, x0.5) + fingertip refiner (current)** | **8.52** | **7.66** | **8.26** | **10.72** | **8.79** | **11.6** | **11.4** |
+| the labels themselves | | | | | | 11.2 | 10.9 |
+
+The corrected hand is now 0.4 mm from the labels' own distance to the clicks. The 21-joint refiner alone is better on
+the labels (9.10) but worse at the clicked fingertips (13.7): the tip-only refiner finds the real fingertip best, so each
+refiner is used where the clicks say it is best. With four people the whole-hand cloud model beats the joints model on
+its own (10.57 vs 10.73), but once the local refiners read the cloud, the blend adds nothing (clicks 11.7 vs 11.6) and is
+off by default (`--blend`). Not kept: angle and palm losses, shape conditioning from Ultraleap bone lengths,
+per-person offset calibration, HaMeR off the shelf, 10 mm jitter for voting. All scored with
+`tools/score_variants.py` (labels) and `tools/leap_correct.py --external` (clicks).
 
 ## 4. Using it
 
@@ -221,8 +250,8 @@ python tools/click_joints.py --person P04 --hand left --poses open spread --per 
 python process.py --no-fuse --latest 13                               # shape from the clicks, pack for the fit
 #   fit on Kaggle with fit_kaggle.ipynb, then:
 python finish.py                                                      # smooth, evaluate, pack the dataset zips
-python tools/leap_correct.py --manifest dataset_v2.json --ensemble 5 --dropout 0.3 --wd 1e-2   # evaluate
-python tools/leap_correct.py --manifest dataset_v2.json --ensemble 5 --dropout 0.3 --wd 1e-2 --save-model models/leap_correct_v2.pt
+python tools/leap_correct.py --manifest dataset_v2.json --ensemble 5 --dropout 0.3 --wd 1e-2 --bone-w 1   # evaluate
+python tools/leap_correct.py --manifest dataset_v2.json --ensemble 5 --dropout 0.3 --wd 1e-2 --bone-w 1 --save-model models/leap_correct_v2.pt
 python tools/live_correct.py --hand right                             # live demo, both cameras
 ```
 

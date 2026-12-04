@@ -1,0 +1,73 @@
+== 2026-12-02_233237  'P04 left open still'  (P04 left)
+   already fused (297 frames); rig check: gap 2.87 mm -> OK
+== 2026-12-02_233302  'P04 left fist still'  (P04 left)
+   already fused (278 frames); rig check: gap 1.83 mm -> OK
+== 2026-12-02_233324  'P04 left pinch still'  (P04 left)
+   already fused (294 frames); rig check: gap 2.44 mm -> OK
+== 2026-12-02_233415  'P04 left point still'  (P04 left)
+   already fused (280 frames); rig check: gap 2.78 mm -> OK
+== 2026-12-02_233952  'P04 left free fast'  (P04 left)
+   already fused (1239 frames); rig check: gap 2.38 mm -> OK
+== 2026-12-02_234415  'P04 left edge of view'  (P04 left)
+   already fused (839 frames); rig check: gap 2.83 mm -> OK
+== 2026-12-02_234525  'P04 right fist still'  (P04 right)
+   already fused (286 frames); rig check: gap 2.2 mm -> OK
+== 2026-12-02_234546  'P04 right pinch still'  (P04 right)
+   already fused (300 frames); rig check: gap 1.93 mm -> OK
+== 2026-12-02_234607  'P04 right spread still'  (P04 right)
+   already fused (299 frames); rig check: gap 1.51 mm -> OK
+== 2026-12-03_000019  'P04 right finger counting'  (P04 right)
+   already fused (873 frames); rig check: gap 2.13 mm -> OK
+== 2026-12-02_234822  'P04 right pinches each finger'  (P04 right)
+   already fused (862 frames); rig check: gap 2.41 mm -> OK
+== 2026-12-02_235044  'P04 right free slow'  (P04 right)
+   already fused (875 frames); rig check: gap 2.43 mm -> OK
+== 2026-12-02_235128  'P04 right free fast'  (P04 right)
+   already fused (1289 frames); rig check: gap 2.38 mm -> OK
+
+no shapes\P04_left.json yet: fitting P04's left hand shape from the clicked joints
+P04 left: 11 moments clicked in both cameras, from 2 sessions
+  middle   102.2 mm   p25  101.9  p75  103.3  [7 moments]
+  ring      92.9 mm   p25   92.2  p75   93.2  [6 moments]
+  little    71.5 mm   p25   71.0  p75   72.5  [6 moments]
+  palm      83.2 mm   p25   81.7  p75   83.7  [6 moments]
+
+too few moments (need 5) for: index (1), thumb (3). Click more frames where these joints are visible in BOTH cameras (open or spread hand):
+  python tools/click_joints.py --person P04 --hand left --poses open spread --per 12
+
+no shapes\P04_right.json yet: fitting P04's right hand shape from the clicked joints
+P04 right: 16 moments clicked in both cameras, from 2 sessions
+  index     90.3 mm   p25   89.1  p75   92.5  [13 moments]
+  middle   100.6 mm   p25   95.8  p75  102.3  [14 moments]
+  ring      88.2 mm   p25   86.9  p75   90.3  [10 moments]
+  little    74.3 mm   p25   74.0  p75   75.6  [13 moments]
+  thumb    124.3 mm   p25  122.1  p75  125.4  [8 moments]
+  palm      88.3 mm   p25   84.8  p75   90.5  [15 moments]
+shape fit:
+  -u fit_mano.py --shape sessions\2026-12-02_234525 sessions\2026-12-02_234546 sessions\2026-12-02_234607 sessions\2026-12-03_000454 --person P04 --click-lengths 90.3 100.6 88.2 74.3 --thumb-mm 124.3 --palm-mm 88.3
+shape (right hand) from 12 frames in 42 s: point-to-mesh median 2.84 mm per frame [2.54, 2.5, 2.5, 2.87, 2.84, 2.84, 3.33, 3.64, 3.31, 2.83, 2.83, 3.33]
+MANO finger lengths, CMC (thumb) / MCP to tip, mm: {'thumb': 120.0, 'index': 95.0, 'middle': 94.8, 'ring': 92.9, 'pinky': 75.9}
+palm width (index–little MCP): 86.4 mm
+wrote shapes\P04_right.json
+   sessions/2026-12-02_234525: 285 frames (285 with LeapC joints) -> fit_inputs\2026-12-02_234525.npz (4 MB)
+   done in 1.4 min
+   sessions/2026-12-02_234546: 299 frames (299 with LeapC joints) -> fit_inputs\2026-12-02_234546.npz (4 MB)
+   done in 1.5 min
+   sessions/2026-12-02_234607: 299 frames (190 with LeapC joints) -> fit_inputs\2026-12-02_234607.npz (5 MB)
+   done in 1.6 min
+   sessions/2026-12-03_000019: 871 frames (252 with LeapC joints) -> fit_inputs\2026-12-03_000019.npz (14 MB)
+   done in 1.7 min
+   sessions/2026-12-02_234822: 833 frames (833 with LeapC joints) -> fit_inputs\2026-12-02_234822.npz (13 MB)
+   done in 1.8 min
+   sessions/2026-12-02_235044: 686 frames (477 with LeapC joints) -> fit_inputs\2026-12-02_235044.npz (10 MB)
+   done in 1.9 min
+   sessions/2026-12-02_235128: 1095 frames (1051 with LeapC joints) -> fit_inputs\2026-12-02_235128.npz (17 MB)
+   done in 2.0 min
+
+packed 7: ['2026-12-02_234525', '2026-12-02_234546', '2026-12-02_234607', '2026-12-03_000019', '2026-12-02_234822', '2026-12-02_235044', '2026-12-02_235128']
+
+WAITING for clicks, P04 left (6 sessions fused, not packed): no hand shape yet, and it is fitted from clicked joints, not guessed. Click the open and spread stills (32 frames, ~30 min; skip any with fingers hidden):
+  python tools/click_joints.py --person P04 --hand left --poses open spread --per 8
+then pack them (the fusing is reused):
+  python process.py --no-fuse sessions/2026-12-02_233237 sessions/2026-12-02_233302 sessions/2026-12-02_233324 sessions/2026-12-02_233415 sessions/2026-12-02_233952 sessions/2026-12-02_234415
+next: upload these fit_inputs/<session>.npz files as a Kaggle dataset, run fit_kaggle.ipynb, download params.zip into fit_inputs/, then: python finish.py

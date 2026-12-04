@@ -1,0 +1,142 @@
+== 2026-12-02_233237  'P04 left open still'  (P04 left)
+   groups kept: 891 of 895 reference frames (99.6 %);  fps cam_A 89.4, cam_B 89.5
+   refinement: 8.67 deg, 30.80 mm from 30 frames; on 30 other frames the gap goes 7.74 -> 5.75 mm -> NOT used
+   fused 297 frames (every 3), 38159 points/frame; rig check: gap 2.87 mm, overlap 61 % -> OK
+== 2026-12-02_233302  'P04 left fist still'  (P04 left)
+   groups kept: 834 of 868 reference frames (96.1 %);  fps cam_A 86.8, cam_B 86.4
+   refinement: 5.32 deg, 22.81 mm from 28 frames; on 28 other frames the gap goes 4.50 -> 4.18 mm -> NOT used
+   fused 278 frames (every 3), 36267 points/frame; rig check: gap 1.83 mm, overlap 69 % -> OK
+== 2026-12-02_233324  'P04 left pinch still'  (P04 left)
+   groups kept: 881 of 891 reference frames (98.9 %);  fps cam_A 89.0, cam_B 89.0
+   refinement: 8.80 deg, 33.81 mm from 30 frames; on 29 other frames the gap goes 5.22 -> 4.54 mm -> NOT used
+   fused 294 frames (every 3), 25220 points/frame; rig check: gap 2.44 mm, overlap 70 % -> OK
+== 2026-12-02_233348  'P04 left spread still'  (P04 left)
+   groups kept: 863 of 879 reference frames (98.2 %);  fps cam_A 87.9, cam_B 88.0
+   refinement: 24.94 deg, 81.35 mm from 29 frames; on 29 other frames the gap goes 7.47 -> 4.52 mm -> NOT used
+   fused 288 frames (every 3), 38181 points/frame; rig check: gap 3.23 mm, overlap 67 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.23 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-12-02_233415  'P04 left point still'  (P04 left)
+   groups kept: 838 of 863 reference frames (97.1 %);  fps cam_A 86.3, cam_B 86.4
+   refinement: 6.11 deg, 19.58 mm from 28 frames; on 28 other frames the gap goes 7.38 -> 6.37 mm -> NOT used
+   fused 280 frames (every 3), 34106 points/frame; rig check: gap 2.78 mm, overlap 44 % -> OK
+== 2026-12-02_233449  'P04 left open close slow'  (P04 left)
+   groups kept: 2660 of 2680 reference frames (99.3 %);  fps cam_A 89.3, cam_B 89.3
+   refinement: 15.70 deg, 57.91 mm from 89 frames; on 89 other frames the gap goes 8.00 -> 4.84 mm -> NOT used
+   fused 887 frames (every 3), 42450 points/frame; rig check: gap 4.38 mm, overlap 64 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 4.38 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-12-02_233542  'P04 left finger counting'  (P04 left)
+   groups kept: 2524 of 2597 reference frames (97.2 %);  fps cam_A 86.6, cam_B 86.6
+   refinement: 15.45 deg, 61.92 mm from 85 frames; on 84 other frames the gap goes 7.07 -> 5.81 mm -> NOT used
+   fused 842 frames (every 3), 38421 points/frame; rig check: gap 3.45 mm, overlap 55 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.45 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-12-02_233627  'P04 left pinches each finger'  (P04 left)
+   groups kept: 2668 of 2683 reference frames (99.4 %);  fps cam_A 89.4, cam_B 89.4
+   refinement: 4.13 deg, 19.86 mm from 89 frames; on 89 other frames the gap goes 7.13 -> 5.68 mm -> used
+   fused 890 frames (every 3), 39785 points/frame; rig check: gap 3.79 mm, overlap 68 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.79 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-12-02_233710  'P04 left wrist rotation'  (P04 left)
+   groups kept: 2659 of 2681 reference frames (99.2 %);  fps cam_A 89.3, cam_B 89.3
+   refinement: 6.49 deg, 22.11 mm from 89 frames; on 88 other frames the gap goes 6.25 -> 5.58 mm -> NOT used
+   fused 887 frames (every 3), 33387 points/frame; rig check: gap 3.46 mm, overlap 38 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.46 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-12-02_233812  'P04 left grasping object'  (P04 left)
+   groups kept: 2675 of 2685 reference frames (99.6 %);  fps cam_A 89.5, cam_B 89.5
+   refinement: 4.37 deg, 13.02 mm from 68 frames; on 68 other frames the gap goes 6.94 -> 6.60 mm -> used
+   fused 892 frames (every 3), 31589 points/frame; rig check: gap 3.49 mm, overlap 44 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.49 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-12-02_233858  'P04 left free slow'  (P04 left)
+   groups kept: 2572 of 2623 reference frames (98.1 %);  fps cam_A 87.3, cam_B 87.5
+   refinement: 0.55 deg, 5.48 mm from 80 frames; on 80 other frames the gap goes 6.47 -> 5.73 mm -> used
+   fused 858 frames (every 3), 28350 points/frame; rig check: gap 3.09 mm, overlap 71 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.09 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-12-02_233952  'P04 left free fast'  (P04 left)
+   groups kept: 2477 of 2575 reference frames (96.2 %);  fps cam_A 85.8, cam_B 85.7
+   refinement: 0.87 deg, 4.92 mm from 74 frames; on 73 other frames the gap goes 5.81 -> 4.78 mm -> used
+   fused 1239 frames (every 2), 30415 points/frame; rig check: gap 2.38 mm, overlap 67 % -> OK
+== 2026-12-02_234415  'P04 left edge of view'  (P04 left)
+   groups kept: 2517 of 2608 reference frames (96.5 %);  fps cam_A 86.9, cam_B 86.8
+   refinement: 9.16 deg, 48.46 mm from 76 frames; on 76 other frames the gap goes 6.79 -> 5.47 mm -> NOT used
+   fused 839 frames (every 3), 34371 points/frame; rig check: gap 2.83 mm, overlap 60 % -> OK
+== 2026-12-02_235808  'P04 left depth sweep'  (P04 left)
+   groups kept: 2638 of 2692 reference frames (98.0 %);  fps cam_A 89.6, cam_B 89.6
+   refinement: 7.92 deg, 36.94 mm from 88 frames; on 88 other frames the gap goes 8.17 -> 6.78 mm -> NOT used
+   fused 880 frames (every 3), 43220 points/frame; rig check: gap 4.57 mm, overlap 50 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 4.57 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-12-03_000454  'P04 right open still'  (P04 right)
+   groups kept: 869 of 888 reference frames (97.9 %);  fps cam_A 88.7, cam_B 88.6
+   refinement: 8.05 deg, 29.80 mm from 17 frames; on 16 other frames the gap goes 6.43 -> 4.05 mm -> NOT used
+   fused 290 frames (every 3), 21095 points/frame; rig check: gap 5.32 mm, overlap 78 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 5.32 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-12-02_234525  'P04 right fist still'  (P04 right)
+   groups kept: 856 of 881 reference frames (97.2 %);  fps cam_A 87.9, cam_B 87.8
+   refinement: 3.02 deg, 8.63 mm from 29 frames; on 28 other frames the gap goes 4.65 -> 4.17 mm -> used
+   fused 286 frames (every 3), 27715 points/frame; rig check: gap 2.2 mm, overlap 85 % -> OK
+== 2026-12-02_234546  'P04 right pinch still'  (P04 right)
+   groups kept: 898 of 899 reference frames (99.9 %);  fps cam_A 89.9, cam_B 89.8
+   refinement: 5.47 deg, 24.60 mm from 30 frames; on 29 other frames the gap goes 6.71 -> 4.71 mm -> NOT used
+   fused 300 frames (every 3), 30393 points/frame; rig check: gap 1.93 mm, overlap 55 % -> OK
+== 2026-12-02_234607  'P04 right spread still'  (P04 right)
+   groups kept: 897 of 899 reference frames (99.8 %);  fps cam_A 89.9, cam_B 89.9
+   refinement: 1.98 deg, 2.62 mm from 30 frames; on 30 other frames the gap goes 4.14 -> 3.50 mm -> used
+   fused 299 frames (every 3), 42925 points/frame; rig check: gap 1.51 mm, overlap 87 % -> OK
+== 2026-12-03_000019  'P04 right finger counting'  (P04 right)
+   groups kept: 2619 of 2685 reference frames (97.5 %);  fps cam_A 89.5, cam_B 89.5
+   refinement: 1.94 deg, 7.44 mm from 87 frames; on 87 other frames the gap goes 4.88 -> 4.31 mm -> used
+   fused 873 frames (every 3), 41886 points/frame; rig check: gap 2.13 mm, overlap 79 % -> OK
+== 2026-12-02_234822  'P04 right pinches each finger'  (P04 right)
+   groups kept: 2586 of 2632 reference frames (98.3 %);  fps cam_A 87.7, cam_B 87.9
+   refinement: 2.37 deg, 11.69 mm from 84 frames; on 83 other frames the gap goes 5.04 -> 4.33 mm -> used
+   fused 862 frames (every 3), 36668 points/frame; rig check: gap 2.41 mm, overlap 88 % -> OK
+== 2026-12-02_234909  'P04 right wrist rotation'  (P04 right)
+   groups kept: 2617 of 2661 reference frames (98.3 %);  fps cam_A 88.6, cam_B 88.6
+   refinement: 4.79 deg, 17.09 mm from 79 frames; on 79 other frames the gap goes 5.95 -> 5.35 mm -> used
+   fused 873 frames (every 3), 31834 points/frame; rig check: gap 3.03 mm, overlap 64 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.03 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-12-02_234957  'P04 right grasping object'  (P04 right)
+   groups kept: 2539 of 2613 reference frames (97.2 %);  fps cam_A 87.0, cam_B 87.1
+   refinement: 6.38 deg, 16.57 mm from 37 frames; on 36 other frames the gap goes 7.27 -> 6.32 mm -> NOT used
+   fused 847 frames (every 3), 15677 points/frame; rig check: gap 4.06 mm, overlap 45 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 4.06 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-12-02_235044  'P04 right free slow'  (P04 right)
+   groups kept: 2625 of 2670 reference frames (98.3 %);  fps cam_A 88.9, cam_B 88.7
+   refinement: 2.57 deg, 7.10 mm from 69 frames; on 69 other frames the gap goes 5.46 -> 4.74 mm -> used
+   fused 875 frames (every 3), 23338 points/frame; rig check: gap 2.43 mm, overlap 72 % -> OK
+== 2026-12-02_235128  'P04 right free fast'  (P04 right)
+   groups kept: 2578 of 2629 reference frames (98.1 %);  fps cam_A 87.6, cam_B 87.7
+   refinement: 0.75 deg, 5.39 mm from 73 frames; on 73 other frames the gap goes 5.36 -> 4.72 mm -> used
+   fused 1289 frames (every 2), 26687 points/frame; rig check: gap 2.38 mm, overlap 77 % -> OK
+== 2026-12-02_235219  'P04 right edge of view'  (P04 right)
+   groups kept: 2401 of 2562 reference frames (93.7 %);  fps cam_A 85.4, cam_B 85.0
+   refinement: 3.26 deg, 6.51 mm from 49 frames; on 48 other frames the gap goes 7.10 -> 6.34 mm -> used
+   fused 801 frames (every 3), 26600 points/frame; rig check: gap 3.69 mm, overlap 47 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.69 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+== 2026-12-02_235308  'P04 right depth sweep'  (P04 right)
+   groups kept: 2644 of 2677 reference frames (98.8 %);  fps cam_A 89.2, cam_B 89.2
+   refinement: 2.90 deg, 10.96 mm from 88 frames; on 88 other frames the gap goes 6.67 -> 5.52 mm -> used
+   fused 882 frames (every 3), 36980 points/frame; rig check: gap 3.07 mm, overlap 81 % -> FAILED
+   NOT packed: the cameras' clouds disagree by 3.07 mm (> 3.0). If the cameras moved, record a board session and run calib_rig.py on it, then process.py again.
+
+no shapes\P04_left.json yet: fitting P04's left hand shape from the clicked joints
+P04 left: 0 moments clicked in both cameras, from 0 sessions
+
+too few moments (need 5) for: index (0), middle (0), ring (0), little (0), thumb (0), palm (0). Click more frames where these joints are visible in BOTH cameras (open or spread hand):
+  python tools/click_joints.py --person P04 --hand left --poses open spread --per 12
+
+no shapes\P04_right.json yet: fitting P04's right hand shape from the clicked joints
+P04 right: 0 moments clicked in both cameras, from 0 sessions
+
+too few moments (need 5) for: index (0), middle (0), ring (0), little (0), thumb (0), palm (0). Click more frames where these joints are visible in BOTH cameras (open or spread hand):
+  python tools/click_joints.py --person P04 --hand right --poses open spread --per 12
+
+packed 0: []
+NOT packed 13: ['2026-12-02_233348', '2026-12-02_233449', '2026-12-02_233542', '2026-12-02_233627', '2026-12-02_233710', '2026-12-02_233812', '2026-12-02_233858', '2026-12-02_235808', '2026-12-03_000454', '2026-12-02_234909', '2026-12-02_234957', '2026-12-02_235219', '2026-12-02_235308']
+
+WAITING for clicks, P04 left (6 sessions fused, not packed): no hand shape yet, and it is fitted from clicked joints, not guessed. Click the open and spread stills (32 frames, ~30 min; skip any with fingers hidden):
+  python tools/click_joints.py --person P04 --hand left --poses open spread --per 8
+then pack them (the fusing is reused):
+  python process.py --no-fuse sessions/2026-12-02_233237 sessions/2026-12-02_233302 sessions/2026-12-02_233324 sessions/2026-12-02_233415 sessions/2026-12-02_233952 sessions/2026-12-02_234415
+
+WAITING for clicks, P04 right (7 sessions fused, not packed): no hand shape yet, and it is fitted from clicked joints, not guessed. Click the open and spread stills (32 frames, ~30 min; skip any with fingers hidden):
+  python tools/click_joints.py --person P04 --hand right --poses open spread --per 8
+then pack them (the fusing is reused):
+  python process.py --no-fuse sessions/2026-12-02_234525 sessions/2026-12-02_234546 sessions/2026-12-02_234607 sessions/2026-12-03_000019 sessions/2026-12-02_234822 sessions/2026-12-02_235044 sessions/2026-12-02_235128

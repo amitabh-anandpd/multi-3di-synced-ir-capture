@@ -1,0 +1,91 @@
+paired joints from C:\Users\SANGAM~1\AppData\Local\Temp\leap_correct\pairs_dataset_v3.json.npz
+46771 labelled frames; 46338 after the flip rule; Ultraleap tracks the hand in 41398 (89.3%) of those (cam_A 32037, cam_B 9361); 1 s
+  P01: 11726 of 11726 test frames from training_results/variants/joints+j21_fingers
+
+TEST PERSON P01: 11726 frames, 24 sessions, Ultraleap tracks 88.2% of frames; trained on 23872, checkpoint choice 5800 (mlp val 9.7 mm)
+              ultraleap metric  wrist-rel   model metric  wrist-rel
+  ultraleap               16.5       17.0           18.3       18.9
+  offset                  13.0       14.3           16.3       16.4
+  linear                  11.6       12.1           14.4       14.9
+  mlp                      8.9       11.3           12.6       13.7
+  P02: 12023 of 12023 test frames from training_results/variants/joints+j21_fingers
+
+TEST PERSON P02: 12023 frames, 23 sessions, Ultraleap tracks 90.7% of frames; trained on 23625, checkpoint choice 5750 (mlp val 10.9 mm)
+              ultraleap metric  wrist-rel   model metric  wrist-rel
+  ultraleap               16.7       16.5           18.5       19.0
+  offset                  13.7       13.5           15.9       16.4
+  linear                  10.1       10.8           12.3       13.3
+  mlp                      7.8        8.8           10.0       11.4
+  P03: 12187 of 12187 test frames from training_results/variants/joints+j21_fingers
+
+TEST PERSON P03: 12187 frames, 22 sessions, Ultraleap tracks 95.2% of frames; trained on 23416, checkpoint choice 5795 (mlp val 10.2 mm)
+              ultraleap metric  wrist-rel   model metric  wrist-rel
+  ultraleap               18.2       17.3           19.9       18.8
+  offset                  14.0       13.7           15.9       16.0
+  linear                  11.1       12.0           12.9       13.8
+  mlp                      8.5       10.0           10.5       11.7
+  P04: 5462 of 5462 test frames from training_results/variants/joints+j21_fingers
+
+TEST PERSON P04: 5462 frames, 12 sessions, Ultraleap tracks 78.2% of frames; trained on 28816, checkpoint choice 7120 (mlp val 9.9 mm)
+              ultraleap metric  wrist-rel   model metric  wrist-rel
+  ultraleap               17.1       17.9           19.5       20.2
+  offset                  15.2       16.5           17.6       19.8
+  linear                  14.2       16.8           17.2       19.5
+  mlp                     11.4       13.8           14.4       16.0
+
+SUMMARY (median mm per test session; mean over the 3 test people):
+              ultraleap metric  wrist-rel   model metric  wrist-rel
+  ultraleap               17.1       17.2           19.0       19.2
+  offset                  14.0       14.5           16.4       17.1
+  linear                  11.8       12.9           14.2       15.4
+  mlp                      9.2       11.0           11.9       13.2
+
+WHERE IT HELPS (per-frame mean joint error, median over frames; model metric):
+  by pose:                                  frames  Ultraleap   + MLP  frames better
+    free fast                                   8204       17.1     9.6           99%
+    pinches each finger                         5315       18.8    10.8           98%
+    finger counting                             4709       18.6    11.0           96%
+    free slow                                   4602       17.3     9.4           99%
+    open close slow                             4239       18.6     9.3           99%
+    edge of view                                3218       18.7    11.4           88%
+    pinch still                                 1990       19.4    10.3           97%
+    fist still                                  1916       20.9    15.7           87%
+    wrist rotation                              1890       21.6    18.1           88%
+    open still                                  1646       18.8     7.4           97%
+    point still                                 1572       19.1    12.6           96%
+    spread still                                1109       18.8     7.8          100%
+    grasping object                              988       20.6    15.4           86%
+  by hand:                                  frames  Ultraleap   + MLP  frames better
+    right                                      22414       18.0    11.4           96%
+    left                                       18984       18.9     9.9           96%
+  by tracked by:                            frames  Ultraleap   + MLP  frames better
+    cam_A (own)                                32037       18.2     9.7           97%
+    cam_B (moved over)                          9361       19.2    14.7           93%
+  by hand / camera:                         frames  Ultraleap   + MLP  frames better
+    left / cam_A                               18981       18.9     9.9           96%
+    right / cam_A                              13056       17.1     9.4           99%
+    right / cam_B                               9358       19.2    14.7           93%
+    left / cam_B                                   3       22.0    16.2          100%
+  by Ultraleap error:                       frames  Ultraleap   + MLP  frames better
+    15-25 mm                                   33735       18.7    10.6           96%
+    < 15 mm                                     5169       13.9     8.8           96%
+    25-40 mm                                    2014       26.8    21.4           94%
+    >= 40 mm                                     480       54.4    46.8           88%
+
+INDEPENDENT CHECK: 91 moments clicked in both cameras (P01 21, P02 34, P03 19), 1513 joints triangulated.
+Each method's 3D error to the clicks, mm: median over clicked joints (mean per moment in brackets); corrections from the fold that never trained on that person
+                           P01             P02             P03             all
+  label (MANO)    10.8 (12.7)     9.3 (13.1)    12.1 (13.8)    11.2 (13.7)
+  ultraleap       19.2 (21.0)    19.1 (22.2)    19.2 (21.0)    20.7 (22.4)
+  offset          14.9 (17.8)    15.8 (19.4)    14.7 (16.6)    16.2 (18.7)
+  linear          12.2 (14.9)    13.7 (17.0)    13.2 (13.7)    13.8 (16.0)
+  mlp             10.7 (13.2)    11.5 (14.7)    11.1 (11.6)    12.3 (14.4)
+  by joint type, all people (median mm):
+                       wrist       knuckle  middle joint     end joint           tip
+  label (MANO)          20.6          12.3          11.0           9.4          10.9
+  ultraleap             19.6          19.3          16.6          21.1          33.7
+  offset                20.3          14.9          12.9          15.8          25.7
+  linear                20.4          12.5          12.2          13.1          18.6
+  mlp                   19.8          13.0          11.7          10.7          12.6
+
+wrote training_results/variants/score_joints_j21_fingers.json; 7208 s

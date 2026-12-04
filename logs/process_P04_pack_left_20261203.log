@@ -1,0 +1,42 @@
+== 2026-12-02_233237  'P04 left open still'  (P04 left)
+   already fused (297 frames); rig check: gap 2.87 mm -> OK
+== 2026-12-02_233302  'P04 left fist still'  (P04 left)
+   already fused (278 frames); rig check: gap 1.83 mm -> OK
+== 2026-12-02_233324  'P04 left pinch still'  (P04 left)
+   already fused (294 frames); rig check: gap 2.44 mm -> OK
+== 2026-12-02_233415  'P04 left point still'  (P04 left)
+   already fused (280 frames); rig check: gap 2.78 mm -> OK
+== 2026-12-02_233952  'P04 left free fast'  (P04 left)
+   already fused (1239 frames); rig check: gap 2.38 mm -> OK
+== 2026-12-02_234415  'P04 left edge of view'  (P04 left)
+   already fused (839 frames); rig check: gap 2.83 mm -> OK
+
+no shapes\P04_left.json yet: fitting P04's left hand shape from the clicked joints
+P04 left: 26 moments clicked in both cameras, from 2 sessions
+  index     91.2 mm   p25   88.9  p75   92.6  [15 moments]
+  middle   102.2 mm   p25  101.6  p75  103.0  [19 moments]
+  ring      91.0 mm   p25   89.3  p75   92.6  [17 moments]
+  little    72.6 mm   p25   71.2  p75   74.6  [17 moments]
+  thumb    125.1 mm   p25  121.1  p75  127.1  [7 moments]
+  palm      82.8 mm   p25   80.4  p75   83.4  [17 moments]
+shape fit:
+  -u fit_mano.py --shape sessions\2026-12-02_233237 sessions\2026-12-02_233302 sessions\2026-12-02_233324 sessions\2026-12-02_233348 sessions\2026-12-02_233415 --person P04 --click-lengths 91.2 102.2 91.0 72.6 --thumb-mm 125.1 --palm-mm 82.8
+shape (left hand) from 10 frames in 36 s: point-to-mesh median 2.57 mm per frame [2.87, 2.54, 2.36, 2.32, 2.06, 2.19, 2.6, 2.6, 2.76, 2.59]
+MANO finger lengths, CMC (thumb) / MCP to tip, mm: {'thumb': 119.6, 'index': 92.7, 'middle': 91.6, 'ring': 92.3, 'pinky': 72.8}
+palm width (index–little MCP): 79.7 mm
+wrote shapes\P04_left.json
+   sessions/2026-12-02_233237: 297 frames (297 with LeapC joints) -> fit_inputs\2026-12-02_233237.npz (4 MB)
+   done in 1.7 min
+   sessions/2026-12-02_233302: 278 frames (278 with LeapC joints) -> fit_inputs\2026-12-02_233302.npz (4 MB)
+   done in 1.8 min
+   sessions/2026-12-02_233324: 294 frames (294 with LeapC joints) -> fit_inputs\2026-12-02_233324.npz (5 MB)
+   done in 1.9 min
+   sessions/2026-12-02_233415: 280 frames (280 with LeapC joints) -> fit_inputs\2026-12-02_233415.npz (4 MB)
+   done in 1.9 min
+   sessions/2026-12-02_233952: 1098 frames (715 with LeapC joints) -> fit_inputs\2026-12-02_233952.npz (17 MB)
+   done in 2.1 min
+   sessions/2026-12-02_234415: 760 frames (656 with LeapC joints) -> fit_inputs\2026-12-02_234415.npz (11 MB)
+   done in 2.2 min
+
+packed 6: ['2026-12-02_233237', '2026-12-02_233302', '2026-12-02_233324', '2026-12-02_233415', '2026-12-02_233952', '2026-12-02_234415']
+next: upload these fit_inputs/<session>.npz files as a Kaggle dataset, run fit_kaggle.ipynb, download params.zip into fit_inputs/, then: python finish.py

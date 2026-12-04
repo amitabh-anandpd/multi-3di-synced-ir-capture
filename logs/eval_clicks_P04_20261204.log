@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\SANGAMESHWAR\OneDrive - International Institute of Information Technology\Documents\COMPUTER-PROJECT\3d hand reconstruction\multi-3di-synced-ir-capture\tools\eval_clicks.py", line 57, in <module>
+    z = np.load(os.path.join(s, "mano", "smoothed.npz"))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SANGAMESHWAR\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\numpy\lib\_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'sessions\\2026-11-06_035647\\mano\\smoothed.npz'
