@@ -72,7 +72,7 @@ and `--delete`.
 
 ```
 python tools/leap_correct.py --manifest dataset_v2.json --ensemble 5 --dropout 0.3 --wd 1e-2 --bone-w 1          # leave one person out
-python tools/leap_correct.py --manifest dataset_v2.json --ensemble 5 --dropout 0.3 --wd 1e-2 --bone-w 1 --save-model models/leap_correct_v2.pt
+python tools/leap_correct.py --manifest dataset_v3.json --b-fallback --ensemble 5 --dropout 0.3 --wd 1e-2 --bone-w 1 --save-model models/leap_correct_v3_1.pt
 python tools/leap_correct.py ... --save-model models/leap_correct_v2_without_P01.pt --exclude-person P01   # for fair replays
 ```
 
@@ -85,7 +85,9 @@ model's predictions the same way.
 
 **Local point-cloud refiners** (GPU, Ada; the recordings model): `python tools/tip_cloud_prep.py --manifest dataset_v3.json --joints tips|all` (the cloud points near each joint, from the leap_correct predictions), then `sbatch --export=ALL,DATA=...,VARIANTS="name|--no-cam --vote --sub 128 [--apply <every-frame file>] [--final models/...pt]" tools/ada_tips.sbatch`; `tools/score_variants.py` compares combinations on the held-out predictions in seconds, `leap_correct.py --external` adds the hand clicks. Models: `models/tip_refiner_v3.pt` (fingertips), `models/joint_refiner_v3.pt` (21 joints).
 
-**Use it:** `python tools/apply_correction.py sessions/<session>` (-> `corrected_joints.csv`; joints correction, then the 21-joint refiner on the non-tip joints at half strength and the fingertip refiner on the tips where the recording has a fused cloud; `--blend` adds the whole-hand cloud model, `--no-cloud` for joints only),
+**The Ultraleap-free cloud model** (GPU, Ada; frames where Ultraleap names the wrong side or sees nothing): `python tools/free_prep.py` (-> `training_results/cloud/free_v3.npz`), then `sbatch tools/ada_free.sbatch` (leave one person out, and `--final models/free_v3.pt`). Its own refiner: `tools/free_to_pred.py --which cloud_only|wrong`, `tip_cloud_prep.py --joints all` on that, `ada_tips.sbatch` (-> `models/free_j21_refiner_v3.pt`); score any `--apply` output with `tools/score_apply.py`.
+
+**Use it:** `python tools/apply_correction.py sessions/<session>` (-> `corrected_joints.csv`; joints correction, then the 21-joint refiner on the non-tip joints at half strength and the fingertip refiner on the tips where the recording has a fused cloud; `--blend` adds the whole-hand cloud model, `--no-cloud` for joints only; frames with a fused cloud but no Ultraleap hand of the recording's side get the free model, `--no-free` to leave them out, `--free-tips` to refine its fingertips, opt-in until checked on P05),
 `python tools/live_correct.py --hand right` (live, both cameras), `--replay sessions/<session>` (with labels).
 
 **Image models** (GPU): `train_kaggle_v1.ipynb` on Kaggle (Drive access through an rclone token secret, RECORD.md) or
@@ -110,6 +112,6 @@ on Ada (IIIT cluster, `ssh ada-gw1.iiit.ac.in`): `sbatch tools/ada_train.sbatch`
 ## Next steps
 
 1. **P05** with the same protocol (P04 done 2026-12-03: dataset v3, four people); retrain the joints model and both refiners.
-1b. **Ultraleap dependence:** measure how often Ultraleap loses or mis-sides the hand; a cloud model trained with Ultraleap's input corrupted; refiners trained from larger starting errors; MANO fit without the Ultraleap seed as a fallback for recordings (needs a flip check).
+1b. **Ultraleap dependence** (done 2026-12-04, STATUS.md): cam_B fallback adopted (v3_1); the free model covers wrong-side frames (47.9 -> 23.0 mm held out); a large-start refiner helps it slightly (opt-in `--free-tips`) but not the correction's hard frames. Left: check `--free-tips` on P05; MANO fit without the Ultraleap seed as a fallback for recordings (needs a flip check).
 2. Retakes: P02 left grasping (required), P03 left grasping, thin wrist-rotation and grasp takes (PLAN.md).
 3. Repair the palm/back flips from clicks (`tools/click_joints.py --switches N`).

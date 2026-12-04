@@ -1,4 +1,4 @@
-"""Live demo: Ultraleap's hand tracking, and the same tracking corrected by models/leap_correct_v2.pt, side by side.
+"""Live demo: Ultraleap's hand tracking, and the same tracking corrected by models/leap_correct_v3_1.pt, side by side.
 
   python tools/live_correct.py                                   # live, cam_A (close the Ultraleap Control Panel)
   python tools/live_correct.py --replay sessions/2026-11-30_214241                 # a recording, with its labels
@@ -13,8 +13,8 @@ Live uses both cameras as the recordings did (tools/leap_features.leap21): cam_A
 else cam_B's, moved into cam_A's frame with ./rig.json (valid while the cameras stay where its board was recorded;
 when both see the hand the window shows how far apart they put the wrist). --hand left|right applies the training
 rule: a hand Ultraleap names the other side is mirrored, so it is shown but not corrected. --log keeps every frame.
-A replay of P01/P02/P03 uses models/leap_correct_v2_without_<person>.pt, which never saw that person, so the numbers
-on screen are a fair test; live (anyone new) uses models/leap_correct_v2.pt, trained on all three.
+A replay of P01-P04 uses models/leap_correct_v3_1_without_<person>.pt, which never saw that person, so the numbers
+on screen are a fair test; live (anyone new) uses models/leap_correct_v3_1.pt, trained on all four.
 Pinch: MANO's tip points are the nail ends, so in a real pinch they are ~25-35 mm apart, not touching.
 Grasping: Ultraleap often loses a hand holding an object; the correction cannot fix a hand that is not tracked.
 """
@@ -48,8 +48,8 @@ ap.add_argument("--hand", choices=["left", "right"], help="replay: the hand (def
 ap.add_argument("--model-only", action="store_true", help="draw only the model's output (green), not Ultraleap's (red)")
 ap.add_argument("--cam-a-only", action="store_true", help="live: cam_A only (default: cam_A, else cam_B)")
 ap.add_argument("--log", help="live: write every tracking frame (side, confidence, raw and corrected joints) to this CSV")
-ap.add_argument("--model", default=os.path.join(ROOT, "models", "leap_correct_v2.pt"),
-                help="default: live uses this; a replay of a dataset person uses models/leap_correct_v2_without_<person>.pt "
+ap.add_argument("--model", default=os.path.join(ROOT, "models", "leap_correct_v3_1.pt"),
+                help="default: live uses this; a replay of a dataset person uses models/leap_correct_v3_1_without_<person>.pt "
                      "if present (a model that never saw that person: a fair demo)")
 ap.add_argument("--speed", type=float, default=1.0, help="replay speed")
 ap.add_argument("--save", help="replay: write a video (.mp4) instead of opening a window")
@@ -58,7 +58,7 @@ model = args.model
 if args.replay and "--model" not in sys.argv:
     person = json.load(open(os.path.join(ROOT, "dataset.json")))["sessions"].get(
         os.path.basename(args.replay.rstrip("/\\")), {}).get("person")
-    held_out = os.path.join(ROOT, "models", f"leap_correct_v2_without_{person}.pt")
+    held_out = os.path.join(ROOT, "models", f"leap_correct_v3_1_without_{person}.pt")
     if person and os.path.exists(held_out):
         model = held_out
         print(f"{person}'s recording: using {os.path.basename(held_out)}, a model that never saw {person}")

@@ -1,0 +1,14 @@
+job 116198 on gnode048, GPU: NVIDIA GeForce RTX 2080 Ti
+torch 2.6.0+cu118 cuda ok
+== free_j21_final  [22:42:48]  --no-cam --vote --sub 128 --jitter 10 --final models/free_j21_refiner_v3.pt
+346070 tips, 83 sessions, people [np.str_('P01'), np.str_('P02'), np.str_('P03'), np.str_('P04')], device cuda; tip error of the correction model 20.14 mm (mean)
+  (none): epoch 5/40 validation tip error 20.29 mm (best 19.92, unrefined 20.39)
+  (none): epoch 10/40 validation tip error 19.32 mm (best 19.22, unrefined 20.39)
+  (none): epoch 15/40 validation tip error 19.02 mm (best 18.66, unrefined 20.39)
+  (none): epoch 20/40 validation tip error 19.06 mm (best 18.66, unrefined 20.39)
+  (none): epoch 25/40 validation tip error 18.95 mm (best 18.66, unrefined 20.39)
+  (none): epoch 30/40 validation tip error 18.74 mm (best 18.66, unrefined 20.39)
+  (none): epoch 35/40 validation tip error 18.87 mm (best 18.66, unrefined 20.39)
+  (none): epoch 40/40 validation tip error 18.84 mm (best 18.66, unrefined 20.39)
+saved models/free_j21_refiner_v3.pt: trained on ['P01', 'P02', 'P03', 'P04'], validation error 20.39 -> 18.66 mm
+done [22:53:50]

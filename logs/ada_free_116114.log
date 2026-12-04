@@ -1,0 +1,14 @@
+job 116114 on gnode043, GPU: NVIDIA GeForce RTX 2080 Ti
+torch 2.6.0+cu118 cuda ok
+== final  [21:34:40]  --final models/free_v3.pt
+46338 frames with a cloud (hint right 43084, wrong side 3254, none 0); people [np.str_('P01'), np.str_('P02'), np.str_('P03'), np.str_('P04')]; cuda
+    epoch 5/40: validation, cloud only 17.87 mm (best 17.87) [42 s]
+    epoch 10/40: validation, cloud only 16.11 mm (best 16.11) [81 s]
+    epoch 15/40: validation, cloud only 15.19 mm (best 15.19) [120 s]
+    epoch 20/40: validation, cloud only 14.69 mm (best 14.69) [159 s]
+    epoch 25/40: validation, cloud only 14.02 mm (best 14.02) [198 s]
+    epoch 30/40: validation, cloud only 13.75 mm (best 13.75) [237 s]
+    epoch 35/40: validation, cloud only 13.47 mm (best 13.47) [277 s]
+    epoch 40/40: validation, cloud only 13.36 mm (best 13.36) [317 s]
+saved models/free_v3.pt
+done [21:39:59]

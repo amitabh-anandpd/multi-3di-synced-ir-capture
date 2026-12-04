@@ -1,0 +1,37 @@
+{
+ "P01": {
+  "thumb": 0.4,
+  "index": -0.6,
+  "middle": -1.14,
+  "ring": -0.9,
+  "pinky": -1.17
+ },
+ "P02": {
+  "thumb": -0.49,
+  "index": -2.07,
+  "middle": -1.7,
+  "ring": -0.56,
+  "pinky": -0.4
+ },
+ "P03": {
+  "thumb": -0.75,
+  "index": 0.69,
+  "middle": 0.99,
+  "ring": 0.02,
+  "pinky": 0.06
+ },
+ "P04": {
+  "thumb": -0.01,
+  "index": 0.09,
+  "middle": 0.16,
+  "ring": 0.35,
+  "pinky": -0.5
+ },
+ "final (all people)": {
+  "thumb": -0.22,
+  "index": -0.44,
+  "middle": -0.38,
+  "ring": -0.25,
+  "pinky": -0.53
+ }
+}

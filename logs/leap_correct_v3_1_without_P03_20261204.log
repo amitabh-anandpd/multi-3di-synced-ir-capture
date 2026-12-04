@@ -1,0 +1,3 @@
+paired joints from C:\Users\SANGAM~1\AppData\Local\Temp\leap_correct\pairs_dataset_v3.json_bfb.npz
+46771 labelled frames; 46338 after the flip rule; Ultraleap tracks the hand in 43084 (93.0%) of those (cam_A 32037, cam_B 11047); 0 s
+trained on ['P01', 'P02', 'P04'] (24473 frames; checkpoint choice 5979, 10.0 mm) -> models/leap_correct_v3_1_without_P03.pt

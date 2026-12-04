@@ -1986,3 +1986,118 @@ guided by Ultraleap, found a hand). So the loss is almost entirely Ultraleap nam
 - **Badly wrong but present** (Ultraleap >= 40 mm; 480 frames, 369 of them edge of view): best model 54.4 -> 45.9 mm,
   still bad in 99.8 %; 25-40 mm: 26.8 -> 21.4, a quarter still >= 25 mm. Next: refiners trained from 15-25 mm starting
   errors, and a cloud model trained with Ultraleap's input corrupted.
+- **Wrong-side hands are not a mirror of the right answer** (`tools/wrong_side_diag.py`,
+  `logs/wrong_side_diag_20261204.log`; `leap21(..., wrong_ok=True)` returns them flagged): right-side Ultraleap 18.8 mm
+  from the label (wrist-relative 18.0); wrong-side 56.9 (59.5); with the fingers relabelled (thumb<->pinky,
+  index<->ring) 45.3 (50.9). The pose itself is wrong, and relabelling helps some takes and hurts others, so no rule
+  recovers them: they need a model that places the hand from the cloud with Ultraleap only as a rough hint (cloud model
+  trained with Ultraleap's input corrupted).
+- With `--b-fallback` the training pairs cover 93.0 % of labelled frames (was 89.3 %; cam_B 9,361 -> 11,047).
+
+## 2026-12-04: is MANO's fingertip the clicked fingertip? (`tools/tip_convention.py`, `tools/tip_extend.py`)
+
+`logs/tip_convention_20261204.log`, 347 fingertips clicked in both cameras. Offset to the click along the finger's last
+bone (+ = click beyond the tip) / across it, median mm:
+
+| | thumb | index | middle | ring | pinky | all |
+|---|---|---|---|---|---|---|
+| labels, along / across | -4.1 / 7.4 | +1.6 / 6.3 | +4.6 / 4.7 | +5.5 / 13.0 | +0.3 / 8.0 | **+1.4 / 6.7** |
+| best model, along / across | -0.4 / 8.4 | +5.4 / 7.5 | +11.3 / 6.6 | +6.5 / 12.9 | +4.7 / 8.0 | +5.6 / 7.9 |
+
+- **No convention bias in the labels**: +1.4 mm along the bone overall, varying by person (P02 -0.9, P03 +1.4, P04
+  +6.4); a per-finger shift learned on the other people makes the label tips worse (9.8 -> 12.2 mm). MANO's tip point
+  is where people click, within the labels' scatter.
+- **The model's tips sit 2.5-4.7 mm short of the labels along the label's last bone** (every finger, nearly every
+  person), but **about 0 along the model's own last bone**: a per-finger shift along the predicted bone, learned
+  leave-one-person-out on the labels, changes nothing (8.79 -> 8.82 mm; `logs/tip_extend_20261204.log`). The tip is
+  at the right distance from the model's end joint; the last segment points differently, i.e. the remaining tip error
+  is finger **bend**, not length. Not adopted.
+- So the fingertip item reduces to the labels (their scatter, 6-13 mm across the bone, is the floor) and to bend:
+  next is label repair, then finger-bend features for the refiner (the local cloud along the whole finger, not only
+  around the tip).
+- **cam_B fallback in training adopted** (`tools/leap_correct.py --b-fallback`, own cache;
+  `logs/leap_correct_v3_bfb_20261204.log`): on the 41,398 frames both runs score, 10.73 -> **10.67 mm** (P01 11.03 ->
+  11.04, P02 8.98 -> 8.92, P03 10.12 -> 10.10, P04 12.78 -> 12.62); the 1,686 rescued frames go from Ultraleap's 18.3 to
+  9.9 mm. Final model `models/leap_correct_v3_1.pt` (trained with the fallback).
+- **Flips are mostly not label errors** (`tools/flip_stretches.py`, `logs/flip_stretches_20261204.log`; 17 sessions on
+  disk with 127 flips): stretches of 1-5 fitted frames between flips are wrong (+36 mm from Ultraleap vs the session's
+  best stretch, 72 % > +10 mm); stretches of 5-20 +4.4, 20-100 +3.0, 100+ +1.2 mm: most flips are real fast turns
+  (wrist rotation, edge of view). The labels' palm direction agrees with Ultraleap's in all but 48 frames
+  (palm-normal angle 8.8 deg in takes without flips, 17.5 at 0-1 steps from one). The wrong short stretches are ~50
+  frames: repairing them cannot move any score; `flip_stretches.py` stays as the flip check for new people. Label
+  flags vs clicks (`tools/label_flags.py`): 4 clicked moments within 4 steps of a flip 26 mm, label jump >= 4x 22 mm,
+  others 11.5 mm; model-label disagreement a weak flag. The labels' 11.2 mm to the clicks includes click error (e.g.
+  knuckles clicked on the bump); the left-hand shapedirs fix (~1 mm on left hands, 2026-12-01) is the one known
+  systematic label error, to apply in one Kaggle batch with P05's fitting.
+- **Live and recordings now use `models/leap_correct_v3_1.pt`** (four people, cam_B fallback in training);
+  replays of P01-P04 use `models/leap_correct_v3_1_without_<person>.pt` (checked: P04 free fast 2026-12-02_235128 with
+  the model that never saw P04, 20.5 -> 17.5 mm mean per frame, joints only).
+- **Ultraleap-free cloud model** (`tools/free_prep.py` -> `training_results/cloud/free_v3.npz`, every labelled frame,
+  cloud cropped around its own centre, Ultraleap's skeleton only as a flagged hint; `tools/free_model.py`,
+  `tools/ada_free.sbatch`): 1-epoch smoke test on P04 already takes its 1,330 wrong-side frames from Ultraleap's 54.6
+  to 38.8 mm. Full four-person run on Ada (job 116099: `base`, and `nohint` = the cloud alone).
+
+## 2026-12-04: Ultraleap-free cloud model, four people held out (Ada job 116099, `logs/ada_free_116099.log`)
+
+Headline metric (median over sessions of each frame's median joint error), mm; `base` = Ultraleap's skeleton as an
+optional flagged hint (dropped for half the training frames), `nohint` = the cloud alone in training and test.
+
+| | P01 | P02 | P03 | P04 | mean |
+|---|---|---|---|---|---|
+| **wrong-side frames** (3,254): Ultraleap itself | 50.9 | 47.0 | 39.2 | 54.6 | 47.9 |
+| wrong-side frames: `base` (wrong-side hint) | 21.6 | 23.5 | 21.0 | 26.0 | **23.0** |
+| wrong-side frames: `nohint` | 24.5 | 29.2 | 21.3 | 22.1 | 24.2 |
+| right-side frames: Ultraleap itself | 16.8 | 16.9 | 18.2 | 17.3 | 17.3 |
+| right-side frames: `base`, cloud only (hint removed at test) | 13.0 | 13.2 | 15.5 | 16.7 | **14.6** |
+| right-side frames: `nohint` | 13.1 | 13.9 | 16.1 | 17.8 | 15.2 |
+| right-side frames: `base` with hint | 12.3 | 12.1 | 13.7 | 16.0 | 13.5 |
+| right-side frames: current pipeline (joints + local refiners) | 8.52 | 7.66 | 8.26 | 10.72 | 8.79 |
+
+- **The frames Ultraleap gets wrong are now usable: 47.9 -> 23.0 mm** on people never trained on. Before, these 7 % of
+  frames had no correction at all.
+- **From the cloud alone, without Ultraleap, the model beats Ultraleap** (14.6 vs 17.3 mm; 3 of 4 people clearly, P04
+  16.7 vs 17.3): the first model in this project that does not need Ultraleap's pose and still beats it on new people.
+- Where Ultraleap names the side right, the correction + local refiners stay far better (8.8): the free model is a
+  fallback for the frames Ultraleap gets wrong, not a replacement. Its output is 23 mm off there, beyond the 6 mm the
+  local refiners were trained to pull in; refiners trained from larger starting errors are the next step for them.
+- Final model on all four people: Ada job 116114 -> `models/free_v3.pt`; then `apply_correction.py` uses it on
+  frames with a fused cloud but no right-side Ultraleap hand.
+- **Wired in for recordings**: `models/free_v3.pt` (all four people, job 116114; run-time class `tools/free_net.py`).
+  `tools/apply_correction.py` now also writes every frame that has a fused cloud but no Ultraleap hand of the
+  recording's side (method "cloud only (Ultraleap: other side)" / "(no Ultraleap)", source "none" when no camera has
+  a hand; raw columns = the wrong-side hand or empty; `--no-free` to leave them out). Check on P04 right counting
+  (2026-12-03_000019; P04 is in the final model's training, so not a held-out figure): 619 more frames, Ultraleap's
+  wrong-side hand 67.7 mm -> 12.0 mm; the 252 tracked frames 21.2 -> 10.8 mm.
+- Next: refiners for the free model's output (training data = its held-out cloud-only predictions, starting errors
+  ~17 mm: `tools/free_to_pred.py` + `tools/tip_cloud_prep.py --joints all`), tested on the wrong-side frames.
+
+## 2026-12-04: refiner on the Ultraleap-free model's output; disagreement flag
+
+**Refiner for the free model (Ada 116169).** The 21-joint point-cloud refiner (`--no-cam --vote --sub 128 --jitter 10`)
+was trained on the free model's held-out cloud-only predictions (`tools/free_to_pred.py --which cloud_only`, 346,070
+joints; starting error 20.1 mm mean, much larger than the correction's). Leave one person out; applied to each test
+person's wrong-side frames (`pred_free_wrong.npz`, 3,254 frames). Headline (median over sessions of the per-frame median
+joint error), scored with `tools/score_apply.py`:
+
+| on wrong-side frames | P01 | P02 | P03 | P04 | all |
+|---|---|---|---|---|---|
+| free model | 21.6 | 23.5 | 21.0 | 26.0 | 21.4 |
+| + refiner, tips x1 | 19.5 | 23.7 | 17.3 | 24.2 | **20.0** |
+| + refiner, all joints x0.5 | 19.3 | 25.1 | 16.7 | 23.7 | 19.4 |
+| + refiner, all joints x1 | 20.2 | 26.7 | 16.3 | 21.5 | 19.7 |
+
+Tips only is the safe choice (3 people better, P02 flat); all joints gains more overall but makes P02 worse. Final model
+`models/free_j21_refiner_v3.pt` (Ada 116198, validation 20.4 -> 18.7 mm). Wired into `apply_correction.py` as opt-in
+`--free-tips` (tips only, x1). Not default: on a training person's own recording (2026-12-03_000019, 619 cloud-only frames)
+it over-corrects, 12.0 -> 13.0 mm, because the final free model already fits that person and the refiner learned the
+larger errors it makes on unseen people. Check on P05 (the first truly new person) before switching it on.
+
+**The free model as a confidence flag, not a replacement.** On the 41,398 held-out frames with both, the correction
+(joints + refiners) and the free model's cloud-only prediction disagree (mean joint distance) by >= 25 mm on 12.3% of
+frames. Disagreement ranks the correction's error (Spearman 0.47), but where they disagree the free model is the one that
+is wrong (correction 16.1 mm, free 39.4 mm median of mean joint error); replacing or averaging there makes the overall
+error worse (9.95 -> 10.06). So the free model stays for frames Ultraleap does not track, and the disagreement is a flag.
+**Large-start refiner on the correction's hard frames: no (Ada 116197).** The same refiner applied to the correction's
+5,310 flagged frames (disagreement >= 25 mm; label-free rule) makes them worse at every strength: headline 13.25 ->
+13.35 (non-tips x0.5) .. 15.66 (all x1); P01 worse in every variant. The correction's remaining large errors are not the
+kind the free model's errors teach. Not adopted.

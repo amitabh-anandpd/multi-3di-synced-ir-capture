@@ -405,16 +405,20 @@ joints correction.
   \item Measured with the user: latency about 28\,ms from Ultraleap's frame to the screen; the right hand corrected in
         95\,\% of its frames once the second camera was used (74\,\% before).
   \item Fusing a point cloud costs about 240\,ms per frame on the laptop CPU (about 4 frames per second against
-        Ultraleap's 77), so the blend is used for recordings only.
+        Ultraleap's 77), so the cloud-based stages are used for recordings only.
 \end{itemize}
 
 \section{Limitations}
 \begin{itemize}
-  \item \textbf{Three people.} Generalisation is limited by the number of participants; it is why the image and
-        point-cloud models do not work on their own.
-  \item \textbf{The correction depends on Ultraleap.} It cannot fix a hand Ultraleap loses (it loses a hand holding an
-        object) or names the wrong side, and it gains least where Ultraleap's pose is badly wrong.
-  \item \textbf{The labels are not ground truth.} 10.6\mm{} from the hand clicks; worse near the 108 palm/back flips of
+  \item \textbf{Four people.} Generalisation is limited by the number of participants; it is why the image model
+        does not work on its own. The whole-hand cloud model only started to beat the joints model with the fourth.
+  \item \textbf{The correction depends on Ultraleap.} Ultraleap gives no hand of the recording's side in 10.7\,\% of
+        the labelled frames (grasping 39\,\%, spread still 37\,\%, open still 24\,\%). In almost all of them a camera
+        does see the hand but names the wrong side: 3.7\,\% of frames are recovered by falling back to cam\_B when cam\_A
+        names the wrong side (now done for recordings, as live); in 7.7\,\% only a wrong-side hand exists, whose pose is
+        50--60\mm{} off even relative to the wrist, so no rule recovers it. Where Ultraleap is present but more than
+        40\mm{} off (1\,\%, mostly edge of view) the correction gains little (54 $\to$ 46\mm).
+  \item \textbf{The labels are not ground truth.} 11.2\mm{} from the hand clicks; worse near the palm/back flips of
         the fits, which are not yet repaired.
   \item \textbf{``Fingertip'' is MANO's tip point}, the end of the finger: in a real pinch the two tips are
         25--35\mm{} apart.
@@ -432,40 +436,46 @@ What limits the model now is measured, which tells where the next gains are (Tab
 \toprule
 improvement & evidence & expected effect \\
 \midrule
-\textbf{More people} (P04, P05; same protocol, plus right-hand stills facing cam\_A) &
-on frames of the training people every model reaches $\sim$9--10\mm, on a new person $\sim$1\mm{} worse; the image and
-point-cloud models over-fit three people &
-lowers the 9.87\mm{} directly, and is what lets the richer models work on their own \\
+\textbf{Hands Ultraleap names the wrong side}: a cloud model trained with Ultraleap's input corrupted (noise,
+dropped joints, wrong-side poses) &
+7.7\,\% of labelled frames have only a wrong-side hand, 50--60\mm{} off; the fused cloud is there in every one &
+corrected frames from $\sim$93\,\% towards all, on grasping and open/spread stills most \\
 \addlinespace
-\textbf{Better labels}: repair the 108 palm/back flips from clicks; retake grasping and wrist rotation &
-labels are 21--31\mm{} from the clicks within 20 steps of a flip, 8--13\mm{} elsewhere; grasping and wrist rotation are
-the weakest poses &
+\textbf{Refiners from larger starting errors} (15--25\mm{} instead of 6\mm) &
+frames where Ultraleap is 25--40\mm{} off stay at 21\mm; $\geq$40\mm{} at 46\mm &
+the hard quarter of frames, edge of view most \\
+\addlinespace
+\textbf{More people} (P05; same protocol) &
+on a new person every model is $\sim$1--2\mm{} worse than on held-out frames of the training people &
+lowers the 8.8\mm{} directly \\
+\addlinespace
+\textbf{Better labels}: repair the palm/back flips from clicks; a flip check for every new person &
+labels are 21--31\mm{} from the clicks near a flip, 8--13\mm{} elsewhere; one P04 take was flipped throughout &
 a lower floor: the model learns the labels, noise included \\
 \addlinespace
 \textbf{Live point cloud} as a slow second stage &
-fusion costs $\sim$240\,ms per frame; the cloud adjustment varies slowly (already interpolated for recordings) &
-$\sim$0.2\mm{} on average, $\sim$1\mm{} on fists and grasps, live \\
-\addlinespace
-\textbf{Grasping} beyond Ultraleap &
-Ultraleap loses a hand holding an object (6--8\,s gaps live), so a correction has nothing to correct &
-needs a tracker that reads the images or the cloud directly, i.e.\ more people first \\
+fusion costs $\sim$240\,ms per frame; the refiners' adjustment is interpolated between cloud frames already &
+the refiners' gain (10.7 $\to$ 8.8\mm) live at $\sim$4 updates per second \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\noindent Every retrained model is compared with today's frame by frame on the same held-out frames
-(\texttt{tools/compare\_models.py}), per person, with dataset v2 and today's models kept frozen as the reference.
+\noindent Every retrained model is compared with today's on the same held-out frames
+(\texttt{tools/score\_variants.py}, \texttt{tools/compare\_models.py}), per person, and against the hand clicks before
+it is adopted: the labels alone once favoured a variant the clicks rejected at the fingertips.
 
 \section{Reproducing the results}
 All code is in the repository; the data are on the project's shared drive. The main commands:
 \begin{verbatim}
-python tools/leap_correct.py --manifest dataset_v2.json \
-    --ensemble 5 --dropout 0.3 --wd 1e-2 --bone-w 1      # joints correction, evaluation
-python tools/cloud_prep.py --pairs <cache>/pairs_dataset_v2.json.npz
-sbatch tools/ada_cloud.sbatch                             # point-cloud models (Ada cluster)
-python tools/leap_correct.py ... --external <predictions>  # score any model the same way
-python tools/compare_models.py a=<pred.npz> b=<pred.npz>   # frame-by-frame comparison
-python tools/apply_correction.py sessions/<recording>      # correct a recording (blend)
+python tools/leap_correct.py --manifest dataset_v3.json \
+    --ensemble 5 --dropout 0.3 --wd 1e-2 --bone-w 1 --save-pred <pred.npz>   # joints correction
+python tools/tip_cloud_prep.py --manifest dataset_v3.json --joints tips|all   # cloud near each joint
+sbatch tools/ada_tips.sbatch                               # local refiners (Ada cluster)
+python tools/score_variants.py --joints <pred.npz> --cloud <dir> \
+    --tips5 <apply_pred.npz> --tips21 <apply_pred.npz> --write <dir>   # combinations
+python tools/leap_correct.py ... --external <dir>          # same scoring + the hand clicks
+python tools/leap_loss.py                                  # Ultraleap dependence
+python tools/apply_correction.py sessions/<recording>      # correct a recording
 python tools/live_correct.py --hand right                  # live demo, both cameras
 \end{verbatim}
 Every measurement, in the order it was made, is in \texttt{docs/STATUS.md}.

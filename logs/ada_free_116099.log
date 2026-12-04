@@ -1,0 +1,95 @@
+job 116099 on gnode043, GPU: NVIDIA GeForce RTX 2080 Ti
+torch 2.6.0+cu118 cuda ok
+== base  [20:32:43]  
+46338 frames with a cloud (hint right 43084, wrong side 3254, none 0); people [np.str_('P01'), np.str_('P02'), np.str_('P03'), np.str_('P04')]; cuda
+TEST P01: train 26475, checkpoint choice 6570, test 13293
+    epoch 5/40: validation, cloud only 17.44 mm (best 17.44) [37 s]
+    epoch 10/40: validation, cloud only 15.23 mm (best 15.23) [66 s]
+    epoch 15/40: validation, cloud only 14.52 mm (best 14.41) [95 s]
+    epoch 20/40: validation, cloud only 13.71 mm (best 13.71) [124 s]
+    epoch 25/40: validation, cloud only 13.17 mm (best 13.17) [153 s]
+    epoch 30/40: validation, cloud only 12.90 mm (best 12.90) [181 s]
+    epoch 35/40: validation, cloud only 12.72 mm (best 12.69) [209 s]
+    epoch 40/40: validation, cloud only 12.59 mm (best 12.59) [237 s]
+  frames 13293; with hint, all frames 12.3; right side: with hint 12.3; right side: cloud only 13.0; right side: Ultraleap itself 16.8; wrong side: model 21.6; wrong side: Ultraleap itself 50.9; no hint: model nan; frames right / wrong / none [12026, 1267, 0]
+TEST P02: train 26507, checkpoint choice 6574, test 13257
+    epoch 5/40: validation, cloud only 17.83 mm (best 17.83) [267 s]
+    epoch 10/40: validation, cloud only 17.71 mm (best 16.55) [295 s]
+    epoch 15/40: validation, cloud only 15.89 mm (best 15.89) [323 s]
+    epoch 20/40: validation, cloud only 15.38 mm (best 15.38) [351 s]
+    epoch 25/40: validation, cloud only 15.22 mm (best 15.22) [379 s]
+    epoch 30/40: validation, cloud only 14.86 mm (best 14.83) [408 s]
+    epoch 35/40: validation, cloud only 14.52 mm (best 14.52) [435 s]
+    epoch 40/40: validation, cloud only 14.47 mm (best 14.45) [463 s]
+  frames 13257; with hint, all frames 12.1; right side: with hint 12.1; right side: cloud only 13.2; right side: Ultraleap itself 16.9; wrong side: model 23.5; wrong side: Ultraleap itself 47.0; no hint: model nan; frames right / wrong / none [12768, 489, 0]
+TEST P03: train 26877, checkpoint choice 6661, test 12800
+    epoch 5/40: validation, cloud only 18.83 mm (best 18.83) [494 s]
+    epoch 10/40: validation, cloud only 17.20 mm (best 17.08) [523 s]
+    epoch 15/40: validation, cloud only 15.99 mm (best 15.99) [551 s]
+    epoch 20/40: validation, cloud only 15.35 mm (best 15.35) [579 s]
+    epoch 25/40: validation, cloud only 14.99 mm (best 14.99) [608 s]
+    epoch 30/40: validation, cloud only 14.43 mm (best 14.43) [636 s]
+    epoch 35/40: validation, cloud only 14.25 mm (best 14.25) [665 s]
+    epoch 40/40: validation, cloud only 14.17 mm (best 14.17) [693 s]
+  frames 12800; with hint, all frames 13.7; right side: with hint 13.7; right side: cloud only 15.5; right side: Ultraleap itself 18.2; wrong side: model 21.0; wrong side: Ultraleap itself 39.2; no hint: model nan; frames right / wrong / none [12632, 168, 0]
+TEST P04: train 31528, checkpoint choice 7822, test 6988
+    epoch 5/40: validation, cloud only 17.37 mm (best 17.37) [729 s]
+    epoch 10/40: validation, cloud only 15.50 mm (best 15.50) [762 s]
+    epoch 15/40: validation, cloud only 14.41 mm (best 14.26) [796 s]
+    epoch 20/40: validation, cloud only 13.72 mm (best 13.72) [830 s]
+    epoch 25/40: validation, cloud only 13.37 mm (best 13.37) [865 s]
+    epoch 30/40: validation, cloud only 12.82 mm (best 12.82) [901 s]
+    epoch 35/40: validation, cloud only 12.49 mm (best 12.49) [936 s]
+    epoch 40/40: validation, cloud only 12.40 mm (best 12.39) [969 s]
+  frames 6988; with hint, all frames 16.7; right side: with hint 16.0; right side: cloud only 16.7; right side: Ultraleap itself 17.3; wrong side: model 26.0; wrong side: Ultraleap itself 54.6; no hint: model nan; frames right / wrong / none [5658, 1330, 0]
+/home2/sangameshwar/multi-3di-synced-ir-capture/tools/free_model.py:183: RuntimeWarning: Mean of empty slice
+  RES["mean"] = {k: float(np.nanmean([RES[p][k] for p in RES])) for k in keys}
+mean over people: with hint, all frames 13.69; right side: with hint 13.51; right side: cloud only 14.59; right side: Ultraleap itself 17.30; wrong side: model 23.04; wrong side: Ultraleap itself 47.94; no hint: model nan
+wrote training_results/free/base [970 s]
+== nohint  [20:48:57]  --no-hint
+46338 frames with a cloud (hint right 43084, wrong side 3254, none 0); people [np.str_('P01'), np.str_('P02'), np.str_('P03'), np.str_('P04')]; cuda
+TEST P01: train 26475, checkpoint choice 6570, test 13293
+    epoch 5/40: validation, cloud only 16.83 mm (best 16.83) [30 s]
+    epoch 10/40: validation, cloud only 14.88 mm (best 14.88) [58 s]
+    epoch 15/40: validation, cloud only 14.38 mm (best 14.38) [87 s]
+    epoch 20/40: validation, cloud only 13.85 mm (best 13.85) [116 s]
+    epoch 25/40: validation, cloud only 13.44 mm (best 13.44) [145 s]
+    epoch 30/40: validation, cloud only 13.04 mm (best 13.04) [173 s]
+    epoch 35/40: validation, cloud only 12.82 mm (best 12.82) [201 s]
+    epoch 40/40: validation, cloud only 12.70 mm (best 12.70) [230 s]
+  frames 13293; with hint, all frames 13.1; right side: with hint 13.1; right side: cloud only 13.1; right side: Ultraleap itself 16.8; wrong side: model 24.5; wrong side: Ultraleap itself 50.9; no hint: model nan; frames right / wrong / none [12026, 1267, 0]
+TEST P02: train 26507, checkpoint choice 6574, test 13257
+    epoch 5/40: validation, cloud only 17.88 mm (best 17.88) [261 s]
+    epoch 10/40: validation, cloud only 17.40 mm (best 17.13) [289 s]
+    epoch 15/40: validation, cloud only 16.14 mm (best 16.14) [317 s]
+    epoch 20/40: validation, cloud only 15.43 mm (best 15.43) [345 s]
+    epoch 25/40: validation, cloud only 15.30 mm (best 15.17) [373 s]
+    epoch 30/40: validation, cloud only 14.85 mm (best 14.85) [402 s]
+    epoch 35/40: validation, cloud only 14.58 mm (best 14.58) [431 s]
+    epoch 40/40: validation, cloud only 14.51 mm (best 14.50) [460 s]
+  frames 13257; with hint, all frames 13.9; right side: with hint 13.9; right side: cloud only 13.9; right side: Ultraleap itself 16.9; wrong side: model 29.2; wrong side: Ultraleap itself 47.0; no hint: model nan; frames right / wrong / none [12768, 489, 0]
+TEST P03: train 26877, checkpoint choice 6661, test 12800
+    epoch 5/40: validation, cloud only 18.32 mm (best 18.32) [490 s]
+    epoch 10/40: validation, cloud only 16.99 mm (best 16.99) [518 s]
+    epoch 15/40: validation, cloud only 16.04 mm (best 16.04) [546 s]
+    epoch 20/40: validation, cloud only 15.48 mm (best 15.48) [575 s]
+    epoch 25/40: validation, cloud only 14.94 mm (best 14.94) [603 s]
+    epoch 30/40: validation, cloud only 14.59 mm (best 14.59) [631 s]
+    epoch 35/40: validation, cloud only 14.26 mm (best 14.26) [660 s]
+    epoch 40/40: validation, cloud only 14.17 mm (best 14.17) [688 s]
+  frames 12800; with hint, all frames 16.1; right side: with hint 16.1; right side: cloud only 16.1; right side: Ultraleap itself 18.2; wrong side: model 21.3; wrong side: Ultraleap itself 39.2; no hint: model nan; frames right / wrong / none [12632, 168, 0]
+TEST P04: train 31528, checkpoint choice 7822, test 6988
+    epoch 5/40: validation, cloud only 17.19 mm (best 17.19) [722 s]
+    epoch 10/40: validation, cloud only 15.30 mm (best 15.30) [756 s]
+    epoch 15/40: validation, cloud only 14.63 mm (best 14.63) [789 s]
+    epoch 20/40: validation, cloud only 13.79 mm (best 13.79) [822 s]
+    epoch 25/40: validation, cloud only 13.34 mm (best 13.34) [855 s]
+    epoch 30/40: validation, cloud only 12.88 mm (best 12.88) [888 s]
+    epoch 35/40: validation, cloud only 12.59 mm (best 12.59) [922 s]
+    epoch 40/40: validation, cloud only 12.50 mm (best 12.49) [957 s]
+  frames 6988; with hint, all frames 18.2; right side: with hint 17.8; right side: cloud only 17.8; right side: Ultraleap itself 17.3; wrong side: model 22.1; wrong side: Ultraleap itself 54.6; no hint: model nan; frames right / wrong / none [5658, 1330, 0]
+/home2/sangameshwar/multi-3di-synced-ir-capture/tools/free_model.py:183: RuntimeWarning: Mean of empty slice
+  RES["mean"] = {k: float(np.nanmean([RES[p][k] for p in RES])) for k in keys}
+mean over people: with hint, all frames 15.34; right side: with hint 15.23; right side: cloud only 15.23; right side: Ultraleap itself 17.30; wrong side: model 24.24; wrong side: Ultraleap itself 47.94; no hint: model nan
+wrote training_results/free/nohint [958 s]
+done [21:04:58]

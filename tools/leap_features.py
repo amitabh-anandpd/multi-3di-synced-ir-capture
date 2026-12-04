@@ -23,12 +23,14 @@ def leap_baseline(meta, cam):
     return cal["right"]["extrinsic"][0][3] - cal["left"]["extrinsic"][0][3]
 
 
-def leap21(s_dir, meta, side, b_fallback=False):
+def leap21(s_dir, meta, side, b_fallback=False, wrong_ok=False):
     """frame_id (cam_A) -> (Ultraleap's 21 joints in cam_A's frame, MANO order; source 0 cam_A / 1 cam_B; row), or None.
     cam_A's own tracking, else cam_B's moved over with the rig (as tools/evaluate.py and segment.Segmenter do); the
     first hand only, and only when Ultraleap calls it `side` (the other side is a mirrored, wrong pose).
     b_fallback: when cam_A calls the hand the other side, try cam_B (as live mode does; 3.7 % of dataset v3's labelled
-    frames; off by default so the dataset v3 training pairs stay as evaluated)."""
+    frames; off by default so the dataset v3 training pairs stay as evaluated).
+    wrong_ok: as a last resort return a hand Ultraleap calls the other side (a mirrored pose); the returned row then
+    has row["wrong_side"] = True."""
     from depth import hand_joints, leap_to_unit, tracking_rows
     from fit_mano import MANO_TO_LEAP
     from stereo import Unit, rig_path
@@ -41,22 +43,28 @@ def leap21(s_dir, meta, side, b_fallback=False):
     a2b = {g["frames"]["cam_A"]: g["frames"]["cam_B"] for g in json.load(open(f"{s_dir}/groups.json"))["groups"]}
     tr = {c: tracking_rows(f"{s_dir}/{c}") for c in ("cam_A", "cam_B")}
 
+    def joints(src, c, r):
+        J, _, wrist = hand_joints(r)
+        P = leap_to_unit(np.vstack([J, wrist]), units[c], base[c])
+        if c == "cam_B":
+            P = P @ R.T + t
+        return P[MANO_TO_LEAP], src, r
+
     def get(fa):
+        wrong = None  # first hand named the other side: returned only with wrong_ok, when no camera names it right
         for src, c, f in ((0, "cam_A", fa), (1, "cam_B", a2b.get(fa))):
             rows = tr[c].get(f) if f is not None else None
             if not rows:
                 continue
             r = rows[0]
             if r["type"] != side:
+                if wrong is None:
+                    wrong = (src, c, dict(r, wrong_side=True))
                 if b_fallback and src == 0:
                     continue
-                return None
-            J, _, wrist = hand_joints(r)
-            P = leap_to_unit(np.vstack([J, wrist]), units[c], base[c])
-            if c == "cam_B":
-                P = P @ R.T + t
-            return P[MANO_TO_LEAP], src, r
-        return None
+                break
+            return joints(src, c, r)
+        return joints(*wrong) if (wrong_ok and wrong) else None
     def other(fa):
         """cam_B's own view of the hand (cam_A frame) when cam_A tracks it too, or None: a second opinion."""
         f = a2b.get(fa)

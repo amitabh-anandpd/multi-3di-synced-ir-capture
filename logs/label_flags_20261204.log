@@ -1,0 +1,21 @@
+46771 labelled frames. jump (x session median): median 1.00, 99th pct 4.5; disagree: median 10.3 mm, 90th pct 18.7; frames within 20 steps of a flip: 2794
+
+86 clicked moments (both cameras, on disk). Mean distance to the clicks over joints 1-20 (wrist left out), median over moments, mm:
+
+  by distance to a palm/back flip (steps):
+                       moments   label   model  model closer
+    0-4                      4    26.0     nan         nan%
+    5-19                     1    14.3    14.8           0%
+    >= 20 / none            81    11.5    12.3          41%
+
+  by label jump (x session median):
+                       moments   label   model  model closer
+    < 2                     79    11.5    12.3          40%
+    2-4                      4    12.6    11.5          33%
+    >= 4                     3    22.4     nan         nan%
+
+  by model-label disagreement (mm):
+                       moments   label   model  model closer
+    < 8                     29    10.6     9.8          41%
+    8-12                    32    15.0    14.6          34%
+    12-18                    9    17.8    17.5          56%

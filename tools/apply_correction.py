@@ -15,7 +15,7 @@ Ultraleap's own as raw_<joint>_x/_y/_z. Millimetres, in cam_A's rectified-left f
 with --leap-space in cam_A's Ultraleap tracking space (the axes and origin of tracking.csv).
 If the session has MANO labels (mano/smoothed.npz), also prints both errors against them.
 
-The model (default models/leap_correct_v3.pt) was trained on dataset v3's four people; on a person it never saw the
+The model (default models/leap_correct_v3_1.pt, cam_B fallback in training) was trained on dataset v3's four people; on a person it never saw the
 correction took Ultraleap from ~17 to ~10-11 mm, and the fused-cloud blend and fingertip refiner to ~10 mm with the
 fingertips almost at the labels' accuracy (docs/STATUS.md). It cannot fix a pose Ultraleap got badly wrong (fists,
 grasps, wrist rotation gain least).
@@ -42,7 +42,7 @@ JOINTS = ["wrist", "index1", "index2", "index3", "middle1", "middle2", "middle3"
 ap = argparse.ArgumentParser()
 ap.add_argument("session")
 ap.add_argument("--hand", choices=["left", "right"])
-ap.add_argument("--model", default=os.path.join(ROOT, "models", "leap_correct_v3.pt"))
+ap.add_argument("--model", default=os.path.join(ROOT, "models", "leap_correct_v3_1.pt"))
 ap.add_argument("--out", help="CSV to write (default <session>/corrected_joints.csv)")
 ap.add_argument("--cloud-model", default=os.path.join(ROOT, "models", "cloud_correct_v3.pt"),
                 help="whole-hand point-cloud ensemble, used only with --blend")
@@ -57,6 +57,15 @@ ap.add_argument("--joint-scale", type=float, default=0.5, help="multiply the 21-
 ap.add_argument("--tip-model", default=os.path.join(ROOT, "models", "tip_refiner_v3.pt"),
                 help="local point-cloud refiner for the five fingertips (closest to the hand clicks at the tips)")
 ap.add_argument("--no-tips", action="store_true", help="skip the point-cloud refiner")
+ap.add_argument("--free-model", default=os.path.join(ROOT, "models", "free_v3.pt"),
+                help="Ultraleap-free cloud model (tools/free_model.py): frames with a fused cloud but no Ultraleap hand of the recording's side (Ultraleap names it the other side: 47.9 -> 23.0 mm on people never trained on) get its prediction, method \"cloud only\"")
+ap.add_argument("--free-tips", action="store_true",
+                help="also refine the free model's fingertips with --free-tip-model. Off by default: held out (people the free "
+                     "model never saw) wrong-side frames 21.4 -> 20.0 mm, but P02 not better, and on the training people's own "
+                     "recordings it over-corrects (2026-12-03_000019 cloud-only 12.0 -> 13.0 mm); check on P05 first")
+ap.add_argument("--free-tip-model", default=os.path.join(ROOT, "models", "free_j21_refiner_v3.pt"),
+                help="21-joint point-cloud refiner trained on the free model's held-out (larger) errors")
+ap.add_argument("--no-free", action="store_true", help="leave frames without a right-side Ultraleap hand out")
 ap.add_argument("--leap-space", action="store_true", help="write cam_A's Ultraleap tracking space, not cam_A's frame")
 args = ap.parse_args()
 
@@ -164,7 +173,48 @@ if not args.no_cloud and os.path.exists(cloud_file):
           + (f"; blend with {os.path.basename(args.cloud_model)}, trained on {cc.meta.get('people')}" if blend else ""))
 elif not args.no_cloud:
     print("joints-only correction: no fused cloud in this recording")
-print(f"{name}: {side} hand, Ultraleap tracks {len(fr)} frames (cam_A {src.count(0)}, cam_B {src.count(1)}); "
+
+# frames with a fused cloud but no Ultraleap hand of this side: the Ultraleap-free cloud model (a hand Ultraleap names
+# the other side is passed as a flagged hint). Their raw columns hold that wrong-side hand, or NaN.
+n_tracked = len(fr)
+if not args.no_cloud and not args.no_free and os.path.exists(args.free_model) and os.path.exists(cloud_file):
+    from free_net import FreeModel
+    fm = FreeModel(args.free_model)
+    fref = None
+    if args.free_tips and not args.no_tips and os.path.exists(args.free_tip_model):
+        from tip_cloud_model import TipRefiner
+        fref = TipRefiner(args.free_tip_model)
+    zc2 = np.load(cloud_file)
+    pts2, cam2, off2 = zc2["points"], zc2["camera"], zc2["offsets"]
+    getw = leap21(s, meta, side, b_fallback=True, wrong_ok=True)
+    have = set(fr)
+    add_f, add_C, add_P, add_m = [], [], [], []
+    for j, f in enumerate(zc2["frames"][:, 0].astype(int)):
+        if f in have or off2[j + 1] - off2[j] < 50:
+            continue
+        g = getw(int(f))
+        hint = g[0] if g is not None else None
+        J = fm.predict(pts2[off2[j]:off2[j + 1]], cam2[off2[j]:off2[j + 1]], side == "left", hint, 1 if hint is not None else 2)
+        if fref is not None:  # fingertips only (all joints helps less evenly across people, docs/STATUS.md)
+            o = fref.offsets(J, J, side == "left", pts2[off2[j]:off2[j + 1]].astype(np.float64), cam2[off2[j]:off2[j + 1]])
+            J = J.copy()
+            J[16:21] += o[16:21]
+        add_f.append(int(f)); add_C.append(J)
+        add_P.append(hint if hint is not None else np.full((21, 3), np.nan))
+        add_m.append("cloud only (Ultraleap: other side)" if hint is not None else "cloud only (no Ultraleap)")
+        src.append(g[1] if g is not None else -1)
+    if add_f:
+        fr = list(fr) + add_f
+        C = np.concatenate([C, np.array(add_C)])
+        P = np.concatenate([P, np.array(add_P)])
+        method = np.concatenate([method, np.array(add_m, dtype=object)])
+        order = np.argsort(fr, kind="stable")
+        fr, C, P, method = [fr[i] for i in order], C[order], P[order], method[order]
+        src = [src[i] for i in order]
+    print(f"Ultraleap-free cloud model ({os.path.basename(args.free_model)}, trained on {fm.meta.get('people')}): "
+          f"{len(add_f)} more frames with a fused cloud but no {side}-side Ultraleap hand")
+trk = [x for x, mth in zip(src, method) if not str(mth).startswith("cloud only")]
+print(f"{name}: {side} hand, Ultraleap tracks {n_tracked} frames (cam_A {trk.count(0)}, cam_B {trk.count(1)}); "
       f"model {os.path.basename(args.model)} (trained on {corr.meta.get('people')}, {corr.meta.get('manifest')})")
 
 lab = f"{s}/mano/smoothed.npz"
@@ -173,12 +223,17 @@ if os.path.exists(lab):
     k = {int(f): i for i, f in enumerate(z["frames"])}
     m = [i for i, f in enumerate(fr) if f in k]
     if m:
-        Y = z["joints"][[k[fr[i]] for i in m]]
-        e_raw = np.linalg.norm(P[m] - Y, axis=-1).mean(1)
-        e_cor = np.linalg.norm(C[m] - Y, axis=-1).mean(1)
-        print(f"against this session's MANO labels ({len(m)} frames; per-frame mean joint error): Ultraleap "
-              f"{np.median(e_raw):.1f} mm median ({e_raw.mean():.1f} mean) -> corrected {np.median(e_cor):.1f} mm "
-              f"({e_cor.mean():.1f}); better in {np.mean(e_cor < e_raw):.0%} of frames")
+        free = np.array([str(method[i]).startswith("cloud only") for i in m])
+        m_all = np.array(m)
+        for tag, mm in (("Ultraleap-tracked", m_all[~free]), ("cloud-only (Ultraleap: other side or none)", m_all[free])):
+            if not len(mm):
+                continue
+            Y = z["joints"][[k[fr[i]] for i in mm]]
+            e_raw = np.linalg.norm(P[mm] - Y, axis=-1).mean(1)
+            e_cor = np.linalg.norm(C[mm] - Y, axis=-1).mean(1)
+            print(f"against this session's MANO labels, {tag} ({len(mm)} frames; per-frame mean joint error): "
+                  f"Ultraleap {np.nanmedian(e_raw):.1f} mm median -> model {np.median(e_cor):.1f} mm "
+                  f"({e_cor.mean():.1f} mean)")
 
 if args.leap_space:  # inverse of depth.leap_to_unit for cam_A: (x, y, z)_unit = ((-x + b/2, z, y)_leap) @ R1^T
     unit, b = Unit(meta["cameras"]["cam_A"]), leap_baseline(meta, "cam_A")
@@ -190,6 +245,6 @@ with open(out, "w", newline="") as fh:
     w.writerow(["frame_id", "source", "method"] + [f"{j}_{a}" for j in JOINTS for a in "xyz"]
                + [f"raw_{j}_{a}" for j in JOINTS for a in "xyz"])
     for i, f in enumerate(fr):
-        w.writerow([f, ("cam_A", "cam_B")[src[i]], method[i]] + [f"{v:.2f}" for v in C[i].ravel()]
+        w.writerow([f, ("cam_A", "cam_B", "none")[src[i]], method[i]] + [f"{v:.2f}" for v in C[i].ravel()]
                    + [f"{v:.2f}" for v in P[i].ravel()])
 print(f"wrote {out} ({'cam_A Ultraleap tracking space' if args.leap_space else 'cam_A rectified-left frame'}, mm)")

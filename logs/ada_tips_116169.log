@@ -1,0 +1,46 @@
+job 116169 on gnode043, GPU: NVIDIA GeForce RTX 2080 Ti
+torch 2.6.0+cu118 cuda ok
+== free_j21  [22:08:39]  --no-cam --vote --sub 128 --jitter 10 --apply /home2/sangameshwar/hand_cache/j21_free_wrong.npz
+346070 tips, 83 sessions, people [np.str_('P01'), np.str_('P02'), np.str_('P03'), np.str_('P04')], device cuda; tip error of the correction model 20.14 mm (mean)
+  P01: epoch 5/40 validation tip error 18.56 mm (best 18.30, unrefined 21.43)
+  P01: epoch 10/40 validation tip error 16.90 mm (best 16.41, unrefined 21.43)
+  P01: epoch 15/40 validation tip error 16.75 mm (best 16.41, unrefined 21.43)
+  P01: epoch 20/40 validation tip error 16.51 mm (best 16.41, unrefined 21.43)
+  P01: epoch 25/40 validation tip error 16.32 mm (best 16.32, unrefined 21.43)
+  P01: epoch 30/40 validation tip error 16.32 mm (best 16.19, unrefined 21.43)
+  P01: epoch 35/40 validation tip error 16.19 mm (best 16.19, unrefined 21.43)
+  P01: epoch 40/40 validation tip error 16.14 mm (best 16.13, unrefined 21.43)
+P01: tip error 20.51 -> 20.01 mm (half strength 19.31; median 14.71 -> 13.25); better on 55% of tips; wrist 14.5->14.3, knuckle 16.0->18.0, middle joint 17.2->17.4, end joint 20.8->19.6, tip 29.3->26.2
+  P01: applied to 26605 tips of every frame: tip error 34.18 -> 36.05 mm
+  P02: epoch 5/40 validation tip error 16.48 mm (best 16.48, unrefined 17.37)
+  P02: epoch 10/40 validation tip error 15.92 mm (best 15.92, unrefined 17.37)
+  P02: epoch 15/40 validation tip error 15.44 mm (best 15.29, unrefined 17.37)
+  P02: epoch 20/40 validation tip error 15.36 mm (best 15.06, unrefined 17.37)
+  P02: epoch 25/40 validation tip error 15.03 mm (best 15.03, unrefined 17.37)
+  P02: epoch 30/40 validation tip error 15.07 mm (best 14.77, unrefined 17.37)
+  P02: epoch 35/40 validation tip error 14.97 mm (best 14.77, unrefined 17.37)
+  P02: epoch 40/40 validation tip error 14.85 mm (best 14.77, unrefined 17.37)
+P02: tip error 21.20 -> 20.21 mm (half strength 19.74; median 14.86 -> 12.38); better on 57% of tips; wrist 16.4->15.6, knuckle 15.6->16.7, middle joint 17.6->17.2, end joint 21.7->20.1, tip 30.8->27.8
+  P02: applied to 10231 tips of every frame: tip error 33.73 -> 35.58 mm
+  P03: epoch 5/40 validation tip error 15.30 mm (best 15.30, unrefined 15.93)
+  P03: epoch 10/40 validation tip error 14.93 mm (best 14.76, unrefined 15.93)
+  P03: epoch 15/40 validation tip error 14.51 mm (best 14.20, unrefined 15.93)
+  P03: epoch 20/40 validation tip error 14.44 mm (best 14.15, unrefined 15.93)
+  P03: epoch 25/40 validation tip error 14.13 mm (best 14.08, unrefined 15.93)
+  P03: epoch 30/40 validation tip error 14.33 mm (best 14.04, unrefined 15.93)
+  P03: epoch 35/40 validation tip error 14.22 mm (best 14.04, unrefined 15.93)
+  P03: epoch 40/40 validation tip error 14.25 mm (best 14.04, unrefined 15.93)
+P03: tip error 18.39 -> 16.61 mm (half strength 16.59; median 15.00 -> 12.44); better on 59% of tips; wrist 13.1->10.8, knuckle 14.2->14.6, middle joint 15.2->14.6, end joint 18.9->15.9, tip 26.4->22.5
+  P03: applied to 3525 tips of every frame: tip error 25.90 -> 26.44 mm
+  P04: epoch 5/40 validation tip error 18.11 mm (best 18.11, unrefined 19.44)
+  P04: epoch 10/40 validation tip error 17.95 mm (best 17.95, unrefined 19.44)
+  P04: epoch 15/40 validation tip error 17.73 mm (best 17.60, unrefined 19.44)
+  P04: epoch 20/40 validation tip error 17.85 mm (best 17.60, unrefined 19.44)
+  P04: epoch 25/40 validation tip error 17.60 mm (best 17.58, unrefined 19.44)
+  P04: epoch 30/40 validation tip error 17.47 mm (best 17.47, unrefined 19.44)
+  P04: epoch 35/40 validation tip error 17.58 mm (best 17.47, unrefined 19.44)
+  P04: epoch 40/40 validation tip error 17.56 mm (best 17.47, unrefined 19.44)
+P04: tip error 20.50 -> 20.44 mm (half strength 19.49; median 16.87 -> 15.64); better on 51% of tips; wrist 14.9->15.2, knuckle 16.9->18.0, middle joint 17.3->18.0, end joint 20.5->19.6, tip 28.4->27.2
+  P04: applied to 27930 tips of every frame: tip error 29.75 -> 29.16 mm
+mean over people: tip error 20.15 -> 19.32 mm (half strength 18.78)
+done [22:40:18]

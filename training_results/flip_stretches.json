@@ -1,0 +1,1146 @@
+{
+ "2026-11-18_231235": {
+  "person": "P02",
+  "hand": "left",
+  "pose": "free fast",
+  "flips": 1,
+  "stretches": [
+   {
+    "start": 0,
+    "end": 1065,
+    "frames": 1065,
+    "leap_mm": 15.0,
+    "vs_best_mm": 0.0
+   },
+   {
+    "start": 1065,
+    "end": 1080,
+    "frames": 15,
+    "leap_mm": 16.5,
+    "vs_best_mm": 1.5
+   }
+  ]
+ },
+ "2026-11-18_231331": {
+  "person": "P02",
+  "hand": "left",
+  "pose": "edge of view",
+  "flips": 20,
+  "stretches": [
+   {
+    "start": 0,
+    "end": 64,
+    "frames": 64,
+    "leap_mm": 32.9,
+    "vs_best_mm": 10.8
+   },
+   {
+    "start": 64,
+    "end": 65,
+    "frames": 1,
+    "leap_mm": 82.3,
+    "vs_best_mm": 60.2
+   },
+   {
+    "start": 65,
+    "end": 68,
+    "frames": 3,
+    "leap_mm": 30.2,
+    "vs_best_mm": 8.1
+   },
+   {
+    "start": 68,
+    "end": 70,
+    "frames": 2,
+    "leap_mm": 66.2,
+    "vs_best_mm": 44.1
+   },
+   {
+    "start": 70,
+    "end": 71,
+    "frames": 1,
+    "leap_mm": 45.1,
+    "vs_best_mm": 23.0
+   },
+   {
+    "start": 71,
+    "end": 72,
+    "frames": 1,
+    "leap_mm": 150.2,
+    "vs_best_mm": 128.1
+   },
+   {
+    "start": 72,
+    "end": 73,
+    "frames": 1,
+    "leap_mm": 59.2,
+    "vs_best_mm": 37.1
+   },
+   {
+    "start": 73,
+    "end": 74,
+    "frames": 1,
+    "leap_mm": 149.1,
+    "vs_best_mm": 127.0
+   },
+   {
+    "start": 74,
+    "end": 134,
+    "frames": 60,
+    "leap_mm": 24.2,
+    "vs_best_mm": 2.1
+   },
+   {
+    "start": 134,
+    "end": 138,
+    "frames": 4,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 138,
+    "end": 156,
+    "frames": 18,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 156,
+    "end": 206,
+    "frames": 50,
+    "leap_mm": 22.1,
+    "vs_best_mm": 0.0
+   },
+   {
+    "start": 206,
+    "end": 213,
+    "frames": 7,
+    "leap_mm": 36.2,
+    "vs_best_mm": 14.1
+   },
+   {
+    "start": 213,
+    "end": 376,
+    "frames": 163,
+    "leap_mm": 24.2,
+    "vs_best_mm": 2.1
+   },
+   {
+    "start": 376,
+    "end": 379,
+    "frames": 3,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 379,
+    "end": 380,
+    "frames": 1,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 380,
+    "end": 588,
+    "frames": 208,
+    "leap_mm": 25.9,
+    "vs_best_mm": 3.8
+   },
+   {
+    "start": 588,
+    "end": 591,
+    "frames": 3,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 591,
+    "end": 592,
+    "frames": 1,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 592,
+    "end": 594,
+    "frames": 2,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 594,
+    "end": 604,
+    "frames": 10,
+    "leap_mm": null,
+    "vs_best_mm": null
+   }
+  ]
+ },
+ "2026-11-18_232512": {
+  "person": "P02",
+  "hand": "right",
+  "pose": "wrist rotation",
+  "flips": 10,
+  "stretches": [
+   {
+    "start": 0,
+    "end": 19,
+    "frames": 19,
+    "leap_mm": 19.3,
+    "vs_best_mm": 1.1
+   },
+   {
+    "start": 19,
+    "end": 86,
+    "frames": 67,
+    "leap_mm": 23.4,
+    "vs_best_mm": 5.2
+   },
+   {
+    "start": 86,
+    "end": 208,
+    "frames": 122,
+    "leap_mm": 20.2,
+    "vs_best_mm": 2.0
+   },
+   {
+    "start": 208,
+    "end": 422,
+    "frames": 214,
+    "leap_mm": 22.4,
+    "vs_best_mm": 4.2
+   },
+   {
+    "start": 422,
+    "end": 481,
+    "frames": 59,
+    "leap_mm": 20.1,
+    "vs_best_mm": 1.9
+   },
+   {
+    "start": 481,
+    "end": 546,
+    "frames": 65,
+    "leap_mm": 23.6,
+    "vs_best_mm": 5.4
+   },
+   {
+    "start": 546,
+    "end": 583,
+    "frames": 37,
+    "leap_mm": 19.2,
+    "vs_best_mm": 1.0
+   },
+   {
+    "start": 583,
+    "end": 645,
+    "frames": 62,
+    "leap_mm": 23.9,
+    "vs_best_mm": 5.7
+   },
+   {
+    "start": 645,
+    "end": 685,
+    "frames": 40,
+    "leap_mm": 19.7,
+    "vs_best_mm": 1.5
+   },
+   {
+    "start": 685,
+    "end": 754,
+    "frames": 69,
+    "leap_mm": 23.0,
+    "vs_best_mm": 4.8
+   },
+   {
+    "start": 754,
+    "end": 761,
+    "frames": 7,
+    "leap_mm": 18.2,
+    "vs_best_mm": 0.0
+   }
+  ]
+ },
+ "2026-11-18_232605": {
+  "person": "P02",
+  "hand": "right",
+  "pose": "grasping object",
+  "flips": 11,
+  "stretches": [
+   {
+    "start": 0,
+    "end": 1,
+    "frames": 1,
+    "leap_mm": 63.0,
+    "vs_best_mm": 44.0
+   },
+   {
+    "start": 1,
+    "end": 66,
+    "frames": 65,
+    "leap_mm": 22.2,
+    "vs_best_mm": 3.2
+   },
+   {
+    "start": 66,
+    "end": 73,
+    "frames": 7,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 73,
+    "end": 77,
+    "frames": 4,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 77,
+    "end": 83,
+    "frames": 6,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 83,
+    "end": 85,
+    "frames": 2,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 85,
+    "end": 94,
+    "frames": 9,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 94,
+    "end": 99,
+    "frames": 5,
+    "leap_mm": 28.4,
+    "vs_best_mm": 9.4
+   },
+   {
+    "start": 99,
+    "end": 146,
+    "frames": 47,
+    "leap_mm": 19.0,
+    "vs_best_mm": 0.0
+   },
+   {
+    "start": 146,
+    "end": 157,
+    "frames": 11,
+    "leap_mm": 30.1,
+    "vs_best_mm": 11.1
+   },
+   {
+    "start": 157,
+    "end": 162,
+    "frames": 5,
+    "leap_mm": 25.0,
+    "vs_best_mm": 6.0
+   },
+   {
+    "start": 162,
+    "end": 167,
+    "frames": 5,
+    "leap_mm": 20.3,
+    "vs_best_mm": 1.3
+   }
+  ]
+ },
+ "2026-11-18_232832": {
+  "person": "P02",
+  "hand": "right",
+  "pose": "edge of view",
+  "flips": 21,
+  "stretches": [
+   {
+    "start": 0,
+    "end": 7,
+    "frames": 7,
+    "leap_mm": 23.2,
+    "vs_best_mm": 5.0
+   },
+   {
+    "start": 7,
+    "end": 55,
+    "frames": 48,
+    "leap_mm": 27.5,
+    "vs_best_mm": 9.3
+   },
+   {
+    "start": 55,
+    "end": 64,
+    "frames": 9,
+    "leap_mm": 28.1,
+    "vs_best_mm": 9.9
+   },
+   {
+    "start": 64,
+    "end": 77,
+    "frames": 13,
+    "leap_mm": 24.4,
+    "vs_best_mm": 6.2
+   },
+   {
+    "start": 77,
+    "end": 89,
+    "frames": 12,
+    "leap_mm": 22.9,
+    "vs_best_mm": 4.7
+   },
+   {
+    "start": 89,
+    "end": 156,
+    "frames": 67,
+    "leap_mm": 24.4,
+    "vs_best_mm": 6.2
+   },
+   {
+    "start": 156,
+    "end": 174,
+    "frames": 18,
+    "leap_mm": 21.7,
+    "vs_best_mm": 3.5
+   },
+   {
+    "start": 174,
+    "end": 250,
+    "frames": 76,
+    "leap_mm": 21.2,
+    "vs_best_mm": 3.0
+   },
+   {
+    "start": 250,
+    "end": 278,
+    "frames": 28,
+    "leap_mm": 18.6,
+    "vs_best_mm": 0.4
+   },
+   {
+    "start": 278,
+    "end": 279,
+    "frames": 1,
+    "leap_mm": 45.0,
+    "vs_best_mm": 26.8
+   },
+   {
+    "start": 279,
+    "end": 304,
+    "frames": 25,
+    "leap_mm": 19.7,
+    "vs_best_mm": 1.5
+   },
+   {
+    "start": 304,
+    "end": 319,
+    "frames": 15,
+    "leap_mm": 25.6,
+    "vs_best_mm": 7.4
+   },
+   {
+    "start": 319,
+    "end": 345,
+    "frames": 26,
+    "leap_mm": 19.0,
+    "vs_best_mm": 0.8
+   },
+   {
+    "start": 345,
+    "end": 346,
+    "frames": 1,
+    "leap_mm": 18.7,
+    "vs_best_mm": 0.5
+   },
+   {
+    "start": 346,
+    "end": 362,
+    "frames": 16,
+    "leap_mm": 20.3,
+    "vs_best_mm": 2.1
+   },
+   {
+    "start": 362,
+    "end": 363,
+    "frames": 1,
+    "leap_mm": 53.4,
+    "vs_best_mm": 35.2
+   },
+   {
+    "start": 363,
+    "end": 364,
+    "frames": 1,
+    "leap_mm": 23.9,
+    "vs_best_mm": 5.7
+   },
+   {
+    "start": 364,
+    "end": 385,
+    "frames": 21,
+    "leap_mm": 19.5,
+    "vs_best_mm": 1.3
+   },
+   {
+    "start": 385,
+    "end": 579,
+    "frames": 194,
+    "leap_mm": 20.3,
+    "vs_best_mm": 2.1
+   },
+   {
+    "start": 579,
+    "end": 581,
+    "frames": 2,
+    "leap_mm": 18.3,
+    "vs_best_mm": 0.1
+   },
+   {
+    "start": 581,
+    "end": 593,
+    "frames": 12,
+    "leap_mm": 18.2,
+    "vs_best_mm": 0.0
+   },
+   {
+    "start": 593,
+    "end": 602,
+    "frames": 9,
+    "leap_mm": 19.5,
+    "vs_best_mm": 1.3
+   }
+  ]
+ },
+ "2026-11-20_002722": {
+  "person": "P02",
+  "hand": "right",
+  "pose": "pinch still",
+  "flips": 1,
+  "stretches": [
+   {
+    "start": 0,
+    "end": 8,
+    "frames": 8,
+    "leap_mm": 27.4,
+    "vs_best_mm": 9.0
+   },
+   {
+    "start": 8,
+    "end": 263,
+    "frames": 255,
+    "leap_mm": 18.4,
+    "vs_best_mm": 0.0
+   }
+  ]
+ },
+ "2026-11-30_214330": {
+  "person": "P03",
+  "hand": "left",
+  "pose": "edge of view",
+  "flips": 3,
+  "stretches": [
+   {
+    "start": 0,
+    "end": 272,
+    "frames": 272,
+    "leap_mm": 15.3,
+    "vs_best_mm": 0.8
+   },
+   {
+    "start": 272,
+    "end": 538,
+    "frames": 266,
+    "leap_mm": 14.6,
+    "vs_best_mm": 0.1
+   },
+   {
+    "start": 538,
+    "end": 542,
+    "frames": 4,
+    "leap_mm": 22.0,
+    "vs_best_mm": 7.5
+   },
+   {
+    "start": 542,
+    "end": 645,
+    "frames": 103,
+    "leap_mm": 14.5,
+    "vs_best_mm": 0.0
+   }
+  ]
+ },
+ "2026-11-30_215016": {
+  "person": "P03",
+  "hand": "right",
+  "pose": "wrist rotation",
+  "flips": 10,
+  "stretches": [
+   {
+    "start": 0,
+    "end": 48,
+    "frames": 48,
+    "leap_mm": 24.3,
+    "vs_best_mm": 4.7
+   },
+   {
+    "start": 48,
+    "end": 74,
+    "frames": 26,
+    "leap_mm": 23.8,
+    "vs_best_mm": 4.2
+   },
+   {
+    "start": 74,
+    "end": 115,
+    "frames": 41,
+    "leap_mm": 22.6,
+    "vs_best_mm": 3.0
+   },
+   {
+    "start": 115,
+    "end": 242,
+    "frames": 127,
+    "leap_mm": 22.3,
+    "vs_best_mm": 2.7
+   },
+   {
+    "start": 242,
+    "end": 251,
+    "frames": 9,
+    "leap_mm": 19.6,
+    "vs_best_mm": 0.0
+   },
+   {
+    "start": 251,
+    "end": 279,
+    "frames": 28,
+    "leap_mm": 23.0,
+    "vs_best_mm": 3.4
+   },
+   {
+    "start": 279,
+    "end": 438,
+    "frames": 159,
+    "leap_mm": 22.2,
+    "vs_best_mm": 2.6
+   },
+   {
+    "start": 438,
+    "end": 457,
+    "frames": 19,
+    "leap_mm": 25.1,
+    "vs_best_mm": 5.5
+   },
+   {
+    "start": 457,
+    "end": 474,
+    "frames": 17,
+    "leap_mm": 26.9,
+    "vs_best_mm": 7.3
+   },
+   {
+    "start": 474,
+    "end": 567,
+    "frames": 93,
+    "leap_mm": 21.3,
+    "vs_best_mm": 1.7
+   },
+   {
+    "start": 567,
+    "end": 591,
+    "frames": 24,
+    "leap_mm": 20.3,
+    "vs_best_mm": 0.7
+   }
+  ]
+ },
+ "2026-12-01_171849": {
+  "person": "P01",
+  "hand": "left",
+  "pose": "wrist rotation",
+  "flips": 10,
+  "stretches": [
+   {
+    "start": 0,
+    "end": 222,
+    "frames": 222,
+    "leap_mm": 21.2,
+    "vs_best_mm": 6.1
+   },
+   {
+    "start": 222,
+    "end": 224,
+    "frames": 2,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 224,
+    "end": 225,
+    "frames": 1,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 225,
+    "end": 270,
+    "frames": 45,
+    "leap_mm": 25.3,
+    "vs_best_mm": 10.2
+   },
+   {
+    "start": 270,
+    "end": 360,
+    "frames": 90,
+    "leap_mm": 30.3,
+    "vs_best_mm": 15.2
+   },
+   {
+    "start": 360,
+    "end": 363,
+    "frames": 3,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 363,
+    "end": 385,
+    "frames": 22,
+    "leap_mm": 29.8,
+    "vs_best_mm": 14.7
+   },
+   {
+    "start": 385,
+    "end": 562,
+    "frames": 177,
+    "leap_mm": 24.7,
+    "vs_best_mm": 9.6
+   },
+   {
+    "start": 562,
+    "end": 613,
+    "frames": 51,
+    "leap_mm": 27.5,
+    "vs_best_mm": 12.4
+   },
+   {
+    "start": 613,
+    "end": 644,
+    "frames": 31,
+    "leap_mm": 23.8,
+    "vs_best_mm": 8.7
+   },
+   {
+    "start": 644,
+    "end": 663,
+    "frames": 19,
+    "leap_mm": 15.1,
+    "vs_best_mm": 0.0
+   }
+  ]
+ },
+ "2026-12-01_172033": {
+  "person": "P01",
+  "hand": "left",
+  "pose": "edge of view",
+  "flips": 9,
+  "stretches": [
+   {
+    "start": 0,
+    "end": 59,
+    "frames": 59,
+    "leap_mm": 17.1,
+    "vs_best_mm": 0.0
+   },
+   {
+    "start": 59,
+    "end": 70,
+    "frames": 11,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 70,
+    "end": 73,
+    "frames": 3,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 73,
+    "end": 74,
+    "frames": 1,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 74,
+    "end": 75,
+    "frames": 1,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 75,
+    "end": 77,
+    "frames": 2,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 77,
+    "end": 80,
+    "frames": 3,
+    "leap_mm": 47.9,
+    "vs_best_mm": 30.8
+   },
+   {
+    "start": 80,
+    "end": 82,
+    "frames": 2,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 82,
+    "end": 91,
+    "frames": 9,
+    "leap_mm": 44.8,
+    "vs_best_mm": 27.7
+   },
+   {
+    "start": 91,
+    "end": 637,
+    "frames": 546,
+    "leap_mm": 17.2,
+    "vs_best_mm": 0.1
+   }
+  ]
+ },
+ "2026-12-01_172618": {
+  "person": "P01",
+  "hand": "right",
+  "pose": "grasping object",
+  "flips": 2,
+  "stretches": [
+   {
+    "start": 0,
+    "end": 477,
+    "frames": 477,
+    "leap_mm": 23.2,
+    "vs_best_mm": 0.0
+   },
+   {
+    "start": 477,
+    "end": 588,
+    "frames": 111,
+    "leap_mm": 24.0,
+    "vs_best_mm": 0.8
+   },
+   {
+    "start": 588,
+    "end": 672,
+    "frames": 84,
+    "leap_mm": 24.3,
+    "vs_best_mm": 1.1
+   }
+  ]
+ },
+ "2026-12-01_172717": {
+  "person": "P01",
+  "hand": "right",
+  "pose": "edge of view",
+  "flips": 3,
+  "stretches": [
+   {
+    "start": 0,
+    "end": 527,
+    "frames": 527,
+    "leap_mm": 17.7,
+    "vs_best_mm": 3.3
+   },
+   {
+    "start": 527,
+    "end": 534,
+    "frames": 7,
+    "leap_mm": 15.1,
+    "vs_best_mm": 0.7
+   },
+   {
+    "start": 534,
+    "end": 599,
+    "frames": 65,
+    "leap_mm": 14.4,
+    "vs_best_mm": 0.0
+   },
+   {
+    "start": 599,
+    "end": 724,
+    "frames": 125,
+    "leap_mm": 15.2,
+    "vs_best_mm": 0.8
+   }
+  ]
+ },
+ "2026-12-01_173451": {
+  "person": "P01",
+  "hand": "left",
+  "pose": "grasping object",
+  "flips": 1,
+  "stretches": [
+   {
+    "start": 0,
+    "end": 432,
+    "frames": 432,
+    "leap_mm": 21.3,
+    "vs_best_mm": 0.0
+   },
+   {
+    "start": 432,
+    "end": 512,
+    "frames": 80,
+    "leap_mm": 25.0,
+    "vs_best_mm": 3.7
+   }
+  ]
+ },
+ "2026-12-02_233952": {
+  "person": "P04",
+  "hand": "left",
+  "pose": "free fast",
+  "flips": 7,
+  "stretches": [
+   {
+    "start": 0,
+    "end": 369,
+    "frames": 369,
+    "leap_mm": 19.8,
+    "vs_best_mm": 3.7
+   },
+   {
+    "start": 369,
+    "end": 373,
+    "frames": 4,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 373,
+    "end": 376,
+    "frames": 3,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 376,
+    "end": 926,
+    "frames": 550,
+    "leap_mm": 17.3,
+    "vs_best_mm": 1.2
+   },
+   {
+    "start": 926,
+    "end": 927,
+    "frames": 1,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 927,
+    "end": 930,
+    "frames": 3,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 930,
+    "end": 996,
+    "frames": 66,
+    "leap_mm": null,
+    "vs_best_mm": null
+   },
+   {
+    "start": 996,
+    "end": 1098,
+    "frames": 102,
+    "leap_mm": 16.1,
+    "vs_best_mm": 0.0
+   }
+  ]
+ },
+ "2026-12-02_234415": {
+  "person": "P04",
+  "hand": "left",
+  "pose": "edge of view",
+  "flips": 4,
+  "stretches": [
+   {
+    "start": 0,
+    "end": 269,
+    "frames": 269,
+    "leap_mm": 20.3,
+    "vs_best_mm": 3.1
+   },
+   {
+    "start": 269,
+    "end": 271,
+    "frames": 2,
+    "leap_mm": 95.8,
+    "vs_best_mm": 78.6
+   },
+   {
+    "start": 271,
+    "end": 337,
+    "frames": 66,
+    "leap_mm": 17.4,
+    "vs_best_mm": 0.2
+   },
+   {
+    "start": 337,
+    "end": 338,
+    "frames": 1,
+    "leap_mm": 98.9,
+    "vs_best_mm": 81.7
+   },
+   {
+    "start": 338,
+    "end": 760,
+    "frames": 422,
+    "leap_mm": 17.2,
+    "vs_best_mm": 0.0
+   }
+  ]
+ },
+ "2026-12-02_235044": {
+  "person": "P04",
+  "hand": "right",
+  "pose": "free slow",
+  "flips": 5,
+  "stretches": [
+   {
+    "start": 0,
+    "end": 10,
+    "frames": 10,
+    "leap_mm": 19.8,
+    "vs_best_mm": 4.1
+   },
+   {
+    "start": 10,
+    "end": 67,
+    "frames": 57,
+    "leap_mm": 16.7,
+    "vs_best_mm": 1.0
+   },
+   {
+    "start": 67,
+    "end": 100,
+    "frames": 33,
+    "leap_mm": 20.3,
+    "vs_best_mm": 4.6
+   },
+   {
+    "start": 100,
+    "end": 115,
+    "frames": 15,
+    "leap_mm": 15.7,
+    "vs_best_mm": 0.0
+   },
+   {
+    "start": 115,
+    "end": 149,
+    "frames": 34,
+    "leap_mm": 22.9,
+    "vs_best_mm": 7.2
+   },
+   {
+    "start": 149,
+    "end": 686,
+    "frames": 537,
+    "leap_mm": 17.5,
+    "vs_best_mm": 1.8
+   }
+  ]
+ },
+ "2026-12-02_235128": {
+  "person": "P04",
+  "hand": "right",
+  "pose": "free fast",
+  "flips": 9,
+  "stretches": [
+   {
+    "start": 0,
+    "end": 114,
+    "frames": 114,
+    "leap_mm": 17.2,
+    "vs_best_mm": 0.1
+   },
+   {
+    "start": 114,
+    "end": 119,
+    "frames": 5,
+    "leap_mm": 18.7,
+    "vs_best_mm": 1.6
+   },
+   {
+    "start": 119,
+    "end": 523,
+    "frames": 404,
+    "leap_mm": 17.7,
+    "vs_best_mm": 0.6
+   },
+   {
+    "start": 523,
+    "end": 547,
+    "frames": 24,
+    "leap_mm": 25.4,
+    "vs_best_mm": 8.3
+   },
+   {
+    "start": 547,
+    "end": 569,
+    "frames": 22,
+    "leap_mm": 17.1,
+    "vs_best_mm": 0.0
+   },
+   {
+    "start": 569,
+    "end": 571,
+    "frames": 2,
+    "leap_mm": 92.0,
+    "vs_best_mm": 74.9
+   },
+   {
+    "start": 571,
+    "end": 987,
+    "frames": 416,
+    "leap_mm": 20.3,
+    "vs_best_mm": 3.2
+   },
+   {
+    "start": 987,
+    "end": 993,
+    "frames": 6,
+    "leap_mm": 25.1,
+    "vs_best_mm": 8.0
+   },
+   {
+    "start": 993,
+    "end": 1036,
+    "frames": 43,
+    "leap_mm": 17.7,
+    "vs_best_mm": 0.6
+   },
+   {
+    "start": 1036,
+    "end": 1095,
+    "frames": 59,
+    "leap_mm": 20.2,
+    "vs_best_mm": 3.1
+   }
+  ]
+ }
+}

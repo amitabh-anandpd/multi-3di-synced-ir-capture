@@ -1,0 +1,22 @@
+per-frame mean joint error to the label, median mm (wrist-relative in brackets):
+  right         34707 frames    18.8  (18.0)
+  wrong          3113 frames    56.9  (59.5)
+  wrong_swap     3113 frames    45.3  (50.9)
+
+wrong-side frames by take (as given / fingers relabelled):
+  P04 right counting                    619    67.7 /   39.3
+  P01 left object                       395    57.3 /   36.1
+  P04 left fast                         383    54.2 /   47.1
+  P01 left rotation                     257    51.7 /   47.3
+  P04 right slow                        209    59.3 /   40.5
+  P01 left of view                      198    56.2 /   81.6
+  P02 left of view                      171    35.4 /   62.6
+  P02 left fast                         157    62.5 /   35.0
+  P01 right still                       131    17.9 /   77.2
+  P03 right object                      106    51.9 /   31.8
+  P04 left of view                      104    27.1 /   54.5
+  P02 right object                       96    56.4 /   41.7
+  P01 right object                       59    54.6 /   35.5
+  P02 left slow                          57    67.3 /   34.2
+  P04 right fast                         44    61.1 /   41.3
+  P03 left of view                       32    40.3 /   77.7

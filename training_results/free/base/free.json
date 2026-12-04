@@ -1,0 +1,86 @@
+{
+ "args": {
+  "data": "/home2/sangameshwar/hand_cache/free_v3.npz",
+  "out": "training_results/free/base",
+  "epochs": 40,
+  "batch": 128,
+  "points": 512,
+  "p_drop": 0.5,
+  "hint_noise": 5.0,
+  "no_hint": false,
+  "rot": 20.0,
+  "people": null,
+  "final": null
+ },
+ "results": {
+  "P01": {
+   "frames": 13293,
+   "with hint, all frames": 12.29712963104248,
+   "right side: with hint": 12.29712963104248,
+   "right side: cloud only": 12.972518920898438,
+   "right side: Ultraleap itself": 16.799541473388672,
+   "wrong side: model": 21.60763168334961,
+   "wrong side: Ultraleap itself": 50.94926834106445,
+   "no hint: model": NaN,
+   "frames right / wrong / none": [
+    12026,
+    1267,
+    0
+   ]
+  },
+  "P02": {
+   "frames": 13257,
+   "with hint, all frames": 12.109708786010742,
+   "right side: with hint": 12.109708786010742,
+   "right side: cloud only": 13.21251106262207,
+   "right side: Ultraleap itself": 16.927349090576172,
+   "wrong side: model": 23.522567749023438,
+   "wrong side: Ultraleap itself": 46.985843658447266,
+   "no hint: model": NaN,
+   "frames right / wrong / none": [
+    12768,
+    489,
+    0
+   ]
+  },
+  "P03": {
+   "frames": 12800,
+   "with hint, all frames": 13.674352645874023,
+   "right side: with hint": 13.674352645874023,
+   "right side: cloud only": 15.524040222167969,
+   "right side: Ultraleap itself": 18.197322845458984,
+   "wrong side: model": 20.992155075073242,
+   "wrong side: Ultraleap itself": 39.24681854248047,
+   "no hint: model": NaN,
+   "frames right / wrong / none": [
+    12632,
+    168,
+    0
+   ]
+  },
+  "P04": {
+   "frames": 6988,
+   "with hint, all frames": 16.673751831054688,
+   "right side: with hint": 15.958748817443848,
+   "right side: cloud only": 16.669164657592773,
+   "right side: Ultraleap itself": 17.267629623413086,
+   "wrong side: model": 26.04252815246582,
+   "wrong side: Ultraleap itself": 54.57939147949219,
+   "no hint: model": NaN,
+   "frames right / wrong / none": [
+    5658,
+    1330,
+    0
+   ]
+  },
+  "mean": {
+   "with hint, all frames": 13.688735723495483,
+   "right side: with hint": 13.509984970092773,
+   "right side: cloud only": 14.594558715820312,
+   "right side: Ultraleap itself": 17.29796075820923,
+   "wrong side: model": 23.041220664978027,
+   "wrong side: Ultraleap itself": 47.940330505371094,
+   "no hint: model": NaN
+  }
+ }
+}
